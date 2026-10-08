@@ -8,6 +8,13 @@
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.compiler.release>25</maven.compiler.release>
-        <exec.mainClass>com.cakwei.self.defence.academy.ms.main</exec.mainClass>
+        <exec.mainClass>com.cakwei.self.defence.academy.ms.Main</exec.mainClass>
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>4.13.2</version>
+            <scope>test</scope>
+        </dependency>
     </properties>
+
 </project>
