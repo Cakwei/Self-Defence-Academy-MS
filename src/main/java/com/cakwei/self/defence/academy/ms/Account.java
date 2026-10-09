@@ -5,7 +5,7 @@ public class Account {
 
     Account(String username, String password) {
         this.username = username;
-        this.password = password;
+        this.password = password; // bruh 12
     }
 
 
