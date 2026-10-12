@@ -1,1 +1,6 @@
-com/cakwei/self/defence/academy/ms/main.class
+com/cakwei/self/defence/academy/ms/Manager.class
+com/cakwei/self/defence/academy/ms/FacilitiesOfficer.class
+com/cakwei/self/defence/academy/ms/ui/LoginPage.class
+com/cakwei/self/defence/academy/ms/Instructor.class
+com/cakwei/self/defence/academy/ms/Main.class
+com/cakwei/self/defence/academy/ms/Admin.class

@@ -1,15 +1,26 @@
 package com.cakwei.self.defence.academy.ms;
+import com.cakwei.self.defence.academy.ms.ui.LoginPage;
 import com.google.gson.Gson;
+import javax.swing.JFrame;
 
 public class Main {
      void main(String[] args) {
         System.out.println("Starting Application");
-        System.out.println(USER.ADMINISTRATOR);
-         Gson gson = new Gson();
+          JFrame frame = new JFrame("Application Title");
+                LoginPage lp = new LoginPage();
+                // 3. Attach your designed panel to the window
+                frame.setContentPane(lp.getContentPane()); 
+                
+                // 4. Configure window behavior
+                frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE); 
+                frame.pack(); // Sizes the window to fit the components
+                frame.setLocationRelativeTo(null); // Centers the window
+                
+                // 5. Reveal the window
+                frame.setVisible(true); 
 
 
 
-         Account a = new Account("Charlee", "123");
-         System.out.println(gson.toJson(a));
+         // System.out.println(gson.toJson(a));
      }
 }
