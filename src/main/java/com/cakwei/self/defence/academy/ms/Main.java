@@ -1,5 +1,6 @@
 package com.cakwei.self.defence.academy.ms;
 import com.cakwei.self.defence.academy.ms.ui.LoginPage;
+import com.cakwei.self.defence.academy.ms.ui.ManagerDashboard;
 import com.google.gson.Gson;
 import javax.swing.JFrame;
 
@@ -7,7 +8,7 @@ public class Main {
      void main(String[] args) {
         System.out.println("Starting Application");
           JFrame frame = new JFrame("Application Title");
-                LoginPage lp = new LoginPage();
+                ManagerDashboard lp = new ManagerDashboard();
                 // 3. Attach your designed panel to the window
                 frame.setContentPane(lp.getContentPane()); 
                 
