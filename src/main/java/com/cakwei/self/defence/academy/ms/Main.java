@@ -16,7 +16,7 @@ public class Main {
                 frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE); 
                 frame.pack(); // Sizes the window to fit the components
                 frame.setLocationRelativeTo(null); // Centers the window
-                
+                frame.setTitle("Self Defence Academy Management System");
                 // 5. Reveal the window
                 frame.setVisible(true); 
 

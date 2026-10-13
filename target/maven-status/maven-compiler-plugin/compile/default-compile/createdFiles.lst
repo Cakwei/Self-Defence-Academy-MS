@@ -6,8 +6,10 @@ com/cakwei/self/defence/academy/ms/Instructor.class
 com/cakwei/self/defence/academy/ms/Main.class
 com/cakwei/self/defence/academy/ms/ui/AdminDashboard.class
 com/cakwei/self/defence/academy/ms/ui/ManagerDashboard$3.class
+com/cakwei/self/defence/academy/ms/ui/ManagerDashboard$5.class
 com/cakwei/self/defence/academy/ms/ui/ManagerDashboard$4.class
 com/cakwei/self/defence/academy/ms/ui/LoginPage.class
 com/cakwei/self/defence/academy/ms/ui/InstructorDashboard.class
+com/cakwei/self/defence/academy/ms/ui/ManagerDashboard$6.class
 com/cakwei/self/defence/academy/ms/Admin.class
 com/cakwei/self/defence/academy/ms/ui/ManagerDashboard$1.class

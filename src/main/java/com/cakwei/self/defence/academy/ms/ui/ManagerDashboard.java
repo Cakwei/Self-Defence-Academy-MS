@@ -37,11 +37,12 @@ public class ManagerDashboard extends javax.swing.JFrame {
         jButton4 = new javax.swing.JButton();
         jPanel2 = new javax.swing.JPanel();
         jPanel1 = new javax.swing.JPanel();
-        jButton2 = new javax.swing.JButton();
-        jButton6 = new javax.swing.JButton();
-        jButton7 = new javax.swing.JButton();
-        jButton3 = new javax.swing.JButton();
+        menuUsernameBtn = new javax.swing.JButton();
+        revenueReportBtn = new javax.swing.JButton();
+        staffReportBtn = new javax.swing.JButton();
+        manageAdminBtn = new javax.swing.JButton();
         jPanel3 = new javax.swing.JPanel();
+        signOutBtn = new javax.swing.JButton();
         jPanel4 = new javax.swing.JPanel();
 
         jButton4.setText("jButton2");
@@ -55,119 +56,144 @@ public class ManagerDashboard extends javax.swing.JFrame {
         jPanel1.setBackground(new java.awt.Color(30, 41, 59));
         jPanel1.setForeground(new java.awt.Color(248, 250, 252));
 
-        jButton2.setBackground(new java.awt.Color(51, 0, 255));
-        jButton2.setFont(new java.awt.Font("Helvetica Neue", 0, 14)); // NOI18N
-        jButton2.setForeground(new java.awt.Color(255, 255, 255));
-        jButton2.setText("<html><div style=\"text-align: center;\">   Manage<br>   Administrators </div></html>");
-        jButton2.setBorder(null);
-        jButton2.setBorderPainted(false);
-        jButton2.setFocusPainted(false);
-        jButton2.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
-        jButton2.addMouseListener(new java.awt.event.MouseAdapter() {
+        menuUsernameBtn.setBackground(new java.awt.Color(51, 0, 255));
+        menuUsernameBtn.setFont(new java.awt.Font("Helvetica Neue", 0, 14)); // NOI18N
+        menuUsernameBtn.setForeground(new java.awt.Color(255, 255, 255));
+        menuUsernameBtn.setText("<html><div style=\"text-align: center;\">   Manage<br>   Administrators </div></html>");
+        menuUsernameBtn.setBorder(null);
+        menuUsernameBtn.setBorderPainted(false);
+        menuUsernameBtn.setFocusPainted(false);
+        menuUsernameBtn.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        menuUsernameBtn.setOpaque(true);
+        menuUsernameBtn.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
-                jButton2MouseClicked(evt);
+                menuUsernameBtnMouseClicked(evt);
             }
             public void mouseEntered(java.awt.event.MouseEvent evt) {
-                jButton2MouseEntered(evt);
+                menuUsernameBtnMouseEntered(evt);
             }
             public void mouseExited(java.awt.event.MouseEvent evt) {
-                jButton2MouseExited(evt);
+                menuUsernameBtnMouseExited(evt);
             }
         });
-        jButton2.addActionListener(this::jButton2ActionPerformed);
+        menuUsernameBtn.addComponentListener(new java.awt.event.ComponentAdapter() {
+            public void componentShown(java.awt.event.ComponentEvent evt) {
+                menuUsernameBtnComponentShown(evt);
+            }
+        });
+        menuUsernameBtn.addActionListener(this::menuUsernameBtnActionPerformed);
 
-        jButton6.setBackground(new java.awt.Color(30, 41, 59));
-        jButton6.setFont(new java.awt.Font("Helvetica Neue", 0, 14)); // NOI18N
-        jButton6.setForeground(new java.awt.Color(241, 245, 249));
-        jButton6.setText("<html><div style=\"text-align: center;\">Revenue<br>Reports </div></html>");
-        jButton6.setBorder(null);
-        jButton6.addMouseListener(new java.awt.event.MouseAdapter() {
+        revenueReportBtn.setBackground(new java.awt.Color(30, 41, 59));
+        revenueReportBtn.setFont(new java.awt.Font("Helvetica Neue", 0, 14)); // NOI18N
+        revenueReportBtn.setForeground(new java.awt.Color(241, 245, 249));
+        revenueReportBtn.setText("<html><div style=\"text-align: center;\">Revenue<br>Reports </div></html>");
+        revenueReportBtn.setBorder(null);
+        revenueReportBtn.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
-                jButton6MouseClicked(evt);
+                revenueReportBtnMouseClicked(evt);
             }
             public void mouseEntered(java.awt.event.MouseEvent evt) {
-                jButton6MouseEntered(evt);
+                revenueReportBtnMouseEntered(evt);
             }
             public void mouseExited(java.awt.event.MouseEvent evt) {
-                jButton6MouseExited(evt);
+                revenueReportBtnMouseExited(evt);
             }
         });
-        jButton6.addActionListener(this::jButton6ActionPerformed);
+        revenueReportBtn.addActionListener(this::revenueReportBtnActionPerformed);
 
-        jButton7.setBackground(new java.awt.Color(30, 41, 59));
-        jButton7.setFont(new java.awt.Font("Helvetica Neue", 0, 14)); // NOI18N
-        jButton7.setForeground(new java.awt.Color(241, 245, 249));
-        jButton7.setText("Staff Reports");
-        jButton7.setBorder(null);
-        jButton7.addMouseListener(new java.awt.event.MouseAdapter() {
+        staffReportBtn.setBackground(new java.awt.Color(30, 41, 59));
+        staffReportBtn.setFont(new java.awt.Font("Helvetica Neue", 0, 14)); // NOI18N
+        staffReportBtn.setForeground(new java.awt.Color(241, 245, 249));
+        staffReportBtn.setText("Staff Reports");
+        staffReportBtn.setBorder(null);
+        staffReportBtn.setOpaque(true);
+        staffReportBtn.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseEntered(java.awt.event.MouseEvent evt) {
-                jButton7MouseEntered(evt);
+                staffReportBtnMouseEntered(evt);
             }
             public void mouseExited(java.awt.event.MouseEvent evt) {
-                jButton7MouseExited(evt);
+                staffReportBtnMouseExited(evt);
             }
         });
-        jButton7.addActionListener(this::jButton7ActionPerformed);
+        staffReportBtn.addActionListener(this::staffReportBtnActionPerformed);
 
-        jButton3.setBackground(new java.awt.Color(30, 41, 59));
-        jButton3.setFont(new java.awt.Font("Helvetica Neue", 0, 14)); // NOI18N
-        jButton3.setForeground(new java.awt.Color(241, 245, 249));
-        jButton3.setText("<html><div style=\"text-align: center;\">   Manage<br>   Administrators </div></html>");
-        jButton3.setBorder(null);
-        jButton3.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
-        jButton3.addMouseListener(new java.awt.event.MouseAdapter() {
+        manageAdminBtn.setBackground(new java.awt.Color(30, 41, 59));
+        manageAdminBtn.setFont(new java.awt.Font("Helvetica Neue", 0, 14)); // NOI18N
+        manageAdminBtn.setForeground(new java.awt.Color(241, 245, 249));
+        manageAdminBtn.setText("<html><div style=\"text-align: center;\">   Manage<br>   Administrators </div></html>");
+        manageAdminBtn.setBorder(null);
+        manageAdminBtn.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        manageAdminBtn.setOpaque(true);
+        manageAdminBtn.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
-                jButton3MouseClicked(evt);
+                manageAdminBtnMouseClicked(evt);
             }
             public void mouseEntered(java.awt.event.MouseEvent evt) {
-                jButton3MouseEntered(evt);
+                manageAdminBtnMouseEntered(evt);
             }
             public void mouseExited(java.awt.event.MouseEvent evt) {
-                jButton3MouseExited(evt);
+                manageAdminBtnMouseExited(evt);
             }
         });
-        jButton3.addActionListener(this::jButton3ActionPerformed);
+        manageAdminBtn.addActionListener(this::manageAdminBtnActionPerformed);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jButton2, javax.swing.GroupLayout.DEFAULT_SIZE, 184, Short.MAX_VALUE)
-            .addComponent(jButton3)
-            .addComponent(jButton6)
-            .addComponent(jButton7, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(menuUsernameBtn, javax.swing.GroupLayout.DEFAULT_SIZE, 184, Short.MAX_VALUE)
+            .addComponent(manageAdminBtn)
+            .addComponent(revenueReportBtn)
+            .addComponent(staffReportBtn, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 64, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(menuUsernameBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 64, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(25, 25, 25)
-                .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(manageAdminBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(0, 0, 0)
-                .addComponent(jButton6, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(revenueReportBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(0, 0, 0)
-                .addComponent(jButton7, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(staffReportBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(165, 165, 165))
         );
 
         jPanel3.setBackground(new java.awt.Color(30, 41, 59));
 
+        signOutBtn.setBackground(new java.awt.Color(30, 41, 59));
+        signOutBtn.setForeground(new java.awt.Color(255, 0, 51));
+        signOutBtn.setText("Sign Out");
+        signOutBtn.setBorder(null);
+        signOutBtn.setOpaque(true);
+        signOutBtn.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                signOutBtnMouseEntered(evt);
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                signOutBtnMouseExited(evt);
+            }
+        });
+        signOutBtn.addActionListener(this::signOutBtnActionPerformed);
+
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
         jPanel3.setLayout(jPanel3Layout);
         jPanel3Layout.setHorizontalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 622, Short.MAX_VALUE)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
+                .addGap(0, 0, Short.MAX_VALUE)
+                .addComponent(signOutBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
         jPanel3Layout.setVerticalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 64, Short.MAX_VALUE)
+            .addComponent(signOutBtn, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 64, Short.MAX_VALUE)
         );
 
         javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
         jPanel4.setLayout(jPanel4Layout);
         jPanel4Layout.setHorizontalGroup(
             jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 0, Short.MAX_VALUE)
+            .addGap(0, 622, Short.MAX_VALUE)
         );
         jPanel4Layout.setVerticalGroup(
             jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -207,99 +233,90 @@ public class ManagerDashboard extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+    private void menuUsernameBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_menuUsernameBtnActionPerformed
         // TODO add your handling code here:       
-    }//GEN-LAST:event_jButton2ActionPerformed
+    }//GEN-LAST:event_menuUsernameBtnActionPerformed
 
     private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_jButton4ActionPerformed
 
-    private void jButton2MouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jButton2MouseEntered
+    private void menuUsernameBtnMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_menuUsernameBtnMouseEntered
         // TODO add your handling code here:                                
-        jButton2.setText("Hello User!");
-        jButton2.setBackground(new java.awt.Color(55, 48, 163)); // Black
-        jButton2.setOpaque(true);
-        jButton2.setContentAreaFilled(true); 
-        jButton2.setBorderPainted(false); 
-        jButton2.setFocusPainted(false);
-        jButton2.setBorder(null);
-    }//GEN-LAST:event_jButton2MouseEntered
+        menuUsernameBtn.setText("Hello User!");
+        menuUsernameBtn.setBackground(new java.awt.Color(55, 48, 163));
+        menuUsernameBtn.setOpaque(true);
+        menuUsernameBtn.setContentAreaFilled(true); 
+        menuUsernameBtn.setBorderPainted(false); 
+        menuUsernameBtn.setFocusPainted(false);
+        menuUsernameBtn.setBorder(null);
+    }//GEN-LAST:event_menuUsernameBtnMouseEntered
 
-    private void jButton2MouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jButton2MouseExited
+    private void menuUsernameBtnMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_menuUsernameBtnMouseExited
         // TODO add your handling code here:
-        jButton2.setText("Goodbye User!");
-        jButton2.setBackground(new java.awt.Color(79, 70, 229)); 
-    }//GEN-LAST:event_jButton2MouseExited
+        menuUsernameBtn.setText("Goodbye User!");
+        menuUsernameBtn.setBackground(new java.awt.Color(79, 70, 229)); 
+    }//GEN-LAST:event_menuUsernameBtnMouseExited
 
-    private void jButton6MouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jButton6MouseEntered
+    private void revenueReportBtnMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_revenueReportBtnMouseEntered
         // TODO add your handling code here:
-        jButton6.setBackground(new java.awt.Color(13, 148, 136)); // Change to your preferred hover color
-        jButton6.setOpaque(true);
-        jButton6.setContentAreaFilled(true); 
-        jButton6.setBorderPainted(false); 
-        jButton6.setFocusPainted(false);
-        jButton6.setBorder(null);
-    }//GEN-LAST:event_jButton6MouseEntered
+        revenueReportBtn.setBackground(new java.awt.Color(13, 148, 136)); // Change to your preferred hover color
+        revenueReportBtn.setOpaque(true);
+        revenueReportBtn.setContentAreaFilled(true); 
+        revenueReportBtn.setBorderPainted(false); 
+        revenueReportBtn.setFocusPainted(false);
+        revenueReportBtn.setBorder(null);
+    }//GEN-LAST:event_revenueReportBtnMouseEntered
 
-    private void jButton6MouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jButton6MouseExited
+    private void revenueReportBtnMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_revenueReportBtnMouseExited
         // TODO add your handling code here:
-        jButton6.setBackground(new java.awt.Color(30, 41, 59)); // Change to your preferred hover color
-        jButton6.setOpaque(true);
-        jButton6.setContentAreaFilled(true); 
-        jButton6.setBorderPainted(false); 
-        jButton6.setFocusPainted(false);
-        jButton6.setBorder(null);
-    }//GEN-LAST:event_jButton6MouseExited
+        revenueReportBtn.setBackground(new java.awt.Color(30, 41, 59)); // Change to your preferred hover color
+        revenueReportBtn.setOpaque(true);
+        revenueReportBtn.setContentAreaFilled(true); 
+        revenueReportBtn.setBorderPainted(false); 
+        revenueReportBtn.setFocusPainted(false);
+        revenueReportBtn.setBorder(null);
+    }//GEN-LAST:event_revenueReportBtnMouseExited
 
-    private void jButton6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton6ActionPerformed
+    private void revenueReportBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_revenueReportBtnActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jButton6ActionPerformed
+    }//GEN-LAST:event_revenueReportBtnActionPerformed
 
-    private void jButton7MouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jButton7MouseEntered
+    private void staffReportBtnMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_staffReportBtnMouseEntered
         // TODO add your handling code here:
-        jButton7.setBackground(new java.awt.Color(13, 148, 136)); // Change to your preferred hover color
-        jButton7.setOpaque(true);
-        jButton7.setContentAreaFilled(true); 
-        jButton7.setBorderPainted(false); 
-        jButton7.setFocusPainted(false);
-        jButton7.setBorder(null);
+        staffReportBtn.setBackground(new java.awt.Color(13, 148, 136)); // Change to your preferred hover color
 
-    }//GEN-LAST:event_jButton7MouseEntered
 
-    private void jButton7MouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jButton7MouseExited
+    }//GEN-LAST:event_staffReportBtnMouseEntered
+
+    private void staffReportBtnMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_staffReportBtnMouseExited
         // TODO add your handling code here:
-        jButton7.setBackground(new java.awt.Color(30, 41, 59)); // Change to your preferred hover color
-    }//GEN-LAST:event_jButton7MouseExited
+        staffReportBtn.setBackground(new java.awt.Color(30, 41, 59)); // Change to your preferred hover color
+    }//GEN-LAST:event_staffReportBtnMouseExited
 
-    private void jButton7ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton7ActionPerformed
+    private void staffReportBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_staffReportBtnActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jButton7ActionPerformed
+    }//GEN-LAST:event_staffReportBtnActionPerformed
 
-    private void jButton3MouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jButton3MouseEntered
+    private void manageAdminBtnMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_manageAdminBtnMouseEntered
         // TODO add your handling code here:
-        jButton3.setBackground(new java.awt.Color(13, 148, 136)); // Change to your preferred hover color
-        jButton3.setOpaque(true);
-        jButton3.setContentAreaFilled(true); 
-        jButton3.setBorderPainted(false); 
-        jButton3.setFocusPainted(false);
-        jButton3.setBorder(null);
-    }//GEN-LAST:event_jButton3MouseEntered
+        manageAdminBtn.setBackground(new java.awt.Color(13, 148, 136)); // Change to your preferred hover color
+    }//GEN-LAST:event_manageAdminBtnMouseEntered
 
-    private void jButton3MouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jButton3MouseExited
+    private void manageAdminBtnMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_manageAdminBtnMouseExited
         // TODO add your handling code here:
-        jButton3.setBackground(new java.awt.Color(30, 41, 59)); // Change to your preferred hover color
-    }//GEN-LAST:event_jButton3MouseExited
+        manageAdminBtn.setBackground(new java.awt.Color(30, 41, 59)); // Change to your preferred hover color
+    }//GEN-LAST:event_manageAdminBtnMouseExited
 
-    private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
+    private void manageAdminBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_manageAdminBtnActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jButton3ActionPerformed
+    }//GEN-LAST:event_manageAdminBtnActionPerformed
 
-    private void jButton2MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jButton2MouseClicked
+    private void menuUsernameBtnMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_menuUsernameBtnMouseClicked
         // TODO add your handling code here:
-    }//GEN-LAST:event_jButton2MouseClicked
+    }//GEN-LAST:event_menuUsernameBtnMouseClicked
 
-    private void jButton3MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jButton3MouseClicked
+    private void manageAdminBtnMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_manageAdminBtnMouseClicked
         // TODO add your handling code here:
         AdminDashboard lp = new AdminDashboard();
         lp.setPreferredSize(new Dimension(400, 300)); 
@@ -308,9 +325,9 @@ public class ManagerDashboard extends javax.swing.JFrame {
         jPanel4.add(lp);
         jPanel4.revalidate();
         jPanel4.repaint();
-    }//GEN-LAST:event_jButton3MouseClicked
+    }//GEN-LAST:event_manageAdminBtnMouseClicked
 
-    private void jButton6MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jButton6MouseClicked
+    private void revenueReportBtnMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_revenueReportBtnMouseClicked
         // TODO add your handling code here:
         InstructorDashboard lp = new InstructorDashboard();
         lp.setPreferredSize(new Dimension(400, 300)); 
@@ -319,7 +336,27 @@ public class ManagerDashboard extends javax.swing.JFrame {
         jPanel4.add(lp);
         jPanel4.revalidate();
         jPanel4.repaint();
-    }//GEN-LAST:event_jButton6MouseClicked
+    }//GEN-LAST:event_revenueReportBtnMouseClicked
+
+    private void menuUsernameBtnComponentShown(java.awt.event.ComponentEvent evt) {//GEN-FIRST:event_menuUsernameBtnComponentShown
+        // TODO add your handling code here:
+        menuUsernameBtn.setBackground(new java.awt.Color(55, 48, 163));
+    }//GEN-LAST:event_menuUsernameBtnComponentShown
+
+    private void signOutBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_signOutBtnActionPerformed
+        // TODO add your handling code here:
+        
+    }//GEN-LAST:event_signOutBtnActionPerformed
+
+    private void signOutBtnMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_signOutBtnMouseEntered
+        // TODO add your handling code here:
+        signOutBtn.setBackground(new java.awt.Color(13, 148, 136)); 
+    }//GEN-LAST:event_signOutBtnMouseEntered
+
+    private void signOutBtnMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_signOutBtnMouseExited
+        // TODO add your handling code here:
+        signOutBtn.setBackground(new java.awt.Color(30, 41, 59)); 
+    }//GEN-LAST:event_signOutBtnMouseExited
     
     /**
      * @param args the command line arguments
@@ -347,14 +384,15 @@ public class ManagerDashboard extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButton2;
-    private javax.swing.JButton jButton3;
     private javax.swing.JButton jButton4;
-    private javax.swing.JButton jButton6;
-    private javax.swing.JButton jButton7;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel4;
+    private javax.swing.JButton manageAdminBtn;
+    private javax.swing.JButton menuUsernameBtn;
+    private javax.swing.JButton revenueReportBtn;
+    private javax.swing.JButton signOutBtn;
+    private javax.swing.JButton staffReportBtn;
     // End of variables declaration//GEN-END:variables
 }
