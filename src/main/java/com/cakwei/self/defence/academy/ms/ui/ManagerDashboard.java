@@ -1,25 +1,20 @@
-package com.cakwei.self.defence.academy.ms.ui;
-
-import java.awt.BorderLayout;
-import java.awt.CardLayout;
-import java.awt.Dimension;
-
-
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
+ * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
  */
+package com.cakwei.self.defence.academy.ms.ui;
+
+import java.awt.CardLayout;
+import java.awt.Dimension;
 
 /**
  *
  * @author cakwei
  */
-public class ManagerDashboard extends javax.swing.JFrame {
-    
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(ManagerDashboard.class.getName());
+public class ManagerDashboard extends javax.swing.JPanel {
 
     /**
-     * Creates new form Login
+     * Creates new form ManagerDashboard2
      */
     public ManagerDashboard() {
         initComponents();
@@ -34,7 +29,6 @@ public class ManagerDashboard extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jButton4 = new javax.swing.JButton();
         jPanel2 = new javax.swing.JPanel();
         jPanel1 = new javax.swing.JPanel();
         menuUsernameBtn = new javax.swing.JButton();
@@ -45,12 +39,6 @@ public class ManagerDashboard extends javax.swing.JFrame {
         signOutBtn = new javax.swing.JButton();
         jPanel4 = new javax.swing.JPanel();
 
-        jButton4.setText("jButton2");
-        jButton4.setBorder(null);
-        jButton4.addActionListener(this::jButton4ActionPerformed);
-
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-
         jPanel2.setBackground(new java.awt.Color(15, 23, 42));
 
         jPanel1.setBackground(new java.awt.Color(30, 41, 59));
@@ -59,7 +47,7 @@ public class ManagerDashboard extends javax.swing.JFrame {
         menuUsernameBtn.setBackground(new java.awt.Color(51, 0, 255));
         menuUsernameBtn.setFont(new java.awt.Font("Helvetica Neue", 0, 14)); // NOI18N
         menuUsernameBtn.setForeground(new java.awt.Color(255, 255, 255));
-        menuUsernameBtn.setText("<html><div style=\"text-align: center;\">   Manage<br>   Administrators </div></html>");
+        menuUsernameBtn.setText("<html><div style=\"text-align: center;\">Manager<br>Dashboard</div></html>");
         menuUsernameBtn.setBorder(null);
         menuUsernameBtn.setBorderPainted(false);
         menuUsernameBtn.setFocusPainted(false);
@@ -86,7 +74,7 @@ public class ManagerDashboard extends javax.swing.JFrame {
         revenueReportBtn.setBackground(new java.awt.Color(30, 41, 59));
         revenueReportBtn.setFont(new java.awt.Font("Helvetica Neue", 0, 14)); // NOI18N
         revenueReportBtn.setForeground(new java.awt.Color(241, 245, 249));
-        revenueReportBtn.setText("<html><div style=\"text-align: center;\">Revenue<br>Reports </div></html>");
+        revenueReportBtn.setText("Revenue Reports");
         revenueReportBtn.setBorder(null);
         revenueReportBtn.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
@@ -143,14 +131,14 @@ public class ManagerDashboard extends javax.swing.JFrame {
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(menuUsernameBtn, javax.swing.GroupLayout.DEFAULT_SIZE, 184, Short.MAX_VALUE)
             .addComponent(manageAdminBtn)
-            .addComponent(revenueReportBtn)
+            .addComponent(revenueReportBtn, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addComponent(staffReportBtn, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addComponent(menuUsernameBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 64, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(25, 25, 25)
+                .addGap(0, 0, 0)
                 .addComponent(manageAdminBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(0, 0, 0)
                 .addComponent(revenueReportBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -193,7 +181,7 @@ public class ManagerDashboard extends javax.swing.JFrame {
         jPanel4.setLayout(jPanel4Layout);
         jPanel4Layout.setHorizontalGroup(
             jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 622, Short.MAX_VALUE)
+            .addGap(0, 216, Short.MAX_VALUE)
         );
         jPanel4Layout.setVerticalGroup(
             jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -219,8 +207,8 @@ public class ManagerDashboard extends javax.swing.JFrame {
                 .addComponent(jPanel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
+        this.setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(jPanel2, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -229,41 +217,52 @@ public class ManagerDashboard extends javax.swing.JFrame {
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(jPanel2, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
-
-        pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void menuUsernameBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_menuUsernameBtnActionPerformed
-        // TODO add your handling code here:       
-    }//GEN-LAST:event_menuUsernameBtnActionPerformed
-
-    private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
+    private void menuUsernameBtnMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_menuUsernameBtnMouseClicked
         // TODO add your handling code here:
-    }//GEN-LAST:event_jButton4ActionPerformed
+    }//GEN-LAST:event_menuUsernameBtnMouseClicked
 
     private void menuUsernameBtnMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_menuUsernameBtnMouseEntered
-        // TODO add your handling code here:                                
-        menuUsernameBtn.setText("Hello User!");
+        // TODO add your handling code here:
         menuUsernameBtn.setBackground(new java.awt.Color(55, 48, 163));
         menuUsernameBtn.setOpaque(true);
-        menuUsernameBtn.setContentAreaFilled(true); 
-        menuUsernameBtn.setBorderPainted(false); 
+        menuUsernameBtn.setContentAreaFilled(true);
+        menuUsernameBtn.setBorderPainted(false);
         menuUsernameBtn.setFocusPainted(false);
         menuUsernameBtn.setBorder(null);
     }//GEN-LAST:event_menuUsernameBtnMouseEntered
 
     private void menuUsernameBtnMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_menuUsernameBtnMouseExited
         // TODO add your handling code here:
-        menuUsernameBtn.setText("Goodbye User!");
-        menuUsernameBtn.setBackground(new java.awt.Color(79, 70, 229)); 
+        menuUsernameBtn.setBackground(new java.awt.Color(79, 70, 229));
     }//GEN-LAST:event_menuUsernameBtnMouseExited
+
+    private void menuUsernameBtnComponentShown(java.awt.event.ComponentEvent evt) {//GEN-FIRST:event_menuUsernameBtnComponentShown
+        // TODO add your handling code here:
+        menuUsernameBtn.setBackground(new java.awt.Color(55, 48, 163));
+    }//GEN-LAST:event_menuUsernameBtnComponentShown
+
+    private void menuUsernameBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_menuUsernameBtnActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_menuUsernameBtnActionPerformed
+
+    private void revenueReportBtnMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_revenueReportBtnMouseClicked
+        // TODO add your handling code here:
+        InstructorDashboard lp = new InstructorDashboard();
+        lp.setPreferredSize(new Dimension(400, 300));
+        jPanel4.removeAll();
+        jPanel4.add(lp);
+        jPanel4.revalidate();
+        jPanel4.repaint();
+    }//GEN-LAST:event_revenueReportBtnMouseClicked
 
     private void revenueReportBtnMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_revenueReportBtnMouseEntered
         // TODO add your handling code here:
-        revenueReportBtn.setBackground(new java.awt.Color(13, 148, 136)); // Change to your preferred hover color
+        revenueReportBtn.setBackground(new java.awt.Color(21, 29, 42)); // Change to your preferred hover color
         revenueReportBtn.setOpaque(true);
-        revenueReportBtn.setContentAreaFilled(true); 
-        revenueReportBtn.setBorderPainted(false); 
+        revenueReportBtn.setContentAreaFilled(true);
+        revenueReportBtn.setBorderPainted(false);
         revenueReportBtn.setFocusPainted(false);
         revenueReportBtn.setBorder(null);
     }//GEN-LAST:event_revenueReportBtnMouseEntered
@@ -272,8 +271,8 @@ public class ManagerDashboard extends javax.swing.JFrame {
         // TODO add your handling code here:
         revenueReportBtn.setBackground(new java.awt.Color(30, 41, 59)); // Change to your preferred hover color
         revenueReportBtn.setOpaque(true);
-        revenueReportBtn.setContentAreaFilled(true); 
-        revenueReportBtn.setBorderPainted(false); 
+        revenueReportBtn.setContentAreaFilled(true);
+        revenueReportBtn.setBorderPainted(false);
         revenueReportBtn.setFocusPainted(false);
         revenueReportBtn.setBorder(null);
     }//GEN-LAST:event_revenueReportBtnMouseExited
@@ -284,8 +283,7 @@ public class ManagerDashboard extends javax.swing.JFrame {
 
     private void staffReportBtnMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_staffReportBtnMouseEntered
         // TODO add your handling code here:
-        staffReportBtn.setBackground(new java.awt.Color(13, 148, 136)); // Change to your preferred hover color
-
+        staffReportBtn.setBackground(new java.awt.Color(21, 29, 42)); // Change to your preferred hover color
 
     }//GEN-LAST:event_staffReportBtnMouseEntered
 
@@ -298,9 +296,19 @@ public class ManagerDashboard extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_staffReportBtnActionPerformed
 
+    private void manageAdminBtnMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_manageAdminBtnMouseClicked
+        // TODO add your handling code here:
+        ManagerDashboard lp = new ManagerDashboard();
+        lp.setPreferredSize(new Dimension(400, 300));
+        jPanel4.removeAll();
+        jPanel4.add(lp);
+        jPanel4.revalidate();
+        jPanel4.repaint();
+    }//GEN-LAST:event_manageAdminBtnMouseClicked
+
     private void manageAdminBtnMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_manageAdminBtnMouseEntered
         // TODO add your handling code here:
-        manageAdminBtn.setBackground(new java.awt.Color(13, 148, 136)); // Change to your preferred hover color
+        manageAdminBtn.setBackground(new java.awt.Color(21, 29, 42)); // Change to your preferred hover color
     }//GEN-LAST:event_manageAdminBtnMouseEntered
 
     private void manageAdminBtnMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_manageAdminBtnMouseExited
@@ -312,79 +320,23 @@ public class ManagerDashboard extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_manageAdminBtnActionPerformed
 
-    private void menuUsernameBtnMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_menuUsernameBtnMouseClicked
-        // TODO add your handling code here:
-    }//GEN-LAST:event_menuUsernameBtnMouseClicked
-
-    private void manageAdminBtnMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_manageAdminBtnMouseClicked
-        // TODO add your handling code here:
-        AdminDashboard lp = new AdminDashboard();
-        lp.setPreferredSize(new Dimension(400, 300)); 
-        jPanel4.removeAll();
-        jPanel4.setLayout(new CardLayout());
-        jPanel4.add(lp);
-        jPanel4.revalidate();
-        jPanel4.repaint();
-    }//GEN-LAST:event_manageAdminBtnMouseClicked
-
-    private void revenueReportBtnMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_revenueReportBtnMouseClicked
-        // TODO add your handling code here:
-        InstructorDashboard lp = new InstructorDashboard();
-        lp.setPreferredSize(new Dimension(400, 300)); 
-        jPanel4.removeAll();
-        jPanel4.setLayout(new CardLayout());
-        jPanel4.add(lp);
-        jPanel4.revalidate();
-        jPanel4.repaint();
-    }//GEN-LAST:event_revenueReportBtnMouseClicked
-
-    private void menuUsernameBtnComponentShown(java.awt.event.ComponentEvent evt) {//GEN-FIRST:event_menuUsernameBtnComponentShown
-        // TODO add your handling code here:
-        menuUsernameBtn.setBackground(new java.awt.Color(55, 48, 163));
-    }//GEN-LAST:event_menuUsernameBtnComponentShown
-
-    private void signOutBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_signOutBtnActionPerformed
-        // TODO add your handling code here:
-        
-    }//GEN-LAST:event_signOutBtnActionPerformed
-
     private void signOutBtnMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_signOutBtnMouseEntered
         // TODO add your handling code here:
-        signOutBtn.setBackground(new java.awt.Color(13, 148, 136)); 
+        signOutBtn.setBackground(new java.awt.Color(21, 29, 42));
     }//GEN-LAST:event_signOutBtnMouseEntered
 
     private void signOutBtnMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_signOutBtnMouseExited
         // TODO add your handling code here:
-        signOutBtn.setBackground(new java.awt.Color(30, 41, 59)); 
+        signOutBtn.setBackground(new java.awt.Color(30, 41, 59));
     }//GEN-LAST:event_signOutBtnMouseExited
-    
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
 
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new ManagerDashboard().setVisible(true));
-    }
+    private void signOutBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_signOutBtnActionPerformed
+        // TODO add your handling code here:
+
+    }//GEN-LAST:event_signOutBtnActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButton4;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;

@@ -5,6 +5,11 @@
 /Users/cakwei/VSC/Self-Defence-Academy-MS/src/main/java/com/cakwei/self/defence/academy/ms/Manager.java
 /Users/cakwei/VSC/Self-Defence-Academy-MS/src/main/java/com/cakwei/self/defence/academy/ms/User.java
 /Users/cakwei/VSC/Self-Defence-Academy-MS/src/main/java/com/cakwei/self/defence/academy/ms/ui/AdminDashboard.java
+/Users/cakwei/VSC/Self-Defence-Academy-MS/src/main/java/com/cakwei/self/defence/academy/ms/ui/FacilitiesOfficerDashboard.java
 /Users/cakwei/VSC/Self-Defence-Academy-MS/src/main/java/com/cakwei/self/defence/academy/ms/ui/InstructorDashboard.java
 /Users/cakwei/VSC/Self-Defence-Academy-MS/src/main/java/com/cakwei/self/defence/academy/ms/ui/LoginPage.java
+/Users/cakwei/VSC/Self-Defence-Academy-MS/src/main/java/com/cakwei/self/defence/academy/ms/ui/ManageAdminPanel.java
 /Users/cakwei/VSC/Self-Defence-Academy-MS/src/main/java/com/cakwei/self/defence/academy/ms/ui/ManagerDashboard.java
+/Users/cakwei/VSC/Self-Defence-Academy-MS/src/main/java/com/cakwei/self/defence/academy/ms/ui/NavigationManager.java
+/Users/cakwei/VSC/Self-Defence-Academy-MS/src/main/java/com/cakwei/self/defence/academy/ms/ui/NavigationPage.java
+/Users/cakwei/VSC/Self-Defence-Academy-MS/src/main/java/com/cakwei/self/defence/academy/ms/ui/RegisterPage.java
