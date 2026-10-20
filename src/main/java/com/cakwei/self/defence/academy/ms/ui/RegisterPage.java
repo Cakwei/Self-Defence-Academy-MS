@@ -4,6 +4,11 @@
  */
 package com.cakwei.self.defence.academy.ms.ui;
 
+import com.cakwei.self.defence.academy.ms.service.UserService;
+import java.io.IOException;
+import java.util.Arrays;
+import javax.swing.JOptionPane;
+
 /**
  *
  * @author cakwei
@@ -179,17 +184,31 @@ public class RegisterPage extends javax.swing.JPanel {
         // TODO add your handling code here:
     }//GEN-LAST:event_registerBtnActionPerformed
 
+    private final UserService userService = new UserService();
+
     private void registerBtnMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_registerBtnMouseClicked
-        // TODO add your handling code here:
         String username = usernameInput.getText();
         String email = emailInput.getText();
-        char[]password = passwordInput.getPassword();
-        String emailRegex = "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$";
+        char[] passwordChars = passwordInput.getPassword();
+        String password = new String(passwordChars);
 
-        // If username or password empty, return
-        if (username.isBlank() || password.length <= 0 || !email.matches(emailRegex)) return;
+        try {
+            userService.registerUser(username, email, password, "STUDENT");
 
-        System.out.println(username + " " + email + " " + password);
+            // Clear input fields and sensitive memory
+            Arrays.fill(passwordChars, '0');
+            usernameInput.setText("");
+            emailInput.setText("");
+            passwordInput.setText("");
+
+            JOptionPane.showMessageDialog(this, "Registration successful! You can now log in.", "Registration Success", JOptionPane.INFORMATION_MESSAGE);
+
+            NavigationManager.getInstance().showView(NavigationPage.LOGIN_PAGE);
+        } catch (IllegalArgumentException ex) {
+            JOptionPane.showMessageDialog(this, ex.getMessage(), "Validation Error", JOptionPane.WARNING_MESSAGE);
+        } catch (IOException ex) {
+            JOptionPane.showMessageDialog(this, "Failed to save user: " + ex.getMessage(), "Database Error", JOptionPane.ERROR_MESSAGE);
+        }
     }//GEN-LAST:event_registerBtnMouseClicked
 
     private void usernameInputjTextField3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_usernameInputjTextField3ActionPerformed

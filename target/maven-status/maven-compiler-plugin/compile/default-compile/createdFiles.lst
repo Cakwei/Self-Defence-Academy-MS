@@ -1,4 +1,5 @@
 com/cakwei/self/defence/academy/ms/ui/InstructorDashboard$2.class
+com/cakwei/self/defence/academy/ms/util/UserValidator.class
 com/cakwei/self/defence/academy/ms/Manager.class
 com/cakwei/self/defence/academy/ms/ui/ManageAdminPanel.class
 com/cakwei/self/defence/academy/ms/ui/FacilitiesOfficerDashboard$2.class
@@ -26,8 +27,10 @@ com/cakwei/self/defence/academy/ms/ui/AdminDashboard$2.class
 com/cakwei/self/defence/academy/ms/ui/NavigationManager.class
 com/cakwei/self/defence/academy/ms/Instructor.class
 com/cakwei/self/defence/academy/ms/ui/FacilitiesOfficerDashboard$6.class
+com/cakwei/self/defence/academy/ms/util/PasswordUtils.class
 com/cakwei/self/defence/academy/ms/ui/InstructorDashboard$6.class
 com/cakwei/self/defence/academy/ms/ui/LoginPage$1.class
+com/cakwei/self/defence/academy/ms/service/UserService.class
 com/cakwei/self/defence/academy/ms/ui/InstructorDashboard$1.class
 com/cakwei/self/defence/academy/ms/ui/InstructorDashboard$5.class
 com/cakwei/self/defence/academy/ms/ui/FacilitiesOfficerDashboard$4.class

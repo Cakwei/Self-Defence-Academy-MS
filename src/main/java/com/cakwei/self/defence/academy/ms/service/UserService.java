@@ -1,0 +1,137 @@
+package com.cakwei.self.defence.academy.ms.service;
+
+import com.cakwei.self.defence.academy.ms.User;
+import com.cakwei.self.defence.academy.ms.util.PasswordUtils;
+import com.cakwei.self.defence.academy.ms.util.UserValidator;
+
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardOpenOption;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
+
+public class UserService {
+
+    public static final Path DEFAULT_DB_PATH = Path.of("src/main/java/com/cakwei/self/defence/academy/ms/db/Users.txt");
+    private static final String CSV_HEADER = "userId,username,email,passwordHash,role,createdAt";
+
+    private final Path dbPath;
+
+    public UserService() {
+        this(DEFAULT_DB_PATH);
+    }
+
+    public UserService(Path dbPath) {
+        this.dbPath = dbPath;
+    }
+
+    public Path getDbPath() {
+        return dbPath;
+    }
+
+    
+    // Registers a new user
+    public User registerUser(String rawUsername, String rawEmail, String plainPassword, String role)
+            throws IllegalArgumentException, IOException {
+
+        // Validation
+        String usernameError = UserValidator.validateUsername(rawUsername);
+        if (usernameError != null) {
+            throw new IllegalArgumentException(usernameError);
+        }
+
+        String emailError = UserValidator.validateEmail(rawEmail);
+        if (emailError != null) {
+            throw new IllegalArgumentException(emailError);
+        }
+
+        String passwordError = UserValidator.validatePassword(plainPassword);
+        if (passwordError != null) {
+            throw new IllegalArgumentException(passwordError);
+        }
+
+        String username = UserValidator.sanitizeUsername(rawUsername);
+        String email = UserValidator.normalizeEmail(rawEmail);
+
+        // Uniqueness check
+        if (isUsernameTaken(username)) {
+            throw new IllegalArgumentException("Username '" + username + "' is already taken.");
+        }
+
+        if (isEmailTaken(email)) {
+            throw new IllegalArgumentException("Email '" + email + "' is already registered.");
+        }
+
+        // User object creation
+        String userId = UUID.randomUUID().toString();
+        String hashedPassword = PasswordUtils.hashPassword(plainPassword);
+        String createdAt = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
+        String assignedRole = (role == null || role.isBlank()) ? "STUDENT" : role;
+
+        User user = new User(userId, username, email, hashedPassword, assignedRole, createdAt);
+
+        // Persistence store
+        saveUser(user);
+
+        return user;
+    }
+
+    public boolean isUsernameTaken(String username) throws IOException {
+        String sanitized = UserValidator.sanitizeUsername(username);
+        for (User u : getAllUsers()) {
+            if (u.getUsername().equalsIgnoreCase(sanitized)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public boolean isEmailTaken(String email) throws IOException {
+        String normalized = UserValidator.normalizeEmail(email);
+        for (User u : getAllUsers()) {
+            if (u.getEmail().equalsIgnoreCase(normalized)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public List<User> getAllUsers() throws IOException {
+        List<User> users = new ArrayList<>();
+        if (!Files.exists(dbPath)) {
+            return users;
+        }
+
+        List<String> lines = Files.readAllLines(dbPath);
+        for (String line : lines) {
+            if (line.isBlank()) continue;
+            String[] parts = line.split(",");
+            if (parts.length >= 6) {
+                // Skip header | first row
+                if (parts[0].equalsIgnoreCase("userId") || parts[1].equalsIgnoreCase("username")) {
+                    continue;
+                }
+                User u = User.fromCsvLine(line);
+                if (u != null) {
+                    users.add(u);
+                }
+            }
+        }
+        return users;
+    }
+
+    private synchronized void saveUser(User user) throws IOException {
+        if (dbPath.getParent() != null && !Files.exists(dbPath.getParent())) {
+            Files.createDirectories(dbPath.getParent());
+        }
+        if (!Files.exists(dbPath)) {
+            Files.writeString(dbPath, CSV_HEADER + System.lineSeparator(), StandardOpenOption.CREATE);
+        }
+        Files.writeString(dbPath, user.toCsvLine(), StandardOpenOption.CREATE, StandardOpenOption.APPEND);
+    }
+}
+
