@@ -1,0 +1,85 @@
+# =========================================================================
+# Java & Maven (.gitignore)
+# =========================================================================
+
+# Compiled Java class files
+*.class
+
+# Log files
+*.log
+
+# BlueJ & Mobile Tools for Java files
+*.ctxt
+.mtj.tmp/
+
+# Virtual machine crash logs
+hs_err_pid*
+replay_pid*
+
+# Package Archives (Optional: uncomment if you don't commit third-party jars)
+# *.jar
+# *.war
+# *.nar
+# *.ear
+# *.zip
+# *.tar.gz
+
+# =========================================================================
+# Maven Specific
+# =========================================================================
+
+# Build target directory
+target/
+**/target/
+
+# Maven release and backup files
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+pom.xml.bak
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+
+# Ensure Maven Wrapper JAR is NOT ignored (if using the wrapper setup)
+!/.mvn/wrapper/maven-wrapper.jar
+
+# =========================================================================
+# IDEs & Editors
+# =========================================================================
+
+### IntelliJ IDEA ###
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+### Eclipse ###
+.metadata
+bin/
+tmp/
+.classpath
+.project
+.settings/
+.factorypath
+*.launch
+
+### Visual Studio Code ###
+.vscode/
+
+# =========================================================================
+# Operating System Files
+# =========================================================================
+
+### macOS ###
+.DS_Store
+.AppleDouble
+.LSOverride
+
+### Windows ###
+Thumbs.db
+ehthumbs.db
+desktop.ini
