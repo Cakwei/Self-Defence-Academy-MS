@@ -4,6 +4,10 @@
  */
 package com.cakwei.self.defence.academy.ms.ui;
 
+import com.cakwei.self.defence.academy.ms.Session;
+import java.io.IOException;
+import javax.swing.JOptionPane;
+
 /**
  *
  * @author cakwei
@@ -151,6 +155,12 @@ public class LoginPage extends javax.swing.JPanel {
 
         // If username or password empty, return
         if (username.isBlank() || password.length <= 0) return;
+
+        try {
+        Session.getInstance().logIn(username, new String(password));
+        } catch (IOException e) {
+          JOptionPane.showMessageDialog(this, "An error has occurred! Please try again.", "Application Error", JOptionPane.INFORMATION_MESSAGE);
+        }
 
     }//GEN-LAST:event_loginBtnActionPerformed
 

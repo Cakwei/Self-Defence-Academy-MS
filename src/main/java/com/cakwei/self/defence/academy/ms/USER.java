@@ -1,23 +1,35 @@
 package com.cakwei.self.defence.academy.ms;
 
-public class User {
-    String userId;
-    String username;
-    String email;
-    String password;
-    String role;
-    String createdAt;
+public abstract class User {
+    protected String userId;
+    protected String username;
+    protected String email;
+    protected String password;
+    protected Role role;
+    protected String createdAt;
 
+    // Constructor
     public User() {
     }
 
-    public User(String userId, String username, String email, String password, String role, String createdAt) {
+    public User(String userId, String username, String email, String password, Role role, String createdAt) {
         this.userId = userId;
         this.username = username;
         this.email = email;
         this.password = password;
         this.role = role;
         this.createdAt = createdAt;
+    }
+
+    // Methods
+    public final void logIn() {
+    }
+
+    // Abstract func: Each role subclass display own respective dashboard
+    public abstract NavigationPage getDashboardRoute();
+
+    public void logOut() {
+        System.out.println("User " + username + " logged out.");
     }
 
     public String getUserId() {
@@ -52,11 +64,11 @@ public class User {
         this.password = password;
     }
 
-    public String getRole() {
+    public Role getRole() {
         return role;
     }
 
-    public void setRole(String role) {
+    public void setRole(Role role) {
         this.role = role;
     }
 
@@ -68,27 +80,49 @@ public class User {
         this.createdAt = createdAt;
     }
 
-    public String toCsvLine() {
-        return String.format("%s,%s,%s,%s,%s,%s%n", userId, username, email, password, role, createdAt);
+    // Instantiate subclass matching the given Role, inside constructor has super() to call User superclass
+    public static User create(String userId, String username, String email, String password, Role role, String createdAt) {
+        if (role == null) {
+            role = Role.STUDENT;
+        }
+
+        return switch (role) {
+            case ADMIN -> new Admin(userId, username, email, password, createdAt);
+            case MANAGER -> new Manager(userId, username, email, password, createdAt);
+            case INSTRUCTOR -> new Instructor(userId, username, email, password, createdAt);
+            case STUDENT -> new Student(userId, username, email, password, createdAt);
+            case FACILITIES_OFFICER -> new FacilitiesOfficer(userId, username, email, password, createdAt);
+            case ATTENDANCE_OFFICER -> new AttendanceOfficer(userId, username, email, password, createdAt);
+        };
     }
 
+    public String toCsvLine() {
+        return String.format("%s,%s,%s,%s,%s,%s%n", userId, username, email, password, role.name(), createdAt);
+    }
+
+    
+    // Parse every line from Users.txt and instantiates the respective User subclass
     public static User fromCsvLine(String line) {
-        if (line == null || line.isBlank()) return null;
+        if (line == null || line.isBlank()) {
+            return null;
+        }
         String[] parts = line.split(",");
-        if (parts.length < 6) return null;
-        return new User(
+        if (parts.length < 6) {
+            return null;
+        }
+        Role role;
+        try {
+            role = Role.valueOf(parts[4].trim().toUpperCase());
+        } catch (IllegalArgumentException | NullPointerException e) {
+            role = Role.STUDENT;
+        }
+        return create(
             parts[0].trim(),
             parts[1].trim(),
             parts[2].trim(),
             parts[3].trim(),
-            parts[4].trim(),
+            role,
             parts[5].trim()
         );
-    }
-
-    void logIn() {
-    }
-
-    void logOut() {
     }
 }

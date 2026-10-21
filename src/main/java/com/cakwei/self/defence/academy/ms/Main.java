@@ -2,9 +2,10 @@ package com.cakwei.self.defence.academy.ms;
 
 import com.cakwei.self.defence.academy.ms.ui.AdminDashboard;
 import com.cakwei.self.defence.academy.ms.ui.FacilitiesOfficerDashboard;
+import com.cakwei.self.defence.academy.ms.ui.InstructorDashboard;
 import com.cakwei.self.defence.academy.ms.ui.LoginPage;
+import com.cakwei.self.defence.academy.ms.ui.ManagerDashboard;
 import com.cakwei.self.defence.academy.ms.ui.NavigationManager;
-import com.cakwei.self.defence.academy.ms.ui.NavigationPage;
 import com.cakwei.self.defence.academy.ms.ui.RegisterPage;
 import com.formdev.flatlaf.FlatDarkLaf;
 import javax.swing.JFrame;
@@ -25,6 +26,8 @@ public class Main {
         nav.registerView(NavigationPage.LOGIN_PAGE, new LoginPage());
         nav.registerView(NavigationPage.REGISTER_PAGE, new RegisterPage());
         nav.registerView(NavigationPage.ADMIN_DASHBOARD, new AdminDashboard());
+        nav.registerView(NavigationPage.MANAGER_DASHBOARD, new ManagerDashboard());
+        nav.registerView(NavigationPage.INSTRUCTOR_DASHBOARD, new InstructorDashboard());
         nav.registerView(NavigationPage.FINANCE_OFFICER_DASHBOARD, new FacilitiesOfficerDashboard());
 
         // Set initial page on app first load

@@ -1,5 +1,6 @@
 package com.cakwei.self.defence.academy.ms.service;
 
+import com.cakwei.self.defence.academy.ms.Role;
 import com.cakwei.self.defence.academy.ms.User;
 import com.cakwei.self.defence.academy.ms.util.PasswordUtils;
 import com.cakwei.self.defence.academy.ms.util.UserValidator;
@@ -14,18 +15,18 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
-public class UserService {
+public class UserManager {
 
     public static final Path DEFAULT_DB_PATH = Path.of("src/main/java/com/cakwei/self/defence/academy/ms/db/Users.txt");
     private static final String CSV_HEADER = "userId,username,email,passwordHash,role,createdAt";
 
     private final Path dbPath;
 
-    public UserService() {
+    public UserManager() {
         this(DEFAULT_DB_PATH);
     }
 
-    public UserService(Path dbPath) {
+    public UserManager(Path dbPath) {
         this.dbPath = dbPath;
     }
 
@@ -34,7 +35,7 @@ public class UserService {
     }
 
     
-    // Registers a new user
+    // Registers a new user with validation, uniqueness checks, password hashing, and file persistence
     public User registerUser(String rawUsername, String rawEmail, String plainPassword, String role)
             throws IllegalArgumentException, IOException {
 
@@ -70,9 +71,13 @@ public class UserService {
         String userId = UUID.randomUUID().toString();
         String hashedPassword = PasswordUtils.hashPassword(plainPassword);
         String createdAt = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
-        String assignedRole = (role == null || role.isBlank()) ? "STUDENT" : role;
-
-        User user = new User(userId, username, email, hashedPassword, assignedRole, createdAt);
+        Role assignedRole;
+        try {
+            assignedRole = (role != null) ? Role.valueOf(role.trim().toUpperCase()) : Role.STUDENT;
+        } catch (IllegalArgumentException e) {
+            assignedRole = Role.STUDENT;
+        }
+        User user = User.create(userId, username, email, hashedPassword, assignedRole, createdAt);
 
         // Persistence store
         saveUser(user);
@@ -124,7 +129,7 @@ public class UserService {
         return users;
     }
 
-    private synchronized void saveUser(User user) throws IOException {
+    private void saveUser(User user) throws IOException {
         if (dbPath.getParent() != null && !Files.exists(dbPath.getParent())) {
             Files.createDirectories(dbPath.getParent());
         }

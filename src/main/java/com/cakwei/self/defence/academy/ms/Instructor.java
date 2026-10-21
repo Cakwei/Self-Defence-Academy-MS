@@ -1,8 +1,13 @@
 package com.cakwei.self.defence.academy.ms;
 
-abstract class Instructor {
-    String userId, username, password, role;
-    void logIn() {
+public class Instructor extends User {
+
+    public Instructor(String userId, String username, String email, String password, String createdAt) {
+        super(userId, username, email, password, Role.INSTRUCTOR, createdAt);
     }
-    void logOut() {};
+
+    @Override
+    public NavigationPage getDashboardRoute() {
+        return NavigationPage.INSTRUCTOR_DASHBOARD;
+    }
 }
