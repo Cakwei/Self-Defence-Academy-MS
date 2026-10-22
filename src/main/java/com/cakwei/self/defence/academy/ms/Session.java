@@ -26,7 +26,6 @@ public class Session {
     
     public void logIn(String username, String password) throws IOException {
         List<User> users = userManager.getAllUsers();
-        System.out.println("Before");
         if (username.isBlank() || username == null || password.isBlank() || password == null)
             throw new IllegalArgumentException("One or more input(s) is empty");
 
@@ -37,9 +36,17 @@ public class Session {
                 this.userId = u.getUserId();
                 this.username = u.getUsername(); 
                 this.role = u.getRole();
-                u.logIn(); // Calls the template method on the polymorphic User subclass
+                // u.logIn(); // Calls the template method on the polymorphic User subclass
                 NavigationManager.getInstance().showView(u.getDashboardRoute());
             }
         }
-    }   
+    }
+    
+    public void logOut() {
+        this.userId = null;
+        this.username = null;
+        this.role = null;
+        
+        NavigationManager.getInstance().showView(NavigationPage.LOGIN_PAGE);
+    }
 }

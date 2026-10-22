@@ -4,9 +4,6 @@
  */
 package com.cakwei.self.defence.academy.ms.ui;
 
-import java.awt.CardLayout;
-import java.awt.Dimension;
-
 /**
  *
  * @author cakwei
@@ -96,6 +93,9 @@ public class ManagerDashboard extends javax.swing.JPanel {
         staffReportBtn.setBorder(null);
         staffReportBtn.setOpaque(true);
         staffReportBtn.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                staffReportBtnMouseClicked(evt);
+            }
             public void mouseEntered(java.awt.event.MouseEvent evt) {
                 staffReportBtnMouseEntered(evt);
             }
@@ -250,7 +250,7 @@ public class ManagerDashboard extends javax.swing.JPanel {
     private void revenueReportBtnMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_revenueReportBtnMouseClicked
         // TODO add your handling code here:
         managerChangingPanel.removeAll();
-        managerChangingPanel.add(new ManageAdminPanel());
+        managerChangingPanel.add(new RevenueReportPanel());
         managerChangingPanel.revalidate();
         managerChangingPanel.repaint();
     }//GEN-LAST:event_revenueReportBtnMouseClicked
@@ -334,6 +334,14 @@ public class ManagerDashboard extends javax.swing.JPanel {
         // TODO add your handling code here:
 
     }//GEN-LAST:event_signOutBtnActionPerformed
+
+    private void staffReportBtnMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_staffReportBtnMouseClicked
+        // TODO add your handling code here:
+        managerChangingPanel.removeAll();
+        managerChangingPanel.add(new StaffReportPanel());
+        managerChangingPanel.revalidate();
+        managerChangingPanel.repaint();
+    }//GEN-LAST:event_staffReportBtnMouseClicked
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

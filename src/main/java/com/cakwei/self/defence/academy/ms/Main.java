@@ -7,6 +7,7 @@ import com.cakwei.self.defence.academy.ms.ui.LoginPage;
 import com.cakwei.self.defence.academy.ms.ui.ManagerDashboard;
 import com.cakwei.self.defence.academy.ms.ui.NavigationManager;
 import com.cakwei.self.defence.academy.ms.ui.RegisterPage;
+import com.cakwei.self.defence.academy.ms.ui.StudentDashboard;
 import com.formdev.flatlaf.FlatDarkLaf;
 import javax.swing.JFrame;
 
@@ -29,6 +30,7 @@ public class Main {
         nav.registerView(NavigationPage.MANAGER_DASHBOARD, new ManagerDashboard());
         nav.registerView(NavigationPage.INSTRUCTOR_DASHBOARD, new InstructorDashboard());
         nav.registerView(NavigationPage.FINANCE_OFFICER_DASHBOARD, new FacilitiesOfficerDashboard());
+        nav.registerView(NavigationPage.STUDENT_DASHBOARD, new StudentDashboard());
 
         // Set initial page on app first load
         nav.showView(NavigationPage.REGISTER_PAGE);

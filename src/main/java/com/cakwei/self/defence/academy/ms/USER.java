@@ -1,5 +1,7 @@
 package com.cakwei.self.defence.academy.ms;
 
+import com.cakwei.self.defence.academy.ms.ui.NavigationManager;
+
 public abstract class User {
     protected String userId;
     protected String username;
@@ -21,16 +23,20 @@ public abstract class User {
         this.createdAt = createdAt;
     }
 
-    // Methods
-    public final void logIn() {
-    }
 
     // Abstract func: Each role subclass display own respective dashboard
-    public abstract NavigationPage getDashboardRoute();
+    public NavigationPage getDashboardRoute() {
+        Role role = this.role;   
+        return switch (role) {
+            case ADMIN -> NavigationPage.ADMIN_DASHBOARD;
+            case MANAGER -> NavigationPage.MANAGER_DASHBOARD;
+            case INSTRUCTOR -> NavigationPage.INSTRUCTOR_DASHBOARD;
+            case STUDENT -> NavigationPage.STUDENT_DASHBOARD;
+            case FACILITIES_OFFICER -> NavigationPage.FACILITIES_OFFICER_DASHBOARD;
+            case ATTENDANCE_OFFICER -> NavigationPage.ATTENDANCE_OFFICER_DASHBOARD;
+        };
+    };
 
-    public void logOut() {
-        System.out.println("User " + username + " logged out.");
-    }
 
     public String getUserId() {
         return userId;

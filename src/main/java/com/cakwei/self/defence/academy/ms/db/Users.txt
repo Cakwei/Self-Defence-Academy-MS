@@ -1,2 +1,11 @@
 userId,username,email,passwordHash,role,createdAt
 42223ed9-22ce-4cf5-a65d-d4f75105a346,Cakwei,charlee@cakwei.dev,22f23cc84b1f140b03bd79459c26250dcfdbf0f88a20823295cf152bbc6fa16a,STUDENT,2026-10-21 14:34:05
+a3b8d147-19cb-4c3d-82d8-e146ef9211c4,AlexM,alex.mercer@example.com,22f23cc84b1f140b03bd79459c26250dcfdbf0f88a20823295cf152bbc6fa16a,STUDENT,2026-10-21 15:10:22
+f7c32e81-54a2-4b6f-bc31-291d30f402e1,ProfJane,jane.smith@university.edu,22f23cc84b1f140b03bd79459c26250dcfdbf0f88a20823295cf152bbc6fa16a,INSTRUCTOR,2026-10-21 15:45:00
+b904123a-d671-46bb-9f12-70df5c8fca39,LiamK,liam.k@cakwei.dev,22f23cc84b1f140b03bd79459c26250dcfdbf0f88a20823295cf152bbc6fa16a,STUDENT,2026-10-21 16:20:11
+cd218f09-881e-42c2-aa7a-39b1284d85fe,SophiaV,sophia.varga@example.com,22f23cc84b1f140b03bd79459c26250dcfdbf0f88a20823295cf152bbc6fa16a,STUDENT,2026-10-21 17:05:54
+58e72c11-ef2b-4190-ac92-b43e8d12ef32,DrAlan,alan.turing@university.edu,22f23cc84b1f140b03bd79459c26250dcfdbf0f88a20823295cf152bbc6fa16a,INSTRUCTOR,2026-10-22 09:15:30
+14a9c847-f58c-4b53-ae11-739cda81ef44,ElenaR,elena.rodriguez@example.com,22f23cc84b1f140b03bd79459c26250dcfdbf0f88a20823295cf152bbc6fa16a,STUDENT,2026-10-22 10:02:45
+e8b12f45-3cc2-4411-bd88-9d214af12bc3,MarcusA,marcus.aurelius@cakwei.dev,22f23cc84b1f140b03bd79459c26250dcfdbf0f88a20823295cf152bbc6fa16a,ADMIN,2026-10-22 11:40:19
+63d719fa-fa4e-412e-9bb4-b771e843fa21,ChloeT,chloe.tan@example.com,22f23cc84b1f140b03bd79459c26250dcfdbf0f88a20823295cf152bbc6fa16a,STUDENT,2026-10-22 13:12:05
+29c418fb-79d3-4691-817c-0a2b4cd98fd2,EthanW,ethan.wong@university.edu,22f23cc84b1f140b03bd79459c26250dcfdbf0f88a20823295cf152bbc6fa16a,STUDENT,2026-10-22 14:55:00

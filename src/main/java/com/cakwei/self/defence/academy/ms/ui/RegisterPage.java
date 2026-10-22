@@ -185,7 +185,7 @@ public class RegisterPage extends javax.swing.JPanel {
         // TODO add your handling code here:
     }//GEN-LAST:event_registerBtnActionPerformed
 
-    private final UserService userService = new UserService();
+    private final UserManager userService = new UserManager();
 
     private void registerBtnMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_registerBtnMouseClicked
         String username = usernameInput.getText();
