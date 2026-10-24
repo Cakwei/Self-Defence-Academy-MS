@@ -5,14 +5,10 @@
 package com.cakwei.self.defence.academy.ms.ui;
 
 import com.cakwei.self.defence.academy.ms.RevenueReport;
+import java.awt.Dimension;
 import java.io.IOException;
-import java.time.LocalDate;
-import java.time.format.DateTimeParseException;
 import java.util.List;
-import javax.swing.JLabel;
 import javax.swing.JOptionPane;
-import javax.swing.JPanel;
-import javax.swing.JTextField;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableRowSorter;
 
@@ -63,31 +59,27 @@ public class RevenueReportPanel extends javax.swing.JPanel {
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jLabel7, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, Short.MAX_VALUE))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                .addGap(0, 0, Short.MAX_VALUE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(jLabel8)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jTextField4, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
-            .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addGroup(jPanel1Layout.createSequentialGroup()
-                    .addContainerGap()
-                    .addComponent(jLabel7, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addContainerGap(431, Short.MAX_VALUE)))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                .addContainerGap(67, Short.MAX_VALUE)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jLabel7, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, Short.MAX_VALUE)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE, false)
                     .addComponent(jTextField4)
                     .addComponent(jLabel8))
-                .addContainerGap())
-            .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addGroup(jPanel1Layout.createSequentialGroup()
-                    .addGap(27, 27, 27)
-                    .addComponent(jLabel7, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addContainerGap(27, Short.MAX_VALUE)))
+                .addGap(5, 5, 5))
         );
 
         jTable4.setModel(new javax.swing.table.DefaultTableModel(
@@ -119,7 +111,7 @@ public class RevenueReportPanel extends javax.swing.JPanel {
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jScrollPane4, javax.swing.GroupLayout.DEFAULT_SIZE, 670, Short.MAX_VALUE)
+                .addComponent(jScrollPane4, javax.swing.GroupLayout.DEFAULT_SIZE, 731, Short.MAX_VALUE)
                 .addContainerGap())
             .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
@@ -128,7 +120,7 @@ public class RevenueReportPanel extends javax.swing.JPanel {
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(0, 0, 0)
-                .addComponent(jScrollPane4, javax.swing.GroupLayout.DEFAULT_SIZE, 304, Short.MAX_VALUE)
+                .addComponent(jScrollPane4, javax.swing.GroupLayout.DEFAULT_SIZE, 305, Short.MAX_VALUE)
                 .addContainerGap())
         );
     }// </editor-fold>//GEN-END:initComponents
@@ -246,65 +238,19 @@ public class RevenueReportPanel extends javax.swing.JPanel {
         String currentFee = String.valueOf(tableModel.getValueAt(modelRow, 3));
         String currentDate = String.valueOf(tableModel.getValueAt(modelRow, 4));
 
-        EditRevenueReport editRevenueReport = new EditRevenueReport();
+        java.awt.Frame parentFrame = (java.awt.Frame) javax.swing.SwingUtilities.getWindowAncestor(this);
+        EditRevenueReport editRevenueReport = new EditRevenueReport(parentFrame, true);
+        editRevenueReport.setRegistrationId(regId);
         editRevenueReport.studentInput.setText(currentStudent);
         editRevenueReport.classInput.setText(currentClass);
         editRevenueReport.feeInput.setText(currentFee);
         editRevenueReport.dateInput.setText(currentDate);
-        
-        int option = JOptionPane.showConfirmDialog(
-            this,
-            editRevenueReport,
-            "Edit Revenue Record (" + regId + ")",
-            JOptionPane.OK_CANCEL_OPTION,
-            JOptionPane.PLAIN_MESSAGE
-        );
+        editRevenueReport.setLocationRelativeTo(this);
+        editRevenueReport.setSize(new Dimension(300, 350));
+        editRevenueReport.setVisible(true);
 
-        if (option == JOptionPane.OK_OPTION) {
-            String newStudent = editRevenueReport.studentInput.getText().trim();
-            String newClass = editRevenueReport.classInput.getText().trim();
-            String feeText = editRevenueReport.feeInput.getText().trim();
-            String newDate = editRevenueReport.dateInput.getText().trim();
-
-            if (newStudent.isEmpty() || newClass.isEmpty() || feeText.isEmpty() || newDate.isEmpty()) {
-                JOptionPane.showMessageDialog(this, "All fields are required.", "Validation Error", JOptionPane.ERROR_MESSAGE);
-                return;
-            }
-
-            double newFee;
-            try {
-                newFee = Double.parseDouble(feeText);
-                if (newFee < 0) {
-                    JOptionPane.showMessageDialog(this, "Fee must be a non-negative number.", "Validation Error", JOptionPane.ERROR_MESSAGE);
-                    return;
-                }
-            } catch (NumberFormatException ex) {
-                JOptionPane.showMessageDialog(this, "Please enter a valid numeric fee.", "Validation Error", JOptionPane.ERROR_MESSAGE);
-                return;
-            }
-
-            try {
-                LocalDate.parse(newDate);
-            } catch (DateTimeParseException ex) {
-                JOptionPane.showMessageDialog(this, "Date must follow YYYY-MM-DD format (e.g. 2026-10-15).", "Validation Error", JOptionPane.ERROR_MESSAGE);
-                return;
-            }
-
-            RevenueReport updated = new RevenueReport(regId, newStudent, newClass, newFee, newDate);
-            try {
-                boolean success = revenueReportService.updateRecord(updated);
-                if (success) {
-                    tableModel.setValueAt(newStudent, modelRow, 1);
-                    tableModel.setValueAt(newClass, modelRow, 2);
-                    tableModel.setValueAt(String.format(java.util.Locale.US, "%.2f", newFee), modelRow, 3);
-                    tableModel.setValueAt(newDate, modelRow, 4);
-                    JOptionPane.showMessageDialog(this, "Record updated successfully!", "Success", JOptionPane.INFORMATION_MESSAGE);
-                } else {
-                    JOptionPane.showMessageDialog(this, "Record with ID " + regId + " was not found.", "Error", JOptionPane.ERROR_MESSAGE);
-                }
-            } catch (IOException ex) {
-                JOptionPane.showMessageDialog(this, "Failed to persist changes: " + ex.getMessage(), "File Error", JOptionPane.ERROR_MESSAGE);
-            }
+        if (editRevenueReport.isSaved()) {
+            loadTableData();
         }
     }
 
@@ -340,7 +286,6 @@ public class RevenueReportPanel extends javax.swing.JPanel {
             }
         }
     }
-
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel jLabel7;
