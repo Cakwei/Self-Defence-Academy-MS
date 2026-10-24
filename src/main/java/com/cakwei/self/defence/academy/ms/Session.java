@@ -2,7 +2,7 @@ package com.cakwei.self.defence.academy.ms;
 
 import com.cakwei.self.defence.academy.ms.managers.UserManager;
 import com.cakwei.self.defence.academy.ms.managers.NavigationManager;
-import com.cakwei.self.defence.academy.ms.util.PasswordUtils;
+import com.cakwei.self.defence.academy.ms.utils.PasswordUtils;
 import java.io.IOException;
 import java.util.List;
 

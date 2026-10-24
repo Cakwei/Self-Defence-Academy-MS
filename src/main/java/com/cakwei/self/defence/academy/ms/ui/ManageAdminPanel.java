@@ -4,6 +4,9 @@
  */
 package com.cakwei.self.defence.academy.ms.ui;
 
+import java.awt.Frame;
+import static javax.swing.SwingUtilities.getWindowAncestor;
+
 /**
  *
  * @author cakwei
@@ -135,9 +138,10 @@ public class ManageAdminPanel extends javax.swing.JPanel {
 
     private void addAdminBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_addAdminBtnActionPerformed
         // Get parentFrame
-        java.awt.Frame parentFrame = (java.awt.Frame) javax.swing.SwingUtilities.getWindowAncestor(this);
+        Frame parentFrame = (Frame) getWindowAncestor(this);
         // Modal param = TRUE, prevents clicking outside of dialog
         AddAdmin dialog = new AddAdmin(parentFrame, true);
+        dialog.setTitle("Add/Create an Admin");
         dialog.setLocationRelativeTo(this);
         dialog.setVisible(true);
     }//GEN-LAST:event_addAdminBtnActionPerformed

@@ -250,7 +250,8 @@ public class ManagerDashboard extends javax.swing.JPanel {
     private void revenueReportBtnMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_revenueReportBtnMouseClicked
         // TODO add your handling code here:
         managerChangingPanel.removeAll();
-        managerChangingPanel.add(new RevenueReportPanel());
+        managerChangingPanel.setLayout(new java.awt.BorderLayout());
+        managerChangingPanel.add(new RevenueReportPanel(), java.awt.BorderLayout.CENTER);
         managerChangingPanel.revalidate();
         managerChangingPanel.repaint();
     }//GEN-LAST:event_revenueReportBtnMouseClicked

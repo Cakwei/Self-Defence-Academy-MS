@@ -4,17 +4,36 @@
  */
 package com.cakwei.self.defence.academy.ms.ui;
 
+import com.cakwei.self.defence.academy.ms.RevenueReport;
+import java.io.IOException;
+import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
+import java.util.List;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JTextField;
+import javax.swing.table.DefaultTableModel;
+import javax.swing.table.TableRowSorter;
+
 /**
  *
  * @author cakwei
  */
 public class RevenueReportPanel extends javax.swing.JPanel {
 
+    private DefaultTableModel tableModel;
+    private TableRowSorter<DefaultTableModel> rowSorter;
+    private final RevenueReport revenueReportService = new RevenueReport();
+
     /**
      * Creates new form ManageAdminPanel
      */
     public RevenueReportPanel() {
         initComponents();
+        setupTable();
+        loadTableData();
+        setupSearch();
     }
 
     /**
@@ -38,7 +57,7 @@ public class RevenueReportPanel extends javax.swing.JPanel {
         jLabel7.setFont(new java.awt.Font("Helvetica Neue", 1, 32)); // NOI18N
         jLabel7.setText("<html><p>Revenue Report</p></html>");
 
-        jLabel8.setText("Search admin:");
+        jLabel8.setText("Search:");
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -48,7 +67,7 @@ public class RevenueReportPanel extends javax.swing.JPanel {
                 .addGap(0, 0, Short.MAX_VALUE)
                 .addComponent(jLabel8)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jTextField4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(jTextField4, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
             .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                 .addGroup(jPanel1Layout.createSequentialGroup()
@@ -87,6 +106,11 @@ public class RevenueReportPanel extends javax.swing.JPanel {
                 jTable4MouseClicked(evt);
             }
         });
+        jTable4.addComponentListener(new java.awt.event.ComponentAdapter() {
+            public void componentShown(java.awt.event.ComponentEvent evt) {
+                jTable4ComponentShown(evt);
+            }
+        });
         jScrollPane4.setViewportView(jTable4);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
@@ -95,7 +119,7 @@ public class RevenueReportPanel extends javax.swing.JPanel {
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jScrollPane4, javax.swing.GroupLayout.DEFAULT_SIZE, 633, Short.MAX_VALUE)
+                .addComponent(jScrollPane4, javax.swing.GroupLayout.DEFAULT_SIZE, 670, Short.MAX_VALUE)
                 .addContainerGap())
             .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
@@ -103,21 +127,219 @@ public class RevenueReportPanel extends javax.swing.JPanel {
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGap(0, 0, 0)
                 .addComponent(jScrollPane4, javax.swing.GroupLayout.DEFAULT_SIZE, 304, Short.MAX_VALUE)
                 .addContainerGap())
         );
     }// </editor-fold>//GEN-END:initComponents
 
     private void formHierarchyChanged(java.awt.event.HierarchyEvent evt) {//GEN-FIRST:event_formHierarchyChanged
-        // TODO add your handling code here:
+        if ((evt.getChangeFlags() & java.awt.event.HierarchyEvent.SHOWING_CHANGED) != 0 && isShowing()) {
+            loadTableData();
+        }
     }//GEN-LAST:event_formHierarchyChanged
 
     private void jTable4MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jTable4MouseClicked
-        // TODO add your handling code here:
-        
-        
+        // Handled via TableActionEditor
     }//GEN-LAST:event_jTable4MouseClicked
+
+    private void jTable4ComponentShown(java.awt.event.ComponentEvent evt) {//GEN-FIRST:event_jTable4ComponentShown
+        loadTableData();
+    }//GEN-LAST:event_jTable4ComponentShown
+
+    private void setupTable() {
+        jTable4.setRowHeight(38);
+
+        String[] columnNames = {"Registration ID", "Student Name", "Class Name", "Fee ($)", "Date", "Action"};
+        tableModel = new DefaultTableModel(columnNames, 0) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return column == 5; // Only the Action column is editable/clickable
+            }
+
+            @Override
+            public Class<?> getColumnClass(int columnIndex) {
+                return String.class;
+            }
+        };
+        jTable4.setModel(tableModel);
+
+        rowSorter = new TableRowSorter<>(tableModel);
+        jTable4.setRowSorter(rowSorter);
+
+        int actionCol = 5;
+        jTable4.getColumnModel().getColumn(actionCol).setMinWidth(160);
+        jTable4.getColumnModel().getColumn(actionCol).setMaxWidth(180);
+        jTable4.getColumnModel().getColumn(actionCol).setPreferredWidth(170);
+
+        jTable4.getColumnModel().getColumn(actionCol).setCellRenderer(new TableActionRenderer());
+        jTable4.getColumnModel().getColumn(actionCol).setCellEditor(new TableActionEditor(new TableActionCallback() {
+            @Override
+            public void onEdit(int row) {
+                handleEditRow(row);
+            }
+
+            @Override
+            public void onDelete(int row) {
+                handleDeleteRow(row);
+            }
+        }));
+    }
+
+    public void loadTableData() {
+        if (tableModel == null) {
+            return;
+        }
+        tableModel.setRowCount(0);
+        List<RevenueReport> records = revenueReportService.loadAllRecords();
+        for (RevenueReport r : records) {
+            tableModel.addRow(new Object[]{
+                r.getRegistrationId(),
+                r.getStudentName(),
+                r.getClassName(),
+                String.format(java.util.Locale.US, "%.2f", r.getFee()),
+                r.getDate(),
+                ""
+            });
+        }
+    }
+
+    private void setupSearch() {
+        jLabel8.setText("Search records:");
+        jTextField4.setToolTipText("Filter by student, class, ID or date");
+        jTextField4.getDocument().addDocumentListener(new javax.swing.event.DocumentListener() {
+            @Override
+            public void insertUpdate(javax.swing.event.DocumentEvent e) {
+                applyFilter();
+            }
+
+            @Override
+            public void removeUpdate(javax.swing.event.DocumentEvent e) {
+                applyFilter();
+            }
+
+            @Override
+            public void changedUpdate(javax.swing.event.DocumentEvent e) {
+                applyFilter();
+            }
+
+            private void applyFilter() {
+                String text = jTextField4.getText().trim();
+                if (text.isEmpty()) {
+                    rowSorter.setRowFilter(null);
+                } else {
+                    rowSorter.setRowFilter(javax.swing.RowFilter.regexFilter("(?i)" + java.util.regex.Pattern.quote(text)));
+                }
+            }
+        });
+    }
+
+    private void handleEditRow(int viewRow) {
+        if (viewRow < 0) {
+            return;
+        }
+        int modelRow = jTable4.convertRowIndexToModel(viewRow);
+
+        String regId = String.valueOf(tableModel.getValueAt(modelRow, 0));
+        String currentStudent = String.valueOf(tableModel.getValueAt(modelRow, 1));
+        String currentClass = String.valueOf(tableModel.getValueAt(modelRow, 2));
+        String currentFee = String.valueOf(tableModel.getValueAt(modelRow, 3));
+        String currentDate = String.valueOf(tableModel.getValueAt(modelRow, 4));
+
+        EditRevenueReport editRevenueReport = new EditRevenueReport();
+        editRevenueReport.studentInput.setText(currentStudent);
+        editRevenueReport.classInput.setText(currentClass);
+        editRevenueReport.feeInput.setText(currentFee);
+        editRevenueReport.dateInput.setText(currentDate);
+        
+        int option = JOptionPane.showConfirmDialog(
+            this,
+            editRevenueReport,
+            "Edit Revenue Record (" + regId + ")",
+            JOptionPane.OK_CANCEL_OPTION,
+            JOptionPane.PLAIN_MESSAGE
+        );
+
+        if (option == JOptionPane.OK_OPTION) {
+            String newStudent = editRevenueReport.studentInput.getText().trim();
+            String newClass = editRevenueReport.classInput.getText().trim();
+            String feeText = editRevenueReport.feeInput.getText().trim();
+            String newDate = editRevenueReport.dateInput.getText().trim();
+
+            if (newStudent.isEmpty() || newClass.isEmpty() || feeText.isEmpty() || newDate.isEmpty()) {
+                JOptionPane.showMessageDialog(this, "All fields are required.", "Validation Error", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+
+            double newFee;
+            try {
+                newFee = Double.parseDouble(feeText);
+                if (newFee < 0) {
+                    JOptionPane.showMessageDialog(this, "Fee must be a non-negative number.", "Validation Error", JOptionPane.ERROR_MESSAGE);
+                    return;
+                }
+            } catch (NumberFormatException ex) {
+                JOptionPane.showMessageDialog(this, "Please enter a valid numeric fee.", "Validation Error", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+
+            try {
+                LocalDate.parse(newDate);
+            } catch (DateTimeParseException ex) {
+                JOptionPane.showMessageDialog(this, "Date must follow YYYY-MM-DD format (e.g. 2026-10-15).", "Validation Error", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+
+            RevenueReport updated = new RevenueReport(regId, newStudent, newClass, newFee, newDate);
+            try {
+                boolean success = revenueReportService.updateRecord(updated);
+                if (success) {
+                    tableModel.setValueAt(newStudent, modelRow, 1);
+                    tableModel.setValueAt(newClass, modelRow, 2);
+                    tableModel.setValueAt(String.format(java.util.Locale.US, "%.2f", newFee), modelRow, 3);
+                    tableModel.setValueAt(newDate, modelRow, 4);
+                    JOptionPane.showMessageDialog(this, "Record updated successfully!", "Success", JOptionPane.INFORMATION_MESSAGE);
+                } else {
+                    JOptionPane.showMessageDialog(this, "Record with ID " + regId + " was not found.", "Error", JOptionPane.ERROR_MESSAGE);
+                }
+            } catch (IOException ex) {
+                JOptionPane.showMessageDialog(this, "Failed to persist changes: " + ex.getMessage(), "File Error", JOptionPane.ERROR_MESSAGE);
+            }
+        }
+    }
+
+    private void handleDeleteRow(int viewRow) {
+        if (viewRow < 0) {
+            return;
+        }
+        int modelRow = jTable4.convertRowIndexToModel(viewRow);
+
+        String regId = String.valueOf(tableModel.getValueAt(modelRow, 0));
+        String studentName = String.valueOf(tableModel.getValueAt(modelRow, 1));
+        String className = String.valueOf(tableModel.getValueAt(modelRow, 2));
+
+        int confirm = JOptionPane.showConfirmDialog(
+            this,
+            "Are you sure you want to delete this record?\n\nRegistration: " + regId + "\nStudent: " + studentName + "\nClass: " + className,
+            "Confirm Delete",
+            JOptionPane.YES_NO_OPTION,
+            JOptionPane.WARNING_MESSAGE
+        );
+
+        if (confirm == JOptionPane.YES_OPTION) {
+            try {
+                boolean success = revenueReportService.deleteRecord(regId);
+                if (success) {
+                    tableModel.removeRow(modelRow);
+                    JOptionPane.showMessageDialog(this, "Record deleted successfully!", "Deleted", JOptionPane.INFORMATION_MESSAGE);
+                } else {
+                    JOptionPane.showMessageDialog(this, "Record with ID " + regId + " was not found.", "Error", JOptionPane.ERROR_MESSAGE);
+                }
+            } catch (IOException ex) {
+                JOptionPane.showMessageDialog(this, "Failed to delete record: " + ex.getMessage(), "File Error", JOptionPane.ERROR_MESSAGE);
+            }
+        }
+    }
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

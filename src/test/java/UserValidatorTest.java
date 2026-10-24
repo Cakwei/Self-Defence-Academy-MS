@@ -1,6 +1,6 @@
 package com.cakwei.self.defence.academy.ms;
 
-import com.cakwei.self.defence.academy.ms.util.UserValidator;
+import com.cakwei.self.defence.academy.ms.utils.UserValidator;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;

@@ -1,0 +1,148 @@
+package com.cakwei.self.defence.academy.ms;
+
+import com.cakwei.self.defence.academy.ms.managers.UserManager;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+
+import java.io.IOException;
+import java.nio.file.Path;
+import java.util.Map;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+public class ReportTest {
+
+    @TempDir
+    Path tempDir;
+
+    private UserManager userManager;
+    private Path userDbPath;
+    private Path revenueDbPath;
+
+    @BeforeEach
+    public void setUp() throws IOException {
+        userDbPath = tempDir.resolve("TestUsers.txt");
+        revenueDbPath = tempDir.resolve("TestRevenue.txt");
+
+        userManager = new UserManager(userDbPath);
+
+        // Populate mock users across staff and student roles
+        userManager.registerUser("admin_one", "admin1@test.com", "Admin@1234", Role.ADMIN);
+        userManager.registerUser("admin_two", "admin2@test.com", "Admin@5678", Role.ADMIN);
+        userManager.registerUser("coach_mike", "mike@test.com", "Coach@1234", Role.INSTRUCTOR);
+        userManager.registerUser("coach_sarah", "sarah@test.com", "Coach@5678", Role.INSTRUCTOR);
+        userManager.registerUser("officer_bob", "bob@test.com", "Officer@123", Role.FACILITIES_OFFICER);
+        userManager.registerUser("student_leo", "leo@test.com", "Student@123", Role.STUDENT); // Should be excluded from staff
+
+        // Populate mock revenue transactions
+        RevenueReport initReport = new RevenueReport(2026, null, revenueDbPath);
+        initReport.saveRecord(new RevenueReport("REG-01", "Leo", "Judo", 100.0, "2026-10-01"));
+        initReport.saveRecord(new RevenueReport("REG-02", "Alex", "Karate", 150.0, "2026-10-15"));
+        initReport.saveRecord(new RevenueReport("REG-03", "Elena", "Boxing", 120.0, "2026-09-20"));
+        initReport.saveRecord(new RevenueReport("REG-04", "Marcus", "Krav Maga", 200.0, "2025-10-10")); // Different year
+    }
+
+    @Test
+    public void testStaffReportAllStaffAndHeadcounts() {
+        StaffReport report = new StaffReport(userManager);
+        report.setFilters(null, null);
+        report.generate();
+
+        // 2 Admins, 2 Instructors, 1 Facilities Officer = 5 total staff
+        assertEquals(5, report.getFilteredStaff().size());
+
+        Map<Role, Integer> headcounts = report.getHeadcountByRole();
+        assertEquals(2, headcounts.get(Role.ADMIN));
+        assertEquals(2, headcounts.get(Role.INSTRUCTOR));
+        assertEquals(1, headcounts.get(Role.FACILITIES_OFFICER));
+
+        // Table headers and rows
+        assertEquals(5, report.getColumnNames().length);
+        assertEquals(5, report.getTableData().length);
+    }
+
+    @Test
+    public void testStaffReportFilterByRole() {
+        StaffReport report = new StaffReport(userManager);
+        report.setFilters(Role.INSTRUCTOR, null);
+        report.generate();
+
+        assertEquals(2, report.getFilteredStaff().size());
+        for (User u : report.getFilteredStaff()) {
+            assertEquals(Role.INSTRUCTOR, u.getRole());
+        }
+    }
+
+    @Test
+    public void testStaffReportFilterByName() {
+        StaffReport report = new StaffReport(userManager);
+        report.setFilters(null, "sarah");
+        report.generate();
+
+        assertEquals(1, report.getFilteredStaff().size());
+        assertEquals("coach_sarah", report.getFilteredStaff().get(0).getUsername());
+    }
+
+    @Test
+    public void testRevenueReportAnnual() {
+        RevenueReport report = new RevenueReport(2026, null, revenueDbPath);
+        report.generate();
+
+        // 3 records in 2026 ($100 + $150 + $120 = $370.0)
+        assertEquals(3, report.getTotalRegistrations());
+        assertEquals(370.0, report.getTotalRevenue(), 0.01);
+        assertEquals(3, report.getTableData().length);
+        assertTrue(report.getSummaryText().contains("370.00"));
+    }
+
+    @Test
+    public void testRevenueReportMonthly() {
+        RevenueReport report = new RevenueReport(2026, 10, revenueDbPath); // October 2026
+        report.generate();
+
+        // 2 records in October 2026 ($100 + $150 = $250.0)
+        assertEquals(2, report.getTotalRegistrations());
+        assertEquals(250.0, report.getTotalRevenue(), 0.01);
+        assertEquals(2, report.getTableData().length);
+        assertTrue(report.getSummaryText().contains("250.00"));
+    }
+
+    @Test
+    public void testDeleteRecord() throws IOException {
+        RevenueReport report = new RevenueReport(revenueDbPath);
+        assertEquals(4, report.loadAllRecords().size());
+
+        boolean deleted = report.deleteRecord("REG-02");
+        assertTrue(deleted);
+        assertEquals(3, report.loadAllRecords().size());
+
+        boolean notFound = report.deleteRecord("NON_EXISTENT");
+        assertFalse(notFound);
+    }
+
+    @Test
+    public void testUpdateRecord() throws IOException {
+        RevenueReport report = new RevenueReport(revenueDbPath);
+        RevenueReport updated = new RevenueReport("REG-01", "Leo Updated", "Judo Advanced", 180.0, "2026-10-02");
+        boolean success = report.updateRecord(updated);
+        assertTrue(success);
+
+        RevenueReport found = report.loadAllRecords().stream()
+                .filter(r -> "REG-01".equals(r.getRegistrationId()))
+                .findFirst().orElse(null);
+        assertNotNull(found);
+        assertEquals("Leo Updated", found.getStudentName());
+        assertEquals("Judo Advanced", found.getClassName());
+        assertEquals(180.0, found.getFee(), 0.001);
+        assertEquals("2026-10-02", found.getDate());
+    }
+
+    @Test
+    public void testRevenueReportPanelInitialization() {
+        System.setProperty("java.awt.headless", "true");
+        com.cakwei.self.defence.academy.ms.ui.RevenueReportPanel panel = new com.cakwei.self.defence.academy.ms.ui.RevenueReportPanel();
+        assertNotNull(panel);
+    }
+}
+

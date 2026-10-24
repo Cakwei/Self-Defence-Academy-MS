@@ -12,7 +12,7 @@ import com.formdev.flatlaf.FlatDarkLaf;
 import javax.swing.JFrame;
 
 public class Main {
-     void main(String[] args) {
+    void main(String[] args) {
         System.out.println("Starting Application");
         FlatDarkLaf.setup(); 
         

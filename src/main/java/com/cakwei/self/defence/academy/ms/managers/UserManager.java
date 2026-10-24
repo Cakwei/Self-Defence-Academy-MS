@@ -2,8 +2,8 @@ package com.cakwei.self.defence.academy.ms.managers;
 
 import com.cakwei.self.defence.academy.ms.Role;
 import com.cakwei.self.defence.academy.ms.User;
-import com.cakwei.self.defence.academy.ms.util.PasswordUtils;
-import com.cakwei.self.defence.academy.ms.util.UserValidator;
+import com.cakwei.self.defence.academy.ms.utils.PasswordUtils;
+import com.cakwei.self.defence.academy.ms.utils.UserValidator;
 
 import java.io.IOException;
 import java.nio.file.Files;

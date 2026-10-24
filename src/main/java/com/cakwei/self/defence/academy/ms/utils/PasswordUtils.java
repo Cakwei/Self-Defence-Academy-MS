@@ -1,4 +1,4 @@
-package com.cakwei.self.defence.academy.ms.util;
+package com.cakwei.self.defence.academy.ms.utils;
 
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
