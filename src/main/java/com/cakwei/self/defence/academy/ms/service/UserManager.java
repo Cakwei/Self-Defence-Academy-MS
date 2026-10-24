@@ -35,8 +35,20 @@ public class UserManager {
     }
 
     
-    // Registers a new user with validation, uniqueness checks, password hashing, and file persistence
+    // Registers a new user with string role
     public User registerUser(String rawUsername, String rawEmail, String plainPassword, String role)
+            throws IllegalArgumentException, IOException {
+        Role assignedRole;
+        try {
+            assignedRole = (role != null) ? Role.valueOf(role.trim().toUpperCase()) : Role.STUDENT;
+        } catch (IllegalArgumentException e) {
+            assignedRole = Role.STUDENT;
+        }
+        return registerUser(rawUsername, rawEmail, plainPassword, assignedRole);
+    }
+
+    // Registers a new user with validation, uniqueness checks, password hashing, and file persistence
+    public User registerUser(String rawUsername, String rawEmail, String plainPassword, Role role)
             throws IllegalArgumentException, IOException {
 
         // Validation
@@ -71,12 +83,7 @@ public class UserManager {
         String userId = UUID.randomUUID().toString();
         String hashedPassword = PasswordUtils.hashPassword(plainPassword);
         String createdAt = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
-        Role assignedRole;
-        try {
-            assignedRole = (role != null) ? Role.valueOf(role.trim().toUpperCase()) : Role.STUDENT;
-        } catch (IllegalArgumentException e) {
-            assignedRole = Role.STUDENT;
-        }
+        Role assignedRole = (role != null) ? role : Role.STUDENT;
         User user = User.create(userId, username, email, hashedPassword, assignedRole, createdAt);
 
         // Persistence store
