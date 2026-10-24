@@ -1,4 +1,4 @@
-package com.cakwei.self.defence.academy.ms.ui;
+package com.cakwei.self.defence.academy.ms.managers;
 
 import com.cakwei.self.defence.academy.ms.NavigationPage;
 import java.awt.CardLayout;

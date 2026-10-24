@@ -1,0 +1,8 @@
+registrationId,studentName,className,fee,date
+REG-1001,Alex Mercer,Judo Fundamentals,120.00,2026-10-05
+REG-1002,Liam King,Karate Advanced,150.00,2026-10-12
+REG-1003,Sophia Varga,Taekwondo Sparring,140.00,2026-10-18
+REG-1004,Elena Rodriguez,Krav Maga Defense,180.00,2026-09-15
+REG-1005,Chloe Tan,Brazilian Jiu-Jitsu,160.00,2026-09-22
+REG-1006,Ethan Wong,Boxing Basics,110.00,2025-11-10
+

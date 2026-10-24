@@ -126,6 +126,7 @@ public class ManageAdminPanel extends javax.swing.JPanel {
         jTable4.revalidate();
         jTable4.repaint();
         
+        
     }//GEN-LAST:event_jTable4ComponentShown
 
     private void addAdminBtnMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_addAdminBtnMouseClicked

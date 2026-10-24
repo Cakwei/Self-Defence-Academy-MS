@@ -1,4 +1,4 @@
-package com.cakwei.self.defence.academy.ms.service;
+package com.cakwei.self.defence.academy.ms.managers;
 
 import com.cakwei.self.defence.academy.ms.Role;
 import com.cakwei.self.defence.academy.ms.User;

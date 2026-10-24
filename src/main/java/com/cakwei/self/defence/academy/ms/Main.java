@@ -5,7 +5,7 @@ import com.cakwei.self.defence.academy.ms.ui.FacilitiesOfficerDashboard;
 import com.cakwei.self.defence.academy.ms.ui.InstructorDashboard;
 import com.cakwei.self.defence.academy.ms.ui.LoginPage;
 import com.cakwei.self.defence.academy.ms.ui.ManagerDashboard;
-import com.cakwei.self.defence.academy.ms.ui.NavigationManager;
+import com.cakwei.self.defence.academy.ms.managers.NavigationManager;
 import com.cakwei.self.defence.academy.ms.ui.RegisterPage;
 import com.cakwei.self.defence.academy.ms.ui.StudentDashboard;
 import com.formdev.flatlaf.FlatDarkLaf;

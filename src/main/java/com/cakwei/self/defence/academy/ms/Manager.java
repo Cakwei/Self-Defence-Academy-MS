@@ -1,9 +1,9 @@
 package com.cakwei.self.defence.academy.ms;
 
-import com.cakwei.self.defence.academy.ms.service.UserManager;
+import com.cakwei.self.defence.academy.ms.managers.UserManager;
 import java.io.IOException;
+import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -53,58 +53,54 @@ public class Manager extends User {
         return false;
     }
 
-    // Retrieves the complete staff report covering:
-    // Administrator, Instructor, and Facilities Officer.
+    // STAFF REPORT (Delegates to StaffReport)
+    public StaffReport generateStaffReport(Role roleFilter, String nameFilter) {
+        StaffReport report = new StaffReport(userManager);
+        report.setFilters(roleFilter, nameFilter);
+        report.generate();
+        return report;
+    }
+    
     public List<User> viewStaffReport() {
-        // TODO: Retrieve all users where role is ADMIN, INSTRUCTOR, or FACILITIES_OFFICER
-        return new ArrayList<>();
+        return generateStaffReport(null, null).getFilteredStaff();
     }
 
-    // Filters the staff report by role and/or staff name.
     public List<User> searchStaffReport(Role roleFilter, String nameFilter) {
-        // TODO: Filter viewStaffReport() matching roleFilter (if non-null) and nameFilter
-        return new ArrayList<>();
+        return generateStaffReport(roleFilter, nameFilter).getFilteredStaff();
     }
 
-    // Aggregates the total headcount of staff for each staff role.
     public Map<Role, Integer> getStaffCountByRole() {
-        // TODO: Count occurrences of ADMIN, INSTRUCTOR, and FACILITIES_OFFICER in staff list
-        return new HashMap<>();
+        return generateStaffReport(null, null).getHeadcountByRole();
     }
 
-    // Retrieves all recorded revenue records.
-    public List<RevenueRecord> viewRevenueReport() {
-        // TODO: Load all revenue / registration transaction records
-        return new ArrayList<>();
+    // REVENUE REPORT (Delegates to RevenueReport)
+    public RevenueReport generateRevenueReport(int year, Integer month) {
+        RevenueReport report = new RevenueReport(year, month);
+        report.generate();
+        return report;
     }
 
-    // Filters revenue records by a specific calendar year.
-    public List<RevenueRecord> filterRevenueReportByYear(int year) {
-        // TODO: Filter viewRevenueReport() where record date year matches the given year
-        return new ArrayList<>();
+    public List<RevenueReport> viewRevenueReport() {
+        return new RevenueReport(LocalDate.now().getYear()).loadAllRecords();
     }
 
-    // Filters revenue records by a specific month and year.
-     
-    public List<RevenueRecord> filterRevenueReportByMonth(int year, int month) {
-        // TODO: Filter viewRevenueReport() matching given year and month
-        return new ArrayList<>();
+    public List<RevenueReport> filterRevenueReportByYear(int year) {
+        return generateRevenueReport(year, null).getFilteredRecords();
     }
 
-    // Calculates the total number of class registrations from a list of revenue records.
-    public int calculateTotalRegistrations(List<RevenueRecord> records) {
-        if (records == null) {
-            return 0;
-        }
-        return records.size();
+    public List<RevenueReport> filterRevenueReportByMonth(int year, int month) {
+        return generateRevenueReport(year, month).getFilteredRecords();
     }
 
-    // Calculates the total revenue generated from a list of revenue records.
-    public double calculateTotalRevenue(List<RevenueRecord> records) {
+    public int calculateTotalRegistrations(List<RevenueReport> records) {
+        return records != null ? records.size() : 0;
+    }
+
+    public double calculateTotalRevenue(List<RevenueReport> records) {
         if (records == null) {
             return 0.0;
         }
-        // TODO: Sum the fee of each record in the list
-        return 0.0;
+        return records.stream().mapToDouble(RevenueReport::getFee).sum();
     }
+
 }

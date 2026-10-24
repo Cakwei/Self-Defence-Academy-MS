@@ -4,8 +4,9 @@
  */
 package com.cakwei.self.defence.academy.ms.ui;
 
+import com.cakwei.self.defence.academy.ms.managers.NavigationManager;
 import com.cakwei.self.defence.academy.ms.NavigationPage;
-import com.cakwei.self.defence.academy.ms.service.UserManager;
+import com.cakwei.self.defence.academy.ms.managers.UserManager;
 import java.io.IOException;
 import java.util.Arrays;
 import javax.swing.JOptionPane;
