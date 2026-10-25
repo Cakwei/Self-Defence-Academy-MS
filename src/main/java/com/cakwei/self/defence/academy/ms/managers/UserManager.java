@@ -136,6 +136,104 @@ public class UserManager {
         return users;
     }
 
+    public boolean deleteUser(String userId) throws IOException {
+        if (userId == null || userId.isBlank()) {
+            return false;
+        }
+        List<User> users = getAllUsers();
+        boolean removed = users.removeIf(u -> userId.equalsIgnoreCase(u.getUserId()));
+        if (removed) {
+            saveAllUsers(users);
+        }
+        return removed;
+    }
+
+    public boolean updateUser(User updatedUser) throws IOException {
+        if (updatedUser == null || updatedUser.getUserId() == null) {
+            return false;
+        }
+        List<User> users = getAllUsers();
+        boolean found = false;
+        for (int i = 0; i < users.size(); i++) {
+            if (users.get(i).getUserId().equalsIgnoreCase(updatedUser.getUserId())) {
+                users.set(i, updatedUser);
+                found = true;
+                break;
+            }
+        }
+        if (found) {
+            saveAllUsers(users);
+        }
+        return found;
+    }
+
+    public User updateUser(String userId, String rawUsername, String rawEmail, Role newRole) throws IOException {
+        if (userId == null || userId.isBlank()) {
+            throw new IllegalArgumentException("User ID cannot be empty.");
+        }
+
+        String usernameError = UserValidator.validateUsername(rawUsername);
+        if (usernameError != null) {
+            throw new IllegalArgumentException(usernameError);
+        }
+
+        String emailError = UserValidator.validateEmail(rawEmail);
+        if (emailError != null) {
+            throw new IllegalArgumentException(emailError);
+        }
+
+        String sanitizedUsername = UserValidator.sanitizeUsername(rawUsername);
+        String normalizedEmail = UserValidator.normalizeEmail(rawEmail);
+
+        List<User> users = getAllUsers();
+        User existingUser = null;
+        int targetIndex = -1;
+
+        for (int i = 0; i < users.size(); i++) {
+            User u = users.get(i);
+            if (u.getUserId().equalsIgnoreCase(userId)) {
+                existingUser = u;
+                targetIndex = i;
+            } else {
+                if (u.getUsername().equalsIgnoreCase(sanitizedUsername)) {
+                    throw new IllegalArgumentException("Username '" + sanitizedUsername + "' is already taken.");
+                }
+                if (u.getEmail().equalsIgnoreCase(normalizedEmail)) {
+                    throw new IllegalArgumentException("Email '" + normalizedEmail + "' is already registered.");
+                }
+            }
+        }
+
+        if (existingUser == null) {
+            throw new IllegalArgumentException("User with ID " + userId + " was not found.");
+        }
+
+        Role assignedRole = (newRole != null) ? newRole : existingUser.getRole();
+        User updated = User.create(
+            existingUser.getUserId(),
+            sanitizedUsername,
+            normalizedEmail,
+            existingUser.getPassword(),
+            assignedRole,
+            existingUser.getCreatedAt()
+        );
+
+        users.set(targetIndex, updated);
+        saveAllUsers(users);
+        return updated;
+    }
+
+    public void saveAllUsers(List<User> users) throws IOException {
+        if (dbPath.getParent() != null && !Files.exists(dbPath.getParent())) {
+            Files.createDirectories(dbPath.getParent());
+        }
+        StringBuilder sb = new StringBuilder(CSV_HEADER).append(System.lineSeparator());
+        for (User u : users) {
+            sb.append(u.toCsvLine());
+        }
+        Files.writeString(dbPath, sb.toString(), StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING);
+    }
+
     private void saveUser(User user) throws IOException {
         if (dbPath.getParent() != null && !Files.exists(dbPath.getParent())) {
             Files.createDirectories(dbPath.getParent());

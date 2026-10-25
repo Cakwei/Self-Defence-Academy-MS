@@ -1,5 +1,5 @@
-package com.cakwei.self.defence.academy.ms;
-
+import com.cakwei.self.defence.academy.ms.Role;
+import com.cakwei.self.defence.academy.ms.User;
 import com.cakwei.self.defence.academy.ms.managers.UserManager;
 import com.cakwei.self.defence.academy.ms.utils.PasswordUtils;
 import org.junit.jupiter.api.BeforeEach;

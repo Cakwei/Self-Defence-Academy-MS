@@ -4,8 +4,16 @@
  */
 package com.cakwei.self.defence.academy.ms.ui;
 
+import com.cakwei.self.defence.academy.ms.StaffReport;
+import com.cakwei.self.defence.academy.ms.User;
+import java.awt.Dimension;
 import java.awt.Frame;
+import java.io.IOException;
+import java.util.List;
+import javax.swing.JOptionPane;
 import static javax.swing.SwingUtilities.getWindowAncestor;
+import javax.swing.table.DefaultTableModel;
+import javax.swing.table.TableRowSorter;
 
 /**
  *
@@ -13,11 +21,18 @@ import static javax.swing.SwingUtilities.getWindowAncestor;
  */
 public class ManageAdminPanel extends javax.swing.JPanel {
 
+    private DefaultTableModel tableModel;
+    private TableRowSorter<DefaultTableModel> rowSorter;
+    private final StaffReport staffReportService = new StaffReport();
+    
     /**
      * Creates new form ManageAdminPanel
      */
     public ManageAdminPanel() {
         initComponents();
+        setupTable();
+        loadTableData();
+        setupSearch();
     }
 
     /**
@@ -40,10 +55,12 @@ public class ManageAdminPanel extends javax.swing.JPanel {
         addHierarchyListener(this::formHierarchyChanged);
 
         jLabel7.setFont(new java.awt.Font("Helvetica Neue", 1, 32)); // NOI18N
+        jLabel7.setForeground(new java.awt.Color(255, 255, 255));
         jLabel7.setText("<html><p>Manage Administrators</p></html>");
 
-        jLabel8.setText("Search admin:");
+        jLabel8.setText("Search Admin:");
 
+        addAdminBtn.setBackground(new java.awt.Color(79, 70, 229));
         addAdminBtn.setText("+ Add Admin");
         addAdminBtn.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
@@ -58,13 +75,13 @@ public class ManageAdminPanel extends javax.swing.JPanel {
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addComponent(jLabel7, javax.swing.GroupLayout.PREFERRED_SIZE, 361, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(419, Short.MAX_VALUE))
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addComponent(addAdminBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 117, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(jLabel8)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jTextField4, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addComponent(jTextField4, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
@@ -134,19 +151,172 @@ public class ManageAdminPanel extends javax.swing.JPanel {
 
     private void addAdminBtnMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_addAdminBtnMouseClicked
         // TODO add your handling code here:
-    }//GEN-LAST:event_addAdminBtnMouseClicked
-
-    private void addAdminBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_addAdminBtnActionPerformed
         // Get parentFrame
         Frame parentFrame = (Frame) getWindowAncestor(this);
         // Modal param = TRUE, prevents clicking outside of dialog
         AddAdmin dialog = new AddAdmin(parentFrame, true);
         dialog.setTitle("Add/Create an Admin");
         dialog.setLocationRelativeTo(this);
+        dialog.setSize(new Dimension(300, 300));
         dialog.setVisible(true);
+        loadTableData();
+    }//GEN-LAST:event_addAdminBtnMouseClicked
+
+    private void addAdminBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_addAdminBtnActionPerformed
+        // TODO add your handling code here:
     }//GEN-LAST:event_addAdminBtnActionPerformed
 
+    private void setupTable() {
+        jTable4.setRowHeight(38);
 
+        String[] columnNames = {"User ID", "Username", "Email", "Role", "Created At", "Action"};
+        tableModel = new DefaultTableModel(columnNames, 0) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return column == 5; // Only the Action column is editable/clickable
+            }
+
+            @Override
+            public Class<?> getColumnClass(int columnIndex) {
+                return String.class;
+            }
+        };
+        jTable4.setModel(tableModel);
+
+        rowSorter = new TableRowSorter<>(tableModel);
+        jTable4.setRowSorter(rowSorter);
+
+        int actionCol = 5;
+        jTable4.getColumnModel().getColumn(actionCol).setMinWidth(160);
+        jTable4.getColumnModel().getColumn(actionCol).setMaxWidth(180);
+        jTable4.getColumnModel().getColumn(actionCol).setPreferredWidth(170);
+
+        jTable4.getColumnModel().getColumn(actionCol).setCellRenderer(new TableActionRenderer());
+        jTable4.getColumnModel().getColumn(actionCol).setCellEditor(new TableActionEditor(new TableActionCallback() {
+            @Override
+            public void onEdit(int row) {
+                handleEditRow(row);
+            }
+
+            @Override
+            public void onDelete(int row) {
+                handleDeleteRow(row);
+            }
+        }));
+    }
+
+    public void loadTableData() {
+        if (tableModel == null) {
+            return;
+        }
+        tableModel.setRowCount(0);
+
+        List<User> staffList = staffReportService.loadAllStaff();
+        for (User u : staffList) {
+            if (u.getRole() == com.cakwei.self.defence.academy.ms.Role.ADMIN) {
+                tableModel.addRow(new Object[]{
+                    u.getUserId(),
+                    u.getUsername(),
+                    u.getEmail(),
+                    u.getRole().name(),
+                    u.getCreatedAt(),
+                    ""
+                });
+            }
+        }
+    }
+
+    private void setupSearch() {
+        jLabel8.setText("Search admin:");
+        jTextField4.setToolTipText("Filter administrators by username or email");
+        jTextField4.getDocument().addDocumentListener(new javax.swing.event.DocumentListener() {
+            @Override
+            public void insertUpdate(javax.swing.event.DocumentEvent e) {
+                applyFilter();
+            }
+
+            @Override
+            public void removeUpdate(javax.swing.event.DocumentEvent e) {
+                applyFilter();
+            }
+
+            @Override
+            public void changedUpdate(javax.swing.event.DocumentEvent e) {
+                applyFilter();
+            }
+
+            private void applyFilter() {
+                String text = jTextField4.getText().trim();
+                if (text.isEmpty()) {
+                    rowSorter.setRowFilter(null);
+                } else {
+                    rowSorter.setRowFilter(javax.swing.RowFilter.regexFilter("(?i)" + java.util.regex.Pattern.quote(text)));
+                }
+            }
+        });
+    }
+
+    private void handleEditRow(int viewRow) {
+        if (viewRow < 0) {
+            return;
+        }
+        int modelRow = jTable4.convertRowIndexToModel(viewRow);
+
+        String userId = String.valueOf(tableModel.getValueAt(modelRow, 0));
+        String username = String.valueOf(tableModel.getValueAt(modelRow, 1));
+        String email = String.valueOf(tableModel.getValueAt(modelRow, 2));
+        String roleStr = String.valueOf(tableModel.getValueAt(modelRow, 3));
+
+        com.cakwei.self.defence.academy.ms.Role role;
+        try {
+            role = com.cakwei.self.defence.academy.ms.Role.valueOf(roleStr);
+        } catch (Exception e) {
+            role = com.cakwei.self.defence.academy.ms.Role.ADMIN;
+        }
+
+        Frame parentFrame = (Frame) getWindowAncestor(this);
+        EditStaffDialog dialog = new EditStaffDialog(parentFrame, true, userId, username, email, role);
+        dialog.setLocationRelativeTo(this);
+        dialog.setVisible(true);
+
+        if (dialog.isSaved()) {
+            loadTableData();
+        }
+    }
+
+    private void handleDeleteRow(int viewRow) {
+        if (viewRow < 0) {
+            return;
+        }
+        int modelRow = jTable4.convertRowIndexToModel(viewRow);
+
+        String userId = String.valueOf(tableModel.getValueAt(modelRow, 0));
+        String username = String.valueOf(tableModel.getValueAt(modelRow, 1));
+        String roleStr = String.valueOf(tableModel.getValueAt(modelRow, 3));
+
+        int confirm = JOptionPane.showConfirmDialog(
+            this,
+            "Are you sure you want to delete administrator:\n\nUsername: " + username + "\nRole: " + roleStr + "\nUser ID: " + userId + "?",
+            "Confirm Delete Administrator",
+            JOptionPane.YES_NO_OPTION,
+            JOptionPane.WARNING_MESSAGE
+        );
+
+        if (confirm == JOptionPane.YES_OPTION) {
+            try {
+                boolean success = staffReportService.deleteStaff(userId);
+                if (success) {
+                    tableModel.removeRow(modelRow);
+                    JOptionPane.showMessageDialog(this, "Administrator deleted successfully!", "Deleted", JOptionPane.INFORMATION_MESSAGE);
+                } else {
+                    JOptionPane.showMessageDialog(this, "Administrator with ID " + userId + " was not found.", "Error", JOptionPane.ERROR_MESSAGE);
+                }
+            } catch (IOException ex) {
+                JOptionPane.showMessageDialog(this, "Failed to delete administrator: " + ex.getMessage(), "File Error", JOptionPane.ERROR_MESSAGE);
+            }
+        }
+    }
+    
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton addAdminBtn;
     private javax.swing.JLabel jLabel7;

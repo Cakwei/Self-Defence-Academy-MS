@@ -1,10 +1,9 @@
 package com.cakwei.self.defence.academy.ms;
 
-import com.cakwei.self.defence.academy.ms.Role;
-import com.cakwei.self.defence.academy.ms.User;
 import com.cakwei.self.defence.academy.ms.managers.UserManager;
-
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.List;
@@ -18,18 +17,25 @@ public class StaffReport extends Report {
     private final UserManager userManager;
     private List<User> filteredStaff;
     private final Map<Role, Integer> headcountByRole;
+    
+    public static final Path DEFAULT_DB_PATH = Path.of("src/main/java/com/cakwei/self/defence/academy/ms/db/Users.txt");
 
     public StaffReport() {
-        this(new UserManager());
+        this(new UserManager(DEFAULT_DB_PATH), DEFAULT_DB_PATH);
     }
 
     public StaffReport(UserManager userManager) {
+        this(userManager, (userManager != null && userManager.getDbPath() != null) ? userManager.getDbPath() : DEFAULT_DB_PATH);
+    }
+
+    public StaffReport(UserManager userManager, Path dbPath) {
         super("Staff Members Report");
-        this.userManager = userManager;
+        this.userManager = (userManager != null) ? userManager : new UserManager(dbPath);
         this.filteredStaff = new ArrayList<>();
         this.headcountByRole = new EnumMap<>(Role.class);
         resetHeadcountMap();
     }
+        
 
     private void resetHeadcountMap() {
         headcountByRole.put(Role.ADMIN, 0);
@@ -83,10 +89,6 @@ public class StaffReport extends Report {
         }
     }
 
-    private boolean isStaffRole(Role role) {
-        return role == Role.ADMIN || role == Role.INSTRUCTOR || role == Role.FACILITIES_OFFICER;
-    }
-
     @Override
     public String[] getColumnNames() {
         return new String[]{"User ID", "Username", "Email", "Role", "Created At"};
@@ -131,6 +133,52 @@ public class StaffReport extends Report {
 
     public String getNameFilter() {
         return nameFilter;
+    }
+    
+    
+    public UserManager getUserManager() {
+        return userManager;
+    }
+
+    public boolean isStaffRole(Role role) {
+        return role == Role.ADMIN || role == Role.INSTRUCTOR || role == Role.FACILITIES_OFFICER;
+    }
+
+    // Register new staff member
+    public User addStaff(String username, String email, String password, Role role) throws IOException, IllegalArgumentException {
+        if (!isStaffRole(role)) {
+            throw new IllegalArgumentException("Role " + role + " is not a valid staff role (must be ADMIN, INSTRUCTOR, or FACILITIES_OFFICER).");
+        }
+        return userManager.registerUser(username, email, password, role);
+    }
+
+    // Load all staff members from Users.txt
+    public List<User> loadAllStaff() {
+        List<User> staff = new ArrayList<>();
+        try {
+            List<User> allUsers = userManager.getAllUsers();
+            for (User u : allUsers) {
+                if (isStaffRole(u.getRole())) {
+                    staff.add(u);
+                }
+            }
+        } catch (IOException e) {
+            System.err.println("Failed to read staff database file: " + e.getMessage());
+        }
+        return staff;
+    }
+
+    // Update staff details
+    public User updateStaff(String userId, String username, String email, Role role) throws IOException {
+        if (role != null && !isStaffRole(role)) {
+            throw new IllegalArgumentException("Role " + role + " is not a valid staff role.");
+        }
+        return userManager.updateUser(userId, username, email, role);
+    }
+
+    // Remove staff member by user ID
+    public boolean deleteStaff(String userId) throws IOException {
+        return userManager.deleteUser(userId);
     }
 }
 

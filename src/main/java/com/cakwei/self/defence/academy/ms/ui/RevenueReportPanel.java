@@ -51,6 +51,7 @@ public class RevenueReportPanel extends javax.swing.JPanel {
         addHierarchyListener(this::formHierarchyChanged);
 
         jLabel7.setFont(new java.awt.Font("Helvetica Neue", 1, 32)); // NOI18N
+        jLabel7.setForeground(new java.awt.Color(255, 255, 255));
         jLabel7.setText("<html><p>Revenue Report</p></html>");
 
         jLabel8.setText("Search:");

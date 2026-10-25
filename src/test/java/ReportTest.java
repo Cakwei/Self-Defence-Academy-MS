@@ -1,5 +1,7 @@
-package com.cakwei.self.defence.academy.ms;
-
+import com.cakwei.self.defence.academy.ms.RevenueReport;
+import com.cakwei.self.defence.academy.ms.Role;
+import com.cakwei.self.defence.academy.ms.StaffReport;
+import com.cakwei.self.defence.academy.ms.User;
 import com.cakwei.self.defence.academy.ms.managers.UserManager;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -85,6 +87,41 @@ public class ReportTest {
     }
 
     @Test
+    public void testStaffReportCrud() throws IOException {
+        StaffReport report = new StaffReport(userManager);
+        assertEquals(5, report.loadAllStaff().size());
+
+        // 1. CREATE
+        User newStaff = report.addStaff("officer_carol", "carol@test.com", "Officer@1234", Role.FACILITIES_OFFICER);
+        assertNotNull(newStaff);
+        assertEquals(6, report.loadAllStaff().size());
+
+        // 2. READ & GENERATE
+        report.generate();
+        assertEquals(6, report.getFilteredStaff().size());
+        assertEquals(2, report.getHeadcountByRole().get(Role.FACILITIES_OFFICER));
+
+        // 3. UPDATE
+        User updated = report.updateStaff(newStaff.getUserId(), "officer_carol_v2", "carol_v2@test.com", Role.INSTRUCTOR);
+        assertNotNull(updated);
+        assertEquals("officer_carol_v2", updated.getUsername());
+        assertEquals(Role.INSTRUCTOR, updated.getRole());
+
+        // Verify persisted
+        report.generate();
+        assertEquals(3, report.getHeadcountByRole().get(Role.INSTRUCTOR));
+        assertEquals(1, report.getHeadcountByRole().get(Role.FACILITIES_OFFICER));
+
+        // 4. DELETE
+        boolean deleted = report.deleteStaff(newStaff.getUserId());
+        assertTrue(deleted);
+        assertEquals(5, report.loadAllStaff().size());
+
+        boolean notFound = report.deleteStaff("NON_EXISTENT");
+        assertFalse(notFound);
+    }
+
+    @Test
     public void testRevenueReportAnnual() {
         RevenueReport report = new RevenueReport(2026, null, revenueDbPath);
         report.generate();
@@ -143,6 +180,59 @@ public class ReportTest {
         System.setProperty("java.awt.headless", "true");
         com.cakwei.self.defence.academy.ms.ui.RevenueReportPanel panel = new com.cakwei.self.defence.academy.ms.ui.RevenueReportPanel();
         assertNotNull(panel);
+    }
+
+    @Test
+    public void testStaffReportPanelInitialization() {
+        System.setProperty("java.awt.headless", "true");
+        com.cakwei.self.defence.academy.ms.ui.StaffReportPanel panel = new com.cakwei.self.defence.academy.ms.ui.StaffReportPanel();
+        assertNotNull(panel);
+        assertTrue(panel.getTable().getRowCount() > 0, "Staff table should not be empty on load");
+        assertEquals("+ Add Staff", panel.getAddStaffBtn().getText());
+        assertEquals("All Roles", panel.getRoleFilterComboBox().getSelectedItem());
+
+        // Test filtering by role
+        panel.getRoleFilterComboBox().setSelectedItem("ADMIN");
+        int adminCount = panel.getTable().getRowCount();
+        for (int i = 0; i < adminCount; i++) {
+            assertEquals("ADMIN", panel.getTable().getValueAt(i, 3));
+        }
+
+        // Test search filter
+        panel.getRoleFilterComboBox().setSelectedItem("All Roles");
+        panel.getSearchField().setText("Jane");
+        assertTrue(panel.getTable().getRowCount() > 0);
+        for (int i = 0; i < panel.getTable().getRowCount(); i++) {
+            assertTrue(panel.getTable().getValueAt(i, 1).toString().contains("Jane"));
+        }
+
+        // Verify headcount label was updated
+        assertTrue(panel.getHeadcountLabel().getText().contains("Administrators:"));
+    }
+
+    @Test
+    public void testEditRevenueReportInitialization() {
+        if (java.awt.GraphicsEnvironment.isHeadless()) {
+            return;
+        }
+        com.cakwei.self.defence.academy.ms.ui.EditRevenueReport dialog =
+                new com.cakwei.self.defence.academy.ms.ui.EditRevenueReport(null, true, "REG-01", "Leo", "Judo", "120.00", "2026-10-01");
+        assertNotNull(dialog);
+        assertEquals("Leo", dialog.studentInput.getText());
+        assertEquals("Judo", dialog.classInput.getText());
+        assertEquals("120.00", dialog.feeInput.getText());
+        assertEquals("2026-10-01", dialog.dateInput.getText());
+        assertEquals("REG-01", dialog.getRegistrationId());
+    }
+
+    @Test
+    public void testAddAdminInitialization() {
+        if (java.awt.GraphicsEnvironment.isHeadless()) {
+            return;
+        }
+        com.cakwei.self.defence.academy.ms.ui.AddAdmin dialog =
+                new com.cakwei.self.defence.academy.ms.ui.AddAdmin(null, true);
+        assertNotNull(dialog);
     }
 }
 
