@@ -9,11 +9,18 @@ import com.cakwei.self.defence.academy.ms.StaffReport;
 import com.cakwei.self.defence.academy.ms.User;
 
 import java.awt.Frame;
+import java.awt.event.HierarchyEvent;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.regex.Pattern;
 import javax.swing.DefaultComboBoxModel;
+import javax.swing.JButton;
+import javax.swing.JComboBox;
+import javax.swing.JLabel;
 import javax.swing.JOptionPane;
+import javax.swing.JTable;
+import javax.swing.JTextField;
 import javax.swing.RowFilter;
 import javax.swing.SwingUtilities;
 import javax.swing.event.DocumentEvent;
@@ -164,7 +171,7 @@ public class StaffReportPanel extends javax.swing.JPanel {
     }// </editor-fold>//GEN-END:initComponents
 
     private void formHierarchyChanged(java.awt.event.HierarchyEvent evt) {//GEN-FIRST:event_formHierarchyChanged
-        if ((evt.getChangeFlags() & java.awt.event.HierarchyEvent.SHOWING_CHANGED) != 0 && isShowing()) {
+        if ((evt.getChangeFlags() & HierarchyEvent.SHOWING_CHANGED) != 0 && isShowing()) {
             loadTableData();
         }
     }//GEN-LAST:event_formHierarchyChanged
@@ -280,13 +287,13 @@ public class StaffReportPanel extends javax.swing.JPanel {
             } else if ("Facilities Officer".equalsIgnoreCase(selectedRole)) {
                 rolePattern = "FACILITIES_OFFICER";
             }
-            filters.add(RowFilter.regexFilter("(?i)^" + java.util.regex.Pattern.quote(rolePattern) + "$", 3));
+            filters.add(RowFilter.regexFilter("(?i)^" + Pattern.quote(rolePattern) + "$", 3));
         }
 
         // 2. Query filter
         String query = (jTextField4 != null) ? jTextField4.getText().trim() : "";
         if (!query.isEmpty()) {
-            filters.add(RowFilter.regexFilter("(?i)" + java.util.regex.Pattern.quote(query)));
+            filters.add(RowFilter.regexFilter("(?i)" + Pattern.quote(query)));
         }
 
         if (filters.isEmpty()) {
@@ -393,23 +400,23 @@ public class StaffReportPanel extends javax.swing.JPanel {
         }
     }
 
-    public javax.swing.JTable getTable() {
+    public JTable getTable() {
         return jTable4;
     }
 
-    public javax.swing.JComboBox<String> getRoleFilterComboBox() {
+    public JComboBox<String> getRoleFilterComboBox() {
         return roleFilterComboBox;
     }
 
-    public javax.swing.JTextField getSearchField() {
+    public JTextField getSearchField() {
         return jTextField4;
     }
 
-    public javax.swing.JLabel getHeadcountLabel() {
+    public JLabel getHeadcountLabel() {
         return headcountLabel;
     }
 
-    public javax.swing.JButton getAddStaffBtn() {
+    public JButton getAddStaffBtn() {
         return addStaffBtn;
     }
 

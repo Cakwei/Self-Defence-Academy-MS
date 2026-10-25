@@ -24,22 +24,25 @@ public class Session {
         return instance;
     }
     
-    public void logIn(String username, String password) throws IOException {
-        List<User> users = userManager.getAllUsers();
-        if (username.isBlank() || username == null || password.isBlank() || password == null)
-            throw new IllegalArgumentException("One or more input(s) is empty");
+    public boolean logIn(String username, String password) throws IOException, IllegalArgumentException {
+        if (username == null || username.isBlank() || password == null || password.isBlank()) {
+            throw new IllegalArgumentException("Username and password cannot be empty.");
+        }
 
+        List<User> users = userManager.getAllUsers();
         for (User u : users) {
-            boolean isUsernameEqual = u.getUsername().equalsIgnoreCase(username);
+            boolean isUsernameEqual = u.getUsername().equalsIgnoreCase(username.trim());
             boolean isPasswordEqual = PasswordUtils.verifyPassword(password, u.getPassword());
-           if (isUsernameEqual && isPasswordEqual) {
+            if (isUsernameEqual && isPasswordEqual) {
                 this.userId = u.getUserId();
                 this.username = u.getUsername(); 
                 this.role = u.getRole();
                 // u.logIn(); // Calls the template method on the polymorphic User subclass
                 NavigationManager.getInstance().showView(u.getDashboardRoute());
+                return true;
             }
         }
+        return false;
     }
     
     public void logOut() {

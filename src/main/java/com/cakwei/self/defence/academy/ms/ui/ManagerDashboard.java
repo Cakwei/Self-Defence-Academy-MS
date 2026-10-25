@@ -4,6 +4,9 @@
  */
 package com.cakwei.self.defence.academy.ms.ui;
 
+import java.awt.BorderLayout;
+import java.awt.CardLayout;
+
 /**
  *
  * @author cakwei
@@ -250,8 +253,8 @@ public class ManagerDashboard extends javax.swing.JPanel {
     private void revenueReportBtnMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_revenueReportBtnMouseClicked
         // TODO add your handling code here:
         managerChangingPanel.removeAll();
-        managerChangingPanel.setLayout(new java.awt.BorderLayout());
-        managerChangingPanel.add(new RevenueReportPanel(), java.awt.BorderLayout.CENTER);
+        managerChangingPanel.setLayout(new BorderLayout());
+        managerChangingPanel.add(new RevenueReportPanel(), BorderLayout.CENTER);
         managerChangingPanel.revalidate();
         managerChangingPanel.repaint();
     }//GEN-LAST:event_revenueReportBtnMouseClicked
@@ -297,12 +300,11 @@ public class ManagerDashboard extends javax.swing.JPanel {
 
     private void manageAdminBtnMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_manageAdminBtnMouseClicked
         // TODO add your handling code here:
-        ManageAdminPanel md = new ManageAdminPanel();
+        ManageAdminPanel ma = new ManageAdminPanel();
         managerChangingPanel.removeAll();
-        managerChangingPanel.add(md);
-        managerChangingPanel.setLayout(new java.awt.CardLayout()); 
+        managerChangingPanel.setLayout(new CardLayout()); 
        
-        managerChangingPanel.add(md);        
+        managerChangingPanel.add(ma);        
         managerChangingPanel.revalidate();
         managerChangingPanel.repaint();
     }//GEN-LAST:event_manageAdminBtnMouseClicked
@@ -339,8 +341,8 @@ public class ManagerDashboard extends javax.swing.JPanel {
     private void staffReportBtnMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_staffReportBtnMouseClicked
         // TODO add your handling code here:
         managerChangingPanel.removeAll();
-        managerChangingPanel.setLayout(new java.awt.BorderLayout());
-        managerChangingPanel.add(new StaffReportPanel(), java.awt.BorderLayout.CENTER);
+        managerChangingPanel.setLayout(new BorderLayout());
+        managerChangingPanel.add(new StaffReportPanel(), BorderLayout.CENTER);
         managerChangingPanel.revalidate();
         managerChangingPanel.repaint();
     }//GEN-LAST:event_staffReportBtnMouseClicked

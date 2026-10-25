@@ -151,32 +151,43 @@ public class LoginPage extends javax.swing.JPanel {
     }// </editor-fold>//GEN-END:initComponents
 
     private void usernameInputjTextField3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_usernameInputjTextField3ActionPerformed
-        // TODO add your handling code here:
+        passwordInput.requestFocusInWindow();
     }//GEN-LAST:event_usernameInputjTextField3ActionPerformed
 
     private void loginBtnMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_loginBtnMouseClicked
-        // TODO add your handling code here:
+        // Handled in loginBtnActionPerformed to avoid duplicate event dispatch
     }//GEN-LAST:event_loginBtnMouseClicked
 
     private void loginBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_loginBtnActionPerformed
-        // TODO add your handling code here:
-        String username = usernameInput.getText();
-        char[] password = passwordInput.getPassword();
-
-        // If username or password empty, return
-        if (username.isBlank() || password.length <= 0) return;
-
-        try {
-        Session.getInstance().logIn(username, new String(password));
-        } catch (IOException e) {
-          JOptionPane.showMessageDialog(this, "An error has occurred! Please try again.", "Application Error", JOptionPane.INFORMATION_MESSAGE);
-        }
-
+        performLogin();
     }//GEN-LAST:event_loginBtnActionPerformed
 
     private void passwordInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_passwordInputActionPerformed
-        // TODO add your handling code here:
+        performLogin();
     }//GEN-LAST:event_passwordInputActionPerformed
+
+    private void performLogin() {
+        String username = usernameInput.getText() != null ? usernameInput.getText().trim() : "";
+        char[] password = passwordInput.getPassword();
+
+        if (username.isEmpty() || password.length == 0) {
+            JOptionPane.showMessageDialog(this, "Please enter both username and password.", "Login Error", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        try {
+            boolean success = Session.getInstance().logIn(username, new String(password));
+            if (!success) {
+                JOptionPane.showMessageDialog(this, "Invalid username or password. Please try again.", "Login Failed", JOptionPane.ERROR_MESSAGE);
+                passwordInput.setText("");
+                passwordInput.requestFocusInWindow();
+            }
+        } catch (IllegalArgumentException ex) {
+            JOptionPane.showMessageDialog(this, ex.getMessage(), "Login Error", JOptionPane.WARNING_MESSAGE);
+        } catch (IOException e) {
+            JOptionPane.showMessageDialog(this, "An error occurred while accessing the database: " + e.getMessage(), "Application Error", JOptionPane.ERROR_MESSAGE);
+        }
+    }
 
     private void formComponentShown(java.awt.event.ComponentEvent evt) {//GEN-FIRST:event_formComponentShown
         // TODO add your handling code here:

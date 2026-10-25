@@ -5,10 +5,19 @@
 package com.cakwei.self.defence.academy.ms.ui;
 
 import com.cakwei.self.defence.academy.ms.RevenueReport;
+import java.awt.EventQueue;
+import java.awt.Frame;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.io.IOException;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import javax.swing.JFrame;
 import javax.swing.JOptionPane;
+import javax.swing.UIManager;
+import javax.swing.UnsupportedLookAndFeelException;
 
 /**
  *
@@ -16,7 +25,7 @@ import javax.swing.JOptionPane;
  */
 public class EditRevenueReport extends javax.swing.JDialog {
     
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(EditRevenueReport.class.getName());
+    private static final Logger logger = Logger.getLogger(EditRevenueReport.class.getName());
     private String registrationId;
     private boolean saved = false;
 
@@ -27,12 +36,12 @@ public class EditRevenueReport extends javax.swing.JDialog {
         this(null, true);
     }
 
-    public EditRevenueReport(java.awt.Frame parent, boolean modal) {
+    public EditRevenueReport(Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
     }
 
-    public EditRevenueReport(java.awt.Frame parent, boolean modal, String registrationId, String student, String className, String fee, String date) {
+    public EditRevenueReport(Frame parent, boolean modal, String registrationId, String student, String className, String fee, String date) {
         super(parent, modal);
         initComponents();
         setRecordData(registrationId, student, className, fee, date);
@@ -244,25 +253,25 @@ public class EditRevenueReport extends javax.swing.JDialog {
          * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
          */
         try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
+            for (UIManager.LookAndFeelInfo info : UIManager.getInstalledLookAndFeels()) {
                 if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
+                    UIManager.setLookAndFeel(info.getClassName());
                     break;
                 }
             }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
+        } catch (ReflectiveOperationException | UnsupportedLookAndFeelException ex) {
+            logger.log(Level.SEVERE, null, ex);
         }
         //</editor-fold>
 
         /* Create and display the dialog */
-        java.awt.EventQueue.invokeLater(new Runnable() {
+        EventQueue.invokeLater(new Runnable() {
             @Override
             public void run() {
-                EditRevenueReport dialog = new EditRevenueReport(new javax.swing.JFrame(), true);
-                dialog.addWindowListener(new java.awt.event.WindowAdapter() {
+                EditRevenueReport dialog = new EditRevenueReport(new JFrame(), true);
+                dialog.addWindowListener(new WindowAdapter() {
                     @Override
-                    public void windowClosing(java.awt.event.WindowEvent e) {
+                    public void windowClosing(WindowEvent e) {
                         System.exit(0);
                     }
                 });

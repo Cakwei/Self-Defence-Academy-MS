@@ -6,9 +6,28 @@ package com.cakwei.self.defence.academy.ms.ui;
 
 import com.cakwei.self.defence.academy.ms.RevenueReport;
 import java.awt.Dimension;
+import java.awt.Frame;
+import java.awt.event.ActionListener;
+import java.awt.event.HierarchyEvent;
 import java.io.IOException;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
+import java.util.Locale;
+import java.util.Set;
+import java.util.TreeSet;
+import java.util.regex.Pattern;
+import javax.swing.DefaultComboBoxModel;
+import javax.swing.JComboBox;
+import javax.swing.JLabel;
 import javax.swing.JOptionPane;
+import javax.swing.JTable;
+import javax.swing.JTextField;
+import javax.swing.RowFilter;
+import javax.swing.SwingUtilities;
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableRowSorter;
 
@@ -28,8 +47,8 @@ public class RevenueReportPanel extends javax.swing.JPanel {
     public RevenueReportPanel() {
         initComponents();
         setupTable();
+        setupSearchAndFilters();
         loadTableData();
-        setupSearch();
     }
 
     /**
@@ -43,6 +62,9 @@ public class RevenueReportPanel extends javax.swing.JPanel {
 
         jPanel1 = new javax.swing.JPanel();
         jLabel7 = new javax.swing.JLabel();
+        summaryLabel = new javax.swing.JLabel();
+        yearFilterComboBox = new javax.swing.JComboBox<>();
+        monthFilterComboBox = new javax.swing.JComboBox<>();
         jTextField4 = new javax.swing.JTextField();
         jLabel8 = new javax.swing.JLabel();
         jScrollPane4 = new javax.swing.JScrollPane();
@@ -54,6 +76,13 @@ public class RevenueReportPanel extends javax.swing.JPanel {
         jLabel7.setForeground(new java.awt.Color(255, 255, 255));
         jLabel7.setText("<html><p>Revenue Report</p></html>");
 
+        summaryLabel.setFont(new java.awt.Font("Helvetica Neue", 0, 18)); // NOI18N
+        summaryLabel.setText("%Summary%");
+
+        yearFilterComboBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "All Years", "2026", "2025" }));
+
+        monthFilterComboBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "All Months", "01 - January", "02 - February", "03 - March", "04 - April", "05 - May", "06 - June", "07 - July", "08 - August", "09 - September", "10 - October", "11 - November", "12 - December" }));
+
         jLabel8.setText("Search:");
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
@@ -62,24 +91,35 @@ public class RevenueReportPanel extends javax.swing.JPanel {
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jLabel7, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 0, Short.MAX_VALUE))
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jLabel8)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jTextField4, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap())
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 150, Short.MAX_VALUE)
+                        .addComponent(yearFilterComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(monthFilterComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(jLabel8)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jTextField4, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addComponent(jLabel7, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(20, 20, 20)
+                        .addComponent(summaryLabel)
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jLabel7, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 0, Short.MAX_VALUE)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel7, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(summaryLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(0, 0, 0)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE, false)
                     .addComponent(jTextField4)
-                    .addComponent(jLabel8))
+                    .addComponent(jLabel8)
+                    .addComponent(monthFilterComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(yearFilterComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(5, 5, 5))
         );
 
@@ -127,7 +167,7 @@ public class RevenueReportPanel extends javax.swing.JPanel {
     }// </editor-fold>//GEN-END:initComponents
 
     private void formHierarchyChanged(java.awt.event.HierarchyEvent evt) {//GEN-FIRST:event_formHierarchyChanged
-        if ((evt.getChangeFlags() & java.awt.event.HierarchyEvent.SHOWING_CHANGED) != 0 && isShowing()) {
+        if ((evt.getChangeFlags() & HierarchyEvent.SHOWING_CHANGED) != 0 && isShowing()) {
             loadTableData();
         }
     }//GEN-LAST:event_formHierarchyChanged
@@ -179,6 +219,46 @@ public class RevenueReportPanel extends javax.swing.JPanel {
         }));
     }
 
+    private void setupSearchAndFilters() {
+        monthFilterComboBox.setModel(new DefaultComboBoxModel<>(new String[]{
+            "All Months",
+            "01 - January",
+            "02 - February",
+            "03 - March",
+            "04 - April",
+            "05 - May",
+            "06 - June",
+            "07 - July",
+            "08 - August",
+            "09 - September",
+            "10 - October",
+            "11 - November",
+            "12 - December"
+        }));
+        monthFilterComboBox.setSelectedIndex(0);
+        monthFilterComboBox.addActionListener(e -> applyFilters());
+
+        yearFilterComboBox.addActionListener(e -> applyFilters());
+
+        jTextField4.setToolTipText("Filter by student, class, ID or date");
+        jTextField4.getDocument().addDocumentListener(new DocumentListener() {
+            @Override
+            public void insertUpdate(DocumentEvent e) {
+                applyFilters();
+            }
+
+            @Override
+            public void removeUpdate(DocumentEvent e) {
+                applyFilters();
+            }
+
+            @Override
+            public void changedUpdate(DocumentEvent e) {
+                applyFilters();
+            }
+        });
+    }
+
     public void loadTableData() {
         if (tableModel == null) {
             return;
@@ -190,41 +270,119 @@ public class RevenueReportPanel extends javax.swing.JPanel {
                 r.getRegistrationId(),
                 r.getStudentName(),
                 r.getClassName(),
-                String.format(java.util.Locale.US, "%.2f", r.getFee()),
+                String.format(Locale.US, "%.2f", r.getFee()),
                 r.getDate(),
                 ""
             });
         }
+        populateYearFilter(records);
+        applyFilters();
     }
 
-    private void setupSearch() {
-        jLabel8.setText("Search records:");
-        jTextField4.setToolTipText("Filter by student, class, ID or date");
-        jTextField4.getDocument().addDocumentListener(new javax.swing.event.DocumentListener() {
-            @Override
-            public void insertUpdate(javax.swing.event.DocumentEvent e) {
-                applyFilter();
-            }
+    private void populateYearFilter(List<RevenueReport> records) {
+        if (yearFilterComboBox == null) return;
+        String currentSelection = (yearFilterComboBox.getSelectedItem() != null)
+                ? (String) yearFilterComboBox.getSelectedItem() : "All Years";
 
-            @Override
-            public void removeUpdate(javax.swing.event.DocumentEvent e) {
-                applyFilter();
+        Set<String> years = new TreeSet<>(Collections.reverseOrder());
+        for (RevenueReport r : records) {
+            String d = r.getDate();
+            if (d != null && d.length() >= 4) {
+                years.add(d.substring(0, 4));
             }
+        }
+        years.add(String.valueOf(LocalDate.now().getYear()));
 
-            @Override
-            public void changedUpdate(javax.swing.event.DocumentEvent e) {
-                applyFilter();
-            }
+        DefaultComboBoxModel<String> model = new DefaultComboBoxModel<>();
+        model.addElement("All Years");
+        for (String y : years) {
+            model.addElement(y);
+        }
 
-            private void applyFilter() {
-                String text = jTextField4.getText().trim();
-                if (text.isEmpty()) {
-                    rowSorter.setRowFilter(null);
-                } else {
-                    rowSorter.setRowFilter(javax.swing.RowFilter.regexFilter("(?i)" + java.util.regex.Pattern.quote(text)));
-                }
-            }
-        });
+        ActionListener[] listeners = yearFilterComboBox.getActionListeners();
+        for (ActionListener l : listeners) {
+            yearFilterComboBox.removeActionListener(l);
+        }
+
+        yearFilterComboBox.setModel(model);
+        if (model.getIndexOf(currentSelection) != -1) {
+            yearFilterComboBox.setSelectedItem(currentSelection);
+        } else {
+            yearFilterComboBox.setSelectedIndex(0);
+        }
+
+        for (ActionListener l : listeners) {
+            yearFilterComboBox.addActionListener(l);
+        }
+    }
+
+    private void applyFilters() {
+        if (rowSorter == null) return;
+
+        List<RowFilter<DefaultTableModel, Object>> filters = new ArrayList<>();
+
+        String selectedYear = (yearFilterComboBox != null) ? (String) yearFilterComboBox.getSelectedItem() : "All Years";
+        String selectedMonth = (monthFilterComboBox != null) ? (String) monthFilterComboBox.getSelectedItem() : "All Months";
+
+        boolean hasYear = selectedYear != null && !selectedYear.equals("All Years");
+        boolean hasMonth = selectedMonth != null && !selectedMonth.equals("All Months");
+
+        if (hasYear && hasMonth) {
+            String monthNum = selectedMonth.substring(0, 2);
+            String prefix = selectedYear + "-" + monthNum;
+            filters.add(RowFilter.regexFilter("^" + Pattern.quote(prefix), 4));
+        } else if (hasYear) {
+            filters.add(RowFilter.regexFilter("^" + Pattern.quote(selectedYear) + "-", 4));
+        } else if (hasMonth) {
+            String monthNum = selectedMonth.substring(0, 2);
+            filters.add(RowFilter.regexFilter("^\\d{4}-" + Pattern.quote(monthNum) + "-", 4));
+        }
+
+        String query = (jTextField4 != null) ? jTextField4.getText().trim() : "";
+        if (!query.isEmpty()) {
+            filters.add(RowFilter.regexFilter("(?i)" + Pattern.quote(query)));
+        }
+
+        if (filters.isEmpty()) {
+            rowSorter.setRowFilter(null);
+        } else {
+            rowSorter.setRowFilter(RowFilter.andFilter(filters));
+        }
+
+        updateSummary();
+    }
+
+    private void updateSummary() {
+        if (summaryLabel == null) return;
+
+        int rowCount = jTable4.getRowCount();
+        double sum = 0.0;
+        for (int i = 0; i < rowCount; i++) {
+            int modelRow = jTable4.convertRowIndexToModel(i);
+            try {
+                sum += Double.parseDouble(String.valueOf(tableModel.getValueAt(modelRow, 3)));
+            } catch (Exception ignored) {}
+        }
+
+        String yearSel = (yearFilterComboBox != null) ? (String) yearFilterComboBox.getSelectedItem() : "All Years";
+        String monthSel = (monthFilterComboBox != null) ? (String) monthFilterComboBox.getSelectedItem() : "All Months";
+
+        String period = "All Time";
+        if (!"All Years".equals(yearSel) && !"All Months".equals(monthSel)) {
+            period = monthSel.split(" - ")[0] + "/" + yearSel;
+        } else if (!"All Years".equals(yearSel)) {
+            period = yearSel + " (Annual)";
+        } else if (!"All Months".equals(monthSel)) {
+            period = monthSel;
+        }
+
+        String summary = String.format(
+            "<html><p style='color: #475569;'>" +
+            "Period: <b>%s</b> &nbsp;|&nbsp; Registrations: <b>%d</b> &nbsp;|&nbsp; Total Revenue: <b>$%.2f</b>" +
+            "</p></html>",
+            period, rowCount, sum
+        );
+        summaryLabel.setText(summary);
     }
 
     private void handleEditRow(int viewRow) {
@@ -239,7 +397,7 @@ public class RevenueReportPanel extends javax.swing.JPanel {
         String currentFee = String.valueOf(tableModel.getValueAt(modelRow, 3));
         String currentDate = String.valueOf(tableModel.getValueAt(modelRow, 4));
 
-        java.awt.Frame parentFrame = (java.awt.Frame) javax.swing.SwingUtilities.getWindowAncestor(this);
+        Frame parentFrame = (Frame) SwingUtilities.getWindowAncestor(this);
         EditRevenueReport editRevenueReport = new EditRevenueReport(parentFrame, true);
         editRevenueReport.setRegistrationId(regId);
         editRevenueReport.studentInput.setText(currentStudent);
@@ -278,6 +436,7 @@ public class RevenueReportPanel extends javax.swing.JPanel {
                 boolean success = revenueReportService.deleteRecord(regId);
                 if (success) {
                     tableModel.removeRow(modelRow);
+                    updateSummary();
                     JOptionPane.showMessageDialog(this, "Record deleted successfully!", "Deleted", JOptionPane.INFORMATION_MESSAGE);
                 } else {
                     JOptionPane.showMessageDialog(this, "Record with ID " + regId + " was not found.", "Error", JOptionPane.ERROR_MESSAGE);
@@ -288,6 +447,26 @@ public class RevenueReportPanel extends javax.swing.JPanel {
         }
     }
 
+    public JTable getTable() {
+        return jTable4;
+    }
+
+    public JComboBox<String> getYearFilterComboBox() {
+        return yearFilterComboBox;
+    }
+
+    public JComboBox<String> getMonthFilterComboBox() {
+        return monthFilterComboBox;
+    }
+
+    public JTextField getSearchField() {
+        return jTextField4;
+    }
+
+    public JLabel getSummaryLabel() {
+        return summaryLabel;
+    }
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
@@ -295,5 +474,8 @@ public class RevenueReportPanel extends javax.swing.JPanel {
     private javax.swing.JScrollPane jScrollPane4;
     private javax.swing.JTable jTable4;
     private javax.swing.JTextField jTextField4;
+    private javax.swing.JComboBox<String> monthFilterComboBox;
+    private javax.swing.JLabel summaryLabel;
+    private javax.swing.JComboBox<String> yearFilterComboBox;
     // End of variables declaration//GEN-END:variables
 }

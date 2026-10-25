@@ -23,17 +23,7 @@ public abstract class User {
 
 
     // Abstract func: Each role subclass display own respective dashboard
-    public NavigationPage getDashboardRoute() {
-        Role role = this.role;   
-        return switch (role) {
-            case ADMIN -> NavigationPage.ADMIN_DASHBOARD;
-            case MANAGER -> NavigationPage.MANAGER_DASHBOARD;
-            case INSTRUCTOR -> NavigationPage.INSTRUCTOR_DASHBOARD;
-            case STUDENT -> NavigationPage.STUDENT_DASHBOARD;
-            case FACILITIES_OFFICER -> NavigationPage.FACILITIES_OFFICER_DASHBOARD;
-            case ATTENDANCE_OFFICER -> NavigationPage.ATTENDANCE_OFFICER_DASHBOARD;
-        };
-    };
+    public abstract NavigationPage getDashboardRoute();
 
 
     public String getUserId() {

@@ -8,6 +8,7 @@ import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 
 public class RevenueReport extends Report {
@@ -103,7 +104,7 @@ public class RevenueReport extends Report {
     }
 
     public String toCsvLine() {
-        return String.format(java.util.Locale.US, "%s,%s,%s,%.2f,%s%n", registrationId, studentName, className, fee, date);
+        return String.format(Locale.US, "%s,%s,%s,%.2f,%s%n", registrationId, studentName, className, fee, date);
     }
 
     public static RevenueReport fromCsvLine(String line) {

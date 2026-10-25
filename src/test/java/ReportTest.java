@@ -3,10 +3,16 @@ import com.cakwei.self.defence.academy.ms.Role;
 import com.cakwei.self.defence.academy.ms.StaffReport;
 import com.cakwei.self.defence.academy.ms.User;
 import com.cakwei.self.defence.academy.ms.managers.UserManager;
+import com.cakwei.self.defence.academy.ms.ui.AddAdmin;
+import com.cakwei.self.defence.academy.ms.ui.EditRevenueReport;
+import com.cakwei.self.defence.academy.ms.ui.RevenueReportPanel;
+import com.cakwei.self.defence.academy.ms.ui.StaffReportPanel;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
+import java.awt.GraphicsEnvironment;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.util.Map;
@@ -178,14 +184,46 @@ public class ReportTest {
     @Test
     public void testRevenueReportPanelInitialization() {
         System.setProperty("java.awt.headless", "true");
-        com.cakwei.self.defence.academy.ms.ui.RevenueReportPanel panel = new com.cakwei.self.defence.academy.ms.ui.RevenueReportPanel();
+        RevenueReportPanel panel = new RevenueReportPanel();
         assertNotNull(panel);
+        assertTrue(panel.getTable().getRowCount() > 0, "Revenue table should load records from DB");
+        assertNotNull(panel.getYearFilterComboBox());
+        assertNotNull(panel.getMonthFilterComboBox());
+        assertNotNull(panel.getSummaryLabel());
+        assertTrue(panel.getSummaryLabel().getText().contains("Total Revenue:"));
+
+        // Test filtering by year (annual report)
+        panel.getYearFilterComboBox().setSelectedItem("2026");
+        panel.getMonthFilterComboBox().setSelectedItem("All Months");
+        int count2026 = panel.getTable().getRowCount();
+        assertTrue(count2026 > 0);
+        for (int i = 0; i < count2026; i++) {
+            assertTrue(panel.getTable().getValueAt(i, 4).toString().startsWith("2026-"));
+        }
+
+        // Test filtering by month (monthly report)
+        panel.getMonthFilterComboBox().setSelectedItem("10 - October");
+        int countOct2026 = panel.getTable().getRowCount();
+        assertTrue(countOct2026 > 0);
+        assertTrue(countOct2026 <= count2026);
+        for (int i = 0; i < countOct2026; i++) {
+            assertTrue(panel.getTable().getValueAt(i, 4).toString().startsWith("2026-10-"));
+        }
+
+        // Test search query
+        panel.getYearFilterComboBox().setSelectedItem("All Years");
+        panel.getMonthFilterComboBox().setSelectedItem("All Months");
+        panel.getSearchField().setText("Judo");
+        assertTrue(panel.getTable().getRowCount() > 0);
+        for (int i = 0; i < panel.getTable().getRowCount(); i++) {
+            assertTrue(panel.getTable().getValueAt(i, 2).toString().contains("Judo"));
+        }
     }
 
     @Test
     public void testStaffReportPanelInitialization() {
         System.setProperty("java.awt.headless", "true");
-        com.cakwei.self.defence.academy.ms.ui.StaffReportPanel panel = new com.cakwei.self.defence.academy.ms.ui.StaffReportPanel();
+        StaffReportPanel panel = new StaffReportPanel();
         assertNotNull(panel);
         assertTrue(panel.getTable().getRowCount() > 0, "Staff table should not be empty on load");
         assertEquals("+ Add Staff", panel.getAddStaffBtn().getText());
@@ -212,11 +250,11 @@ public class ReportTest {
 
     @Test
     public void testEditRevenueReportInitialization() {
-        if (java.awt.GraphicsEnvironment.isHeadless()) {
+        if (GraphicsEnvironment.isHeadless()) {
             return;
         }
-        com.cakwei.self.defence.academy.ms.ui.EditRevenueReport dialog =
-                new com.cakwei.self.defence.academy.ms.ui.EditRevenueReport(null, true, "REG-01", "Leo", "Judo", "120.00", "2026-10-01");
+        EditRevenueReport dialog =
+                new EditRevenueReport(null, true, "REG-01", "Leo", "Judo", "120.00", "2026-10-01");
         assertNotNull(dialog);
         assertEquals("Leo", dialog.studentInput.getText());
         assertEquals("Judo", dialog.classInput.getText());
@@ -227,11 +265,11 @@ public class ReportTest {
 
     @Test
     public void testAddAdminInitialization() {
-        if (java.awt.GraphicsEnvironment.isHeadless()) {
+        if (GraphicsEnvironment.isHeadless()) {
             return;
         }
-        com.cakwei.self.defence.academy.ms.ui.AddAdmin dialog =
-                new com.cakwei.self.defence.academy.ms.ui.AddAdmin(null, true);
+        AddAdmin dialog =
+                new AddAdmin(null, true);
         assertNotNull(dialog);
     }
 }

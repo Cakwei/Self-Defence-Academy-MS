@@ -1,4 +1,5 @@
 import com.cakwei.self.defence.academy.ms.Role;
+import com.cakwei.self.defence.academy.ms.Session;
 import com.cakwei.self.defence.academy.ms.User;
 import com.cakwei.self.defence.academy.ms.managers.UserManager;
 import com.cakwei.self.defence.academy.ms.utils.PasswordUtils;
@@ -89,6 +90,19 @@ public class UserManagerTest {
         assertEquals(2, users.size());
         assertEquals("user_one", users.get(0).getUsername());
         assertEquals("user_two", users.get(1).getUsername());
+    }
+
+    @Test
+    public void testSessionLoginValidation() throws IOException {
+        Session session = Session.getInstance();
+        assertThrows(IllegalArgumentException.class, () -> session.logIn(null, "Pass#1234"));
+        assertThrows(IllegalArgumentException.class, () -> session.logIn("", "Pass#1234"));
+        assertThrows(IllegalArgumentException.class, () -> session.logIn("user", null));
+        assertThrows(IllegalArgumentException.class, () -> session.logIn("user", "   "));
+
+        // Non-existent user should return false, not crash
+        boolean result = session.logIn("non_existent_user_999999", "Pass#1234");
+        assertFalse(result);
     }
 }
 

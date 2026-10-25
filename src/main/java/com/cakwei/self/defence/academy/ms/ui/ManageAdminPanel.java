@@ -4,14 +4,19 @@
  */
 package com.cakwei.self.defence.academy.ms.ui;
 
+import com.cakwei.self.defence.academy.ms.Role;
 import com.cakwei.self.defence.academy.ms.StaffReport;
 import com.cakwei.self.defence.academy.ms.User;
 import java.awt.Dimension;
 import java.awt.Frame;
 import java.io.IOException;
 import java.util.List;
+import java.util.regex.Pattern;
 import javax.swing.JOptionPane;
+import javax.swing.RowFilter;
 import static javax.swing.SwingUtilities.getWindowAncestor;
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableRowSorter;
 
@@ -213,7 +218,7 @@ public class ManageAdminPanel extends javax.swing.JPanel {
 
         List<User> staffList = staffReportService.loadAllStaff();
         for (User u : staffList) {
-            if (u.getRole() == com.cakwei.self.defence.academy.ms.Role.ADMIN) {
+            if (u.getRole() == Role.ADMIN) {
                 tableModel.addRow(new Object[]{
                     u.getUserId(),
                     u.getUsername(),
@@ -229,19 +234,19 @@ public class ManageAdminPanel extends javax.swing.JPanel {
     private void setupSearch() {
         jLabel8.setText("Search admin:");
         jTextField4.setToolTipText("Filter administrators by username or email");
-        jTextField4.getDocument().addDocumentListener(new javax.swing.event.DocumentListener() {
+        jTextField4.getDocument().addDocumentListener(new DocumentListener() {
             @Override
-            public void insertUpdate(javax.swing.event.DocumentEvent e) {
+            public void insertUpdate(DocumentEvent e) {
                 applyFilter();
             }
 
             @Override
-            public void removeUpdate(javax.swing.event.DocumentEvent e) {
+            public void removeUpdate(DocumentEvent e) {
                 applyFilter();
             }
 
             @Override
-            public void changedUpdate(javax.swing.event.DocumentEvent e) {
+            public void changedUpdate(DocumentEvent e) {
                 applyFilter();
             }
 
@@ -250,7 +255,7 @@ public class ManageAdminPanel extends javax.swing.JPanel {
                 if (text.isEmpty()) {
                     rowSorter.setRowFilter(null);
                 } else {
-                    rowSorter.setRowFilter(javax.swing.RowFilter.regexFilter("(?i)" + java.util.regex.Pattern.quote(text)));
+                    rowSorter.setRowFilter(RowFilter.regexFilter("(?i)" + Pattern.quote(text)));
                 }
             }
         });
@@ -267,11 +272,11 @@ public class ManageAdminPanel extends javax.swing.JPanel {
         String email = String.valueOf(tableModel.getValueAt(modelRow, 2));
         String roleStr = String.valueOf(tableModel.getValueAt(modelRow, 3));
 
-        com.cakwei.self.defence.academy.ms.Role role;
+        Role role;
         try {
-            role = com.cakwei.self.defence.academy.ms.Role.valueOf(roleStr);
+            role = Role.valueOf(roleStr);
         } catch (Exception e) {
-            role = com.cakwei.self.defence.academy.ms.Role.ADMIN;
+            role = Role.ADMIN;
         }
 
         Frame parentFrame = (Frame) getWindowAncestor(this);
