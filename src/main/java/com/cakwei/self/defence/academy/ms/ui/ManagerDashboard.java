@@ -4,6 +4,8 @@
  */
 package com.cakwei.self.defence.academy.ms.ui;
 
+import com.cakwei.self.defence.academy.ms.Session;
+
 import java.awt.BorderLayout;
 import java.awt.CardLayout;
 
@@ -335,7 +337,7 @@ public class ManagerDashboard extends javax.swing.JPanel {
 
     private void signOutBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_signOutBtnActionPerformed
         // TODO add your handling code here:
-
+        Session.getInstance().logOut();
     }//GEN-LAST:event_signOutBtnActionPerformed
 
     private void staffReportBtnMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_staffReportBtnMouseClicked

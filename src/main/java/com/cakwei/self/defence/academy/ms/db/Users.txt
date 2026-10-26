@@ -9,4 +9,4 @@ cd218f09-881e-42c2-aa7a-39b1284d85fe,SophiaV,sophia.varga@example.com,22f23cc84b
 e8b12f45-3cc2-4411-bd88-9d214af12bc3,MarcusA,marcus.aurelius@cakwei.dev,22f23cc84b1f140b03bd79459c26250dcfdbf0f88a20823295cf152bbc6fa16a,ADMIN,2026-10-22 11:40:19
 63d719fa-fa4e-412e-9bb4-b771e843fa21,ChloeT,chloe.tan@example.com,22f23cc84b1f140b03bd79459c26250dcfdbf0f88a20823295cf152bbc6fa16a,STUDENT,2026-10-22 13:12:05
 29c418fb-79d3-4691-817c-0a2b4cd98fd2,EthanW,ethan.wong@university.edu,22f23cc84b1f140b03bd79459c26250dcfdbf0f88a20823295cf152bbc6fa16a,STUDENT,2026-10-22 14:55:00
-f51bce50-1197-41a9-afb2-8ea01ba591a4,CakweiManager,cakweimanager@admin.academy.com,22f23cc84b1f140b03bd79459c26250dcfdbf0f88a20823295cf152bbc6fa16a,ADMIN,2026-10-24 14:09:47
+f51bce50-1197-41a9-afb2-8ea01ba591a4,CakweiAdmin,cakweimanager@admin.academy.com,22f23cc84b1f140b03bd79459c26250dcfdbf0f88a20823295cf152bbc6fa16a,ADMIN,2026-10-24 14:09:47

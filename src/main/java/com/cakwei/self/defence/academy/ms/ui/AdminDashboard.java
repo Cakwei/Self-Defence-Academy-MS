@@ -4,6 +4,7 @@
  */
 package com.cakwei.self.defence.academy.ms.ui;
 
+import java.awt.BorderLayout;
 import java.awt.CardLayout;
 import java.awt.Dimension;
 
@@ -37,7 +38,7 @@ public class AdminDashboard extends javax.swing.JPanel {
         manageAdminBtn = new javax.swing.JButton();
         jPanel3 = new javax.swing.JPanel();
         signOutBtn = new javax.swing.JButton();
-        jPanel4 = new javax.swing.JPanel();
+        adminChangingPanel = new javax.swing.JPanel();
 
         jPanel2.setBackground(new java.awt.Color(15, 23, 42));
 
@@ -177,14 +178,14 @@ public class AdminDashboard extends javax.swing.JPanel {
             .addComponent(signOutBtn, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 64, Short.MAX_VALUE)
         );
 
-        javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
-        jPanel4.setLayout(jPanel4Layout);
-        jPanel4Layout.setHorizontalGroup(
-            jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 513, Short.MAX_VALUE)
+        javax.swing.GroupLayout adminChangingPanelLayout = new javax.swing.GroupLayout(adminChangingPanel);
+        adminChangingPanel.setLayout(adminChangingPanelLayout);
+        adminChangingPanelLayout.setHorizontalGroup(
+            adminChangingPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 876, Short.MAX_VALUE)
         );
-        jPanel4Layout.setVerticalGroup(
-            jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+        adminChangingPanelLayout.setVerticalGroup(
+            adminChangingPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGap(0, 0, Short.MAX_VALUE)
         );
 
@@ -196,7 +197,7 @@ public class AdminDashboard extends javax.swing.JPanel {
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jPanel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jPanel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                    .addComponent(adminChangingPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -204,7 +205,7 @@ public class AdminDashboard extends javax.swing.JPanel {
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(0, 0, 0)
-                .addComponent(jPanel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addComponent(adminChangingPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
@@ -251,10 +252,10 @@ public class AdminDashboard extends javax.swing.JPanel {
         // TODO add your handling code here:
         InstructorDashboard lp = new InstructorDashboard();
         lp.setPreferredSize(new Dimension(400, 300));
-        jPanel4.removeAll();
-        jPanel4.add(lp);
-        jPanel4.revalidate();
-        jPanel4.repaint();
+        adminChangingPanel.removeAll();
+        adminChangingPanel.add(lp);
+        adminChangingPanel.revalidate();
+        adminChangingPanel.repaint();
     }//GEN-LAST:event_revenueReportBtnMouseClicked
 
     private void revenueReportBtnMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_revenueReportBtnMouseEntered
@@ -298,12 +299,6 @@ public class AdminDashboard extends javax.swing.JPanel {
 
     private void manageAdminBtnMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_manageAdminBtnMouseClicked
         // TODO add your handling code here:
-        AdminDashboard lp = new AdminDashboard();
-        lp.setPreferredSize(new Dimension(400, 300));
-        jPanel4.removeAll();
-        jPanel4.add(lp);
-        jPanel4.revalidate();
-        jPanel4.repaint();
     }//GEN-LAST:event_manageAdminBtnMouseClicked
 
     private void manageAdminBtnMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_manageAdminBtnMouseEntered
@@ -318,6 +313,11 @@ public class AdminDashboard extends javax.swing.JPanel {
 
     private void manageAdminBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_manageAdminBtnActionPerformed
         // TODO add your handling code here:
+        adminChangingPanel.removeAll();
+        adminChangingPanel.setLayout(new BorderLayout());
+        adminChangingPanel.add(new ManageStaffPanel(), BorderLayout.CENTER);
+        adminChangingPanel.revalidate();
+        adminChangingPanel.repaint();
     }//GEN-LAST:event_manageAdminBtnActionPerformed
 
     private void signOutBtnMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_signOutBtnMouseEntered
@@ -337,10 +337,10 @@ public class AdminDashboard extends javax.swing.JPanel {
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JPanel adminChangingPanel;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
-    private javax.swing.JPanel jPanel4;
     private javax.swing.JButton manageAdminBtn;
     private javax.swing.JButton menuUsernameBtn;
     private javax.swing.JButton revenueReportBtn;

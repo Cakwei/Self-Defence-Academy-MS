@@ -21,10 +21,8 @@ public abstract class User {
         this.createdAt = createdAt;
     }
 
-
     // Abstract func: Each role subclass display own respective dashboard
     public abstract NavigationPage getDashboardRoute();
-
 
     public String getUserId() {
         return userId;
@@ -93,7 +91,6 @@ public abstract class User {
     public String toCsvLine() {
         return String.format("%s,%s,%s,%s,%s,%s%n", userId, username, email, password, role.name(), createdAt);
     }
-
     
     // Parse every line from Users.txt and instantiates the respective User subclass
     public static User fromCsvLine(String line) {
