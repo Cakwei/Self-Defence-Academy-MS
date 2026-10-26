@@ -42,6 +42,10 @@ public class UserValidator {
         if (password.length() < 8) {
             return "Password must be at least 8 characters long.";
         }
+        // BCrypt only uses the first 72 bytes
+        if (password.getBytes(java.nio.charset.StandardCharsets.UTF_8).length > 72) {
+            return "Password must be at most 72 bytes long.";
+        }
         if (!password.matches(".*[A-Z].*")) {
             return "Password must contain at least one uppercase letter (A-Z).";
         }

@@ -1,5 +1,6 @@
 package com.cakwei.self.defence.academy.ms;
 
+import com.cakwei.self.defence.academy.ms.utils.RevenueValidator;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -204,7 +205,16 @@ public class RevenueReport extends Report {
         return records;
     }
 
-    public void saveRecord(RevenueReport record) throws IOException {
+    private static void validateRecordFields(RevenueReport record) {
+        String error = RevenueValidator.validateRecord(
+                record.getRegistrationId(), record.getStudentName(), record.getClassName());
+        if (error != null) {
+            throw new IllegalArgumentException(error);
+        }
+    }
+
+    public void saveRecord(RevenueReport record) throws IllegalArgumentException, IOException {
+        validateRecordFields(record);
         Path targetPath = (dbPath != null) ? dbPath : DEFAULT_DB_PATH;
         if (targetPath.getParent() != null && !Files.exists(targetPath.getParent())) {
             Files.createDirectories(targetPath.getParent());
@@ -233,10 +243,11 @@ public class RevenueReport extends Report {
         return removed;
     }
 
-    public boolean updateRecord(RevenueReport updatedRecord) throws IOException {
+    public boolean updateRecord(RevenueReport updatedRecord) throws IllegalArgumentException, IOException {
         if (updatedRecord == null || updatedRecord.getRegistrationId() == null) {
             return false;
         }
+        validateRecordFields(updatedRecord);
 
         Path targetPath = (dbPath != null) ? dbPath : DEFAULT_DB_PATH;
         if (!Files.exists(targetPath)) {

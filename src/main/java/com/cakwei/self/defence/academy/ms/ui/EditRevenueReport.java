@@ -5,6 +5,7 @@
 package com.cakwei.self.defence.academy.ms.ui;
 
 import com.cakwei.self.defence.academy.ms.RevenueReport;
+import com.cakwei.self.defence.academy.ms.utils.RevenueValidator;
 import java.awt.EventQueue;
 import java.awt.Frame;
 import java.awt.event.WindowAdapter;
@@ -205,6 +206,12 @@ public class EditRevenueReport extends javax.swing.JDialog {
 
         if (student.isEmpty() || className.isEmpty() || feeText.isEmpty() || dateText.isEmpty()) {
             JOptionPane.showMessageDialog(this, "All fields are required.", "Validation Error", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        String textError = RevenueValidator.validateRecord(registrationId, student, className);
+        if (textError != null) {
+            JOptionPane.showMessageDialog(this, textError, "Validation Error", JOptionPane.WARNING_MESSAGE);
             return;
         }
 

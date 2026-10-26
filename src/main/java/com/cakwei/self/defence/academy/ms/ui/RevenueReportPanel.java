@@ -77,7 +77,6 @@ public class RevenueReportPanel extends javax.swing.JPanel {
         jLabel7.setText("<html><p>Revenue Report</p></html>");
 
         summaryLabel.setFont(new java.awt.Font("Helvetica Neue", 0, 18)); // NOI18N
-        summaryLabel.setForeground(new java.awt.Color(255, 255, 255));
         summaryLabel.setText("%Summary%");
 
         yearFilterComboBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "All Years", "2026", "2025" }));
@@ -378,7 +377,7 @@ public class RevenueReportPanel extends javax.swing.JPanel {
         }
 
         String summary = String.format(
-            "<html><p style='color: #475569;'>" +
+            "<html><p>" +
             "Period: <b>%s</b> &nbsp;|&nbsp; Registrations: <b>%d</b> &nbsp;|&nbsp; Total Revenue: <b>$%.2f</b>" +
             "</p></html>",
             period, rowCount, sum

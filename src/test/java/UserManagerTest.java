@@ -104,5 +104,131 @@ public class UserManagerTest {
         boolean result = session.logIn("non_existent_user_999999", "Pass#1234");
         assertFalse(result);
     }
+
+    @Test
+    public void testGetAllUsersMissingFileReturnsEmpty() throws IOException {
+        assertTrue(userManager.getAllUsers().isEmpty());
+    }
+
+    @Test
+    public void testRegisterRejectsCommaInUsernameAndEmail() {
+        assertThrows(IllegalArgumentException.class,
+                () -> userManager.registerUser("bad,name", "ok@example.com", "Secret@123", "STUDENT"));
+        assertThrows(IllegalArgumentException.class,
+                () -> userManager.registerUser("good_name", "bad,mail@example.com", "Secret@123", "STUDENT"));
+        assertFalse(java.nio.file.Files.exists(tempDbPath));
+    }
+
+    @Test
+    public void testPasswordWithCommaCanBeRegisteredAndLoggedIn() throws IOException {
+        userManager.registerUser("comma_user", "comma@example.com", "Sec,ret@123", "STUDENT");
+
+        List<User> users = userManager.getAllUsers();
+        assertEquals(1, users.size());
+        assertTrue(PasswordUtils.verifyPassword("Sec,ret@123", users.get(0).getPassword()));
+    }
+
+    @Test
+    public void testPasswordOver72BytesRejected() {
+        String longPassword = "Aa1!" + "x".repeat(70);
+        assertThrows(IllegalArgumentException.class,
+                () -> userManager.registerUser("long_pw", "long@example.com", longPassword, "STUDENT"));
+    }
+
+    @Test
+    public void testUnknownRoleStringFallsBackToStudent() throws IOException {
+        User u = userManager.registerUser("role_user", "role@example.com", "Secret@123", "NOPE");
+        assertEquals(Role.STUDENT, u.getRole());
+        assertEquals(Role.STUDENT, userManager.registerUser("role_two", "role2@example.com", "Secret@123", (String) null).getRole());
+    }
+
+    @Test
+    public void testHeaderWrittenOnlyOnce() throws IOException {
+        userManager.registerUser("user_one", "one@example.com", "Pass#1234", "STUDENT");
+        userManager.registerUser("user_two", "two@example.com", "Pass#5678", "STUDENT");
+
+        long headers = java.nio.file.Files.readAllLines(tempDbPath).stream()
+                .filter(l -> l.startsWith("userId,")).count();
+        assertEquals(1, headers);
+    }
+
+    @Test
+    public void testDeleteUser() throws IOException {
+        User u = userManager.registerUser("del_user", "del@example.com", "Secret@123", "STUDENT");
+        userManager.registerUser("keep_user", "keep@example.com", "Secret@123", "STUDENT");
+
+        assertFalse(userManager.deleteUser(null));
+        assertFalse(userManager.deleteUser("  "));
+        assertFalse(userManager.deleteUser("missing-id"));
+        assertTrue(userManager.deleteUser(u.getUserId()));
+
+        List<User> users = userManager.getAllUsers();
+        assertEquals(1, users.size());
+        assertEquals("keep_user", users.get(0).getUsername());
+    }
+
+    @Test
+    public void testUpdateUserChangesFieldsAndKeepsPassword() throws IOException {
+        User u = userManager.registerUser("old_name", "old@example.com", "Secret@123", "STUDENT");
+
+        User updated = userManager.updateUser(u.getUserId(), "new_name", "NEW@example.com", Role.INSTRUCTOR);
+
+        assertEquals("new_name", updated.getUsername());
+        assertEquals("new@example.com", updated.getEmail());
+        assertEquals(Role.INSTRUCTOR, updated.getRole());
+        assertEquals(u.getPassword(), updated.getPassword());
+        assertEquals(u.getCreatedAt(), updated.getCreatedAt());
+        assertEquals("new_name", userManager.getAllUsers().get(0).getUsername());
+    }
+
+    @Test
+    public void testUpdateUserNullRoleKeepsExistingRole() throws IOException {
+        User u = userManager.registerUser("role_keep", "keep@example.com", "Secret@123", "INSTRUCTOR");
+        User updated = userManager.updateUser(u.getUserId(), "role_keep", "keep@example.com", null);
+        assertEquals(Role.INSTRUCTOR, updated.getRole());
+    }
+
+    @Test
+    public void testUpdateUserRejectsDuplicatesAndUnknownId() throws IOException {
+        User a = userManager.registerUser("user_a", "a@example.com", "Secret@123", "STUDENT");
+        userManager.registerUser("user_b", "b@example.com", "Secret@123", "STUDENT");
+
+        assertThrows(IllegalArgumentException.class,
+                () -> userManager.updateUser(a.getUserId(), "USER_B", "a@example.com", null));
+        assertThrows(IllegalArgumentException.class,
+                () -> userManager.updateUser(a.getUserId(), "user_a", "B@example.com", null));
+        assertThrows(IllegalArgumentException.class,
+                () -> userManager.updateUser("missing-id", "user_c", "c@example.com", null));
+        assertThrows(IllegalArgumentException.class,
+                () -> userManager.updateUser(" ", "user_c", "c@example.com", null));
+        assertThrows(IllegalArgumentException.class,
+                () -> userManager.updateUser(a.getUserId(), "bad,name", "a@example.com", null));
+    }
+
+    @Test
+    public void testUpdateUserKeepingOwnUsernameAndEmailIsAllowed() throws IOException {
+        User a = userManager.registerUser("user_a", "a@example.com", "Secret@123", "STUDENT");
+        assertDoesNotThrow(() -> userManager.updateUser(a.getUserId(), "user_a", "a@example.com", Role.ADMIN));
+    }
+
+    @Test
+    public void testGetAllUsersSkipsBlankAndMalformedLines() throws IOException {
+        User u = userManager.registerUser("good_user", "good@example.com", "Secret@123", "STUDENT");
+        java.nio.file.Files.writeString(tempDbPath, System.lineSeparator() + "garbage,line" + System.lineSeparator(),
+                java.nio.file.StandardOpenOption.APPEND);
+
+        List<User> users = userManager.getAllUsers();
+        assertEquals(1, users.size());
+        assertEquals(u.getUserId(), users.get(0).getUserId());
+    }
+
+    @Test
+    public void testIsUsernameAndEmailTakenCaseInsensitive() throws IOException {
+        userManager.registerUser("case_user", "case@example.com", "Secret@123", "STUDENT");
+        assertTrue(userManager.isUsernameTaken("CASE_USER"));
+        assertTrue(userManager.isEmailTaken("CASE@EXAMPLE.COM"));
+        assertFalse(userManager.isUsernameTaken("other"));
+        assertFalse(userManager.isEmailTaken("other@example.com"));
+    }
 }
 

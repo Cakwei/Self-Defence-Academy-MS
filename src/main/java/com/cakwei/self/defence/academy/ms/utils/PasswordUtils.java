@@ -1,41 +1,31 @@
 package com.cakwei.self.defence.academy.ms.utils;
 
-import java.nio.charset.StandardCharsets;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
+import at.favre.lib.crypto.bcrypt.BCrypt;
 
 public class PasswordUtils {
 
+    private static final int BCRYPT_COST = 12;
+
     private PasswordUtils() {}
 
-    // Hashes a plain text password using SHA-256 for security
+    // Hashes a plain text password with BCrypt
     public static String hashPassword(String plainPassword) {
         if (plainPassword == null) {
             throw new IllegalArgumentException("Password cannot be null");
         }
-        try {
-            MessageDigest digest = MessageDigest.getInstance("SHA-256");
-            byte[] encodedHash = digest.digest(plainPassword.getBytes(StandardCharsets.UTF_8));
-            StringBuilder hexString = new StringBuilder();
-            for (byte b : encodedHash) {
-                String hex = Integer.toHexString(0xff & b);
-                if (hex.length() == 1) {
-                    hexString.append('0');
-                }
-                hexString.append(hex);
-            }
-            return hexString.toString();
-        } catch (NoSuchAlgorithmException e) {
-            throw new RuntimeException("SHA-256 algorithm not available", e);
-        }
+        return BCrypt.withDefaults().hashToString(BCRYPT_COST, plainPassword.toCharArray());
     }
 
-    // Verifies if a plain text password matches a given hash
+    // Verifies if a plain text password matches given BCrypt hash
     public static boolean verifyPassword(String plainPassword, String hashedPassword) {
         if (plainPassword == null || hashedPassword == null) {
             return false;
         }
-        return hashPassword(plainPassword).equalsIgnoreCase(hashedPassword);
+        try {
+            return BCrypt.verifyer().verify(plainPassword.toCharArray(), hashedPassword).verified;
+        } catch (RuntimeException e) {
+            // Malformed hash or unsupported input
+            return false;
+        }
     }
 }
-
