@@ -50,19 +50,19 @@ public class EditStaffDialog extends JDialog {
     }
 
     private void initComponents() {
-        setTitle("Edit Staff Member");
+        setTitle("Edit Admin Details");
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
         setResizable(false);
 
         JPanel panel = new JPanel(new GridBagLayout());
-        panel.setBackground(new Color(248, 250, 252));
+        panel.setBackground(new Color(30, 41, 59));
         GridBagConstraints gbc = new GridBagConstraints();
         gbc.insets = new Insets(8, 12, 8, 12);
         gbc.fill = GridBagConstraints.HORIZONTAL;
 
         JLabel titleLabel = new JLabel("Edit Staff Member");
         titleLabel.setFont(new Font("Helvetica Neue", Font.BOLD, 22));
-        titleLabel.setForeground(new Color(15, 23, 42));
+        titleLabel.setForeground(new Color(255, 255, 255));
         gbc.gridx = 0;
         gbc.gridy = 0;
         gbc.gridwidth = 2;

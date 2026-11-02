@@ -23,9 +23,16 @@ public class Main {
         NavigationManager nav = NavigationManager.getInstance();
         nav.init(frame);
 
+        LoginPage LoginPage = new LoginPage();
+        LoginPage.setSize(200, 350);
+        
+        RegisterPage RegisterPage = new RegisterPage();
+        RegisterPage.setSize(200, 350);
+        
         // Register all available panels
-        nav.registerView(NavigationPage.LOGIN_PAGE, new LoginPage());
-        nav.registerView(NavigationPage.REGISTER_PAGE, new RegisterPage());
+        nav.registerView(NavigationPage.LOGIN_PAGE, LoginPage);
+        // Temporary Addition Only
+        // nav.registerView(NavigationPage.REGISTER_PAGE, RegisterPage);
         nav.registerView(NavigationPage.ADMIN_DASHBOARD, new AdminDashboard());
         nav.registerView(NavigationPage.MANAGER_DASHBOARD, new ManagerDashboard());
         nav.registerView(NavigationPage.INSTRUCTOR_DASHBOARD, new InstructorDashboard());
@@ -34,12 +41,12 @@ public class Main {
         nav.registerView(NavigationPage.STUDENT_DASHBOARD, new StudentDashboard());
 
         // Set initial page on app first load
-        nav.showView(NavigationPage.REGISTER_PAGE);
+        // nav.showView(NavigationPage.REGISTER_PAGE);
 
         // App settings
         frame.pack();
         frame.setLocationRelativeTo(null);
-        frame.setExtendedState(JFrame.MAXIMIZED_BOTH); 
+        // frame.setExtendedState(JFrame.MAXIMIZED_BOTH); 
         frame.setVisible(true); 
      }
 }
