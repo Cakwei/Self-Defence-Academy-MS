@@ -97,17 +97,17 @@ public class ReportTest {
         StaffReport report = new StaffReport(userManager);
         assertEquals(5, report.loadAllStaff().size());
 
-        // 1. CREATE
+        // CREATE
         User newStaff = report.addStaff("officer_carol", "carol@test.com", "Officer@1234", Role.FACILITIES_OFFICER);
         assertNotNull(newStaff);
         assertEquals(6, report.loadAllStaff().size());
 
-        // 2. READ & GENERATE
+        // READ & GENERATE
         report.generate();
         assertEquals(6, report.getFilteredStaff().size());
         assertEquals(2, report.getHeadcountByRole().get(Role.FACILITIES_OFFICER));
 
-        // 3. UPDATE
+        // UPDATE
         User updated = report.updateStaff(newStaff.getUserId(), "officer_carol_v2", "carol_v2@test.com", Role.INSTRUCTOR);
         assertNotNull(updated);
         assertEquals("officer_carol_v2", updated.getUsername());
@@ -118,7 +118,7 @@ public class ReportTest {
         assertEquals(3, report.getHeadcountByRole().get(Role.INSTRUCTOR));
         assertEquals(1, report.getHeadcountByRole().get(Role.FACILITIES_OFFICER));
 
-        // 4. DELETE
+        // ELETE
         boolean deleted = report.deleteStaff(newStaff.getUserId());
         assertTrue(deleted);
         assertEquals(5, report.loadAllStaff().size());

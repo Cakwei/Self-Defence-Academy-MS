@@ -10,3 +10,4 @@ e8b12f45-3cc2-4411-bd88-9d214af12bc3,MarcusA,marcus.aurelius@cakwei.dev,$2a$12$d
 63d719fa-fa4e-412e-9bb4-b771e843fa21,ChloeT,chloe.tan@example.com,$2a$12$9yIGodLqGZqjObj11t8gBO.rmFaSYBvNFRs2Uz0YsLqZMM2E8.Np.,STUDENT,2026-10-22 13:12:05
 29c418fb-79d3-4691-817c-0a2b4cd98fd2,EthanW,ethan.wong@university.edu,$2a$12$T3MMv9AmF4PJRS.roIm3GuaXitVcsAt0tRQlXvM4TaoG3WrZJ5uNC,STUDENT,2026-10-22 14:55:00
 f51bce50-1197-41a9-afb2-8ea01ba591a4,CakweiAdmin,cakweimanager@admin.academy.com,$2a$12$lQOAMcgZVgOoER7jQyol0.RMOdl5DsBZCVbqT0OlY.32PdS.20.5i,ADMIN,2026-10-24 14:09:47
+021b3fc6-4a5e-46ad-9566-695e095ff02f,VARELLAdmin,varelladmin@admin.academy.com,$2a$12$IQrerRPJSSw4FWYnj.1mJeW.C2kT0d9aSzIC96NDx8NePItgq4YMq,ADMIN,2026-11-03 13:16:59
