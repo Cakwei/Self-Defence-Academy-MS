@@ -35,9 +35,21 @@ public class ManageAdminPanel extends javax.swing.JPanel {
      */
     public ManageAdminPanel() {
         initComponents();
+        applyZenDojoTheme();
         setupTable();
         loadTableData();
         setupSearch();
+    }
+
+    private void applyZenDojoTheme() {
+        setBackground(DojoTheme.CANVAS_BG);
+        jPanel1.setBackground(DojoTheme.CANVAS_BG);
+        jLabel7.setForeground(DojoTheme.TEXT_HEADLINE);
+        jLabel8.setForeground(DojoTheme.TEXT_SUB);
+        DojoTheme.stylePrimaryButton(addAdminBtn);
+        jTextField4.putClientProperty("FlatLaf.style", "arc: 8");
+        jScrollPane4.setBorder(javax.swing.BorderFactory.createLineBorder(DojoTheme.BORDER_COLOR, 1));
+        jScrollPane4.getViewport().setBackground(DojoTheme.CARD_BG);
     }
 
     /**
@@ -59,13 +71,17 @@ public class ManageAdminPanel extends javax.swing.JPanel {
 
         addHierarchyListener(this::formHierarchyChanged);
 
-        jLabel7.setFont(new java.awt.Font("Helvetica Neue", 1, 32)); // NOI18N
-        jLabel7.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel7.setText("<html><p>Manage Administrators</p></html>");
+        jPanel1.setBackground(new java.awt.Color(241, 245, 249));
 
+        jLabel7.setFont(new java.awt.Font("Helvetica Neue", 1, 32)); // NOI18N
+        jLabel7.setForeground(new java.awt.Color(15, 23, 42));
+        jLabel7.setText("<html><b style=\"color: #0F172A;\">Manage Administrators</b></html>");
+
+        jLabel8.setForeground(new java.awt.Color(71, 85, 105));
         jLabel8.setText("Search Admin:");
 
-        addAdminBtn.setBackground(new java.awt.Color(79, 70, 229));
+        addAdminBtn.setBackground(new java.awt.Color(30, 41, 59));
+        addAdminBtn.setForeground(new java.awt.Color(255, 255, 255));
         addAdminBtn.setText("+ Add Admin");
         addAdminBtn.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
@@ -172,6 +188,7 @@ public class ManageAdminPanel extends javax.swing.JPanel {
     }//GEN-LAST:event_addAdminBtnActionPerformed
 
     private void setupTable() {
+        DojoTheme.styleTable(jTable4);
         jTable4.setRowHeight(38);
 
         String[] columnNames = {"User ID", "Username", "Email", "Role", "Created At", "Action"};
@@ -190,6 +207,9 @@ public class ManageAdminPanel extends javax.swing.JPanel {
 
         rowSorter = new TableRowSorter<>(tableModel);
         jTable4.setRowSorter(rowSorter);
+
+        int roleCol = 3;
+        jTable4.getColumnModel().getColumn(roleCol).setCellRenderer(new StatusBadgeRenderer());
 
         int actionCol = 5;
         jTable4.getColumnModel().getColumn(actionCol).setMinWidth(160);

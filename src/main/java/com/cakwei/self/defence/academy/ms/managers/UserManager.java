@@ -223,6 +223,125 @@ public class UserManager {
         return updated;
     }
 
+    public User getUserById(String userId) throws IOException {
+        if (userId == null || userId.isBlank()) {
+            return null;
+        }
+        for (User u : getAllUsers()) {
+            if (u.getUserId().equalsIgnoreCase(userId.trim())) {
+                return u;
+            }
+        }
+        return null;
+    }
+
+    public User getUserByUsername(String username) throws IOException {
+        if (username == null || username.isBlank()) {
+            return null;
+        }
+        String sanitized = UserValidator.sanitizeUsername(username);
+        for (User u : getAllUsers()) {
+            if (u.getUsername().equalsIgnoreCase(sanitized)) {
+                return u;
+            }
+        }
+        return null;
+    }
+
+    public boolean changePassword(String userId, String oldPlainPassword, String newPlainPassword) throws IOException {
+        if (userId == null || userId.isBlank()) {
+            throw new IllegalArgumentException("User ID cannot be empty.");
+        }
+        if (oldPlainPassword == null || oldPlainPassword.isEmpty()) {
+            throw new IllegalArgumentException("Current password cannot be empty.");
+        }
+        String passwordError = UserValidator.validatePassword(newPlainPassword);
+        if (passwordError != null) {
+            throw new IllegalArgumentException(passwordError);
+        }
+
+        List<User> users = getAllUsers();
+        int targetIndex = -1;
+        User targetUser = null;
+
+        for (int i = 0; i < users.size(); i++) {
+            User u = users.get(i);
+            if (u.getUserId().equalsIgnoreCase(userId.trim())) {
+                targetUser = u;
+                targetIndex = i;
+                break;
+            }
+        }
+
+        if (targetUser == null) {
+            throw new IllegalArgumentException("User was not found.");
+        }
+
+        if (!PasswordUtils.verifyPassword(oldPlainPassword, targetUser.getPassword())) {
+            throw new IllegalArgumentException("Current password is incorrect.");
+        }
+
+        if (oldPlainPassword.equals(newPlainPassword)) {
+            throw new IllegalArgumentException("New password cannot be the same as your current password.");
+        }
+
+        String newHash = PasswordUtils.hashPassword(newPlainPassword);
+        User updated = User.create(
+                targetUser.getUserId(),
+                targetUser.getUsername(),
+                targetUser.getEmail(),
+                newHash,
+                targetUser.getRole(),
+                targetUser.getCreatedAt()
+        );
+
+        users.set(targetIndex, updated);
+        saveAllUsers(users);
+        return true;
+    }
+
+    public User updateEmail(String userId, String rawEmail) throws IOException {
+        if (userId == null || userId.isBlank()) {
+            throw new IllegalArgumentException("User ID cannot be empty.");
+        }
+        String emailError = UserValidator.validateEmail(rawEmail);
+        if (emailError != null) {
+            throw new IllegalArgumentException(emailError);
+        }
+
+        String normalizedEmail = UserValidator.normalizeEmail(rawEmail);
+        List<User> users = getAllUsers();
+        int targetIndex = -1;
+        User targetUser = null;
+
+        for (int i = 0; i < users.size(); i++) {
+            User u = users.get(i);
+            if (u.getUserId().equalsIgnoreCase(userId.trim())) {
+                targetUser = u;
+                targetIndex = i;
+            } else if (u.getEmail().equalsIgnoreCase(normalizedEmail)) {
+                throw new IllegalArgumentException("Email '" + normalizedEmail + "' is already registered to another account.");
+            }
+        }
+
+        if (targetUser == null) {
+            throw new IllegalArgumentException("User was not found.");
+        }
+
+        User updated = User.create(
+                targetUser.getUserId(),
+                targetUser.getUsername(),
+                normalizedEmail,
+                targetUser.getPassword(),
+                targetUser.getRole(),
+                targetUser.getCreatedAt()
+        );
+
+        users.set(targetIndex, updated);
+        saveAllUsers(users);
+        return updated;
+    }
+
     public void saveAllUsers(List<User> users) throws IOException {
         if (dbPath.getParent() != null && !Files.exists(dbPath.getParent())) {
             Files.createDirectories(dbPath.getParent());

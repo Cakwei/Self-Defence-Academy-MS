@@ -40,12 +40,29 @@ public class EditRevenueReport extends javax.swing.JDialog {
     public EditRevenueReport(Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        applyZenDojoTheme();
     }
 
     public EditRevenueReport(Frame parent, boolean modal, String registrationId, String student, String className, String fee, String date) {
         super(parent, modal);
         initComponents();
+        applyZenDojoTheme();
         setRecordData(registrationId, student, className, fee, date);
+    }
+
+    private void applyZenDojoTheme() {
+        getContentPane().setBackground(DojoTheme.CANVAS_BG);
+        jLabel5.setForeground(DojoTheme.TEXT_HEADLINE);
+        jLabel1.setForeground(DojoTheme.TEXT_SUB);
+        jLabel2.setForeground(DojoTheme.TEXT_SUB);
+        jLabel3.setForeground(DojoTheme.TEXT_SUB);
+        jLabel4.setForeground(DojoTheme.TEXT_SUB);
+        DojoTheme.stylePrimaryButton(createAdminBtn);
+        DojoTheme.styleDangerButton(cancelBtn);
+        studentInput.putClientProperty("FlatLaf.style", "arc: 8");
+        classInput.putClientProperty("FlatLaf.style", "arc: 8");
+        feeInput.putClientProperty("FlatLaf.style", "arc: 8");
+        dateInput.putClientProperty("FlatLaf.style", "arc: 8");
     }
 
     public void setRecordData(String registrationId, String student, String className, String fee, String date) {
@@ -97,32 +114,38 @@ public class EditRevenueReport extends javax.swing.JDialog {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
+        jLabel1.setForeground(new java.awt.Color(71, 85, 105));
         jLabel1.setText("Student:");
 
         studentInput.addActionListener(this::studentInputActionPerformed);
 
+        jLabel2.setForeground(new java.awt.Color(71, 85, 105));
         jLabel2.setText("Class:");
 
         classInput.addActionListener(this::classInputActionPerformed);
 
+        jLabel3.setForeground(new java.awt.Color(71, 85, 105));
         jLabel3.setText("Fee:");
 
         feeInput.addActionListener(this::feeInputActionPerformed);
 
+        jLabel4.setForeground(new java.awt.Color(71, 85, 105));
         jLabel4.setText("Date:");
 
         dateInput.addActionListener(this::dateInputActionPerformed);
 
-        cancelBtn.setBackground(new java.awt.Color(239, 68, 68));
+        cancelBtn.setBackground(new java.awt.Color(220, 38, 38));
+        cancelBtn.setForeground(new java.awt.Color(255, 255, 255));
         cancelBtn.setText("Cancel");
         cancelBtn.addActionListener(this::cancelBtnActionPerformed);
 
-        createAdminBtn.setBackground(new java.awt.Color(79, 70, 229));
+        createAdminBtn.setBackground(new java.awt.Color(30, 41, 59));
+        createAdminBtn.setForeground(new java.awt.Color(255, 255, 255));
         createAdminBtn.setText("Edit Revenue");
         createAdminBtn.addActionListener(this::createAdminBtnActionPerformed);
 
         jLabel5.setFont(new java.awt.Font("Helvetica Neue", 1, 22)); // NOI18N
-        jLabel5.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel5.setForeground(new java.awt.Color(15, 23, 42));
         jLabel5.setText("Edit Revenue Row");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());

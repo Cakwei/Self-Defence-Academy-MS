@@ -1,0 +1,7 @@
+classId,className,discipline,instructorName,scheduleDate,scheduleTime,fee,capacity,status
+CLS-1001,Judo Fundamentals,Judo,ProfJane,2026-11-15,10:00 - 11:30,120.00,20,AVAILABLE
+CLS-1002,Karate Advanced Kata,Karate,DrAlan,2026-11-16,14:00 - 15:30,150.00,15,AVAILABLE
+CLS-1003,Taekwondo Sparring,Taekwondo,ProfJane,2026-11-18,09:00 - 10:30,140.00,18,AVAILABLE
+CLS-1004,MMA Ground & Pound,MMA,DrAlan,2026-11-20,16:00 - 17:30,180.00,12,AVAILABLE
+CLS-1005,Boxing Basics & Footwork,Boxing,ProfJane,2026-11-22,11:00 - 12:30,110.00,25,AVAILABLE
+CLS-1006,Self-Defence Street Awareness,Self-Defence,DrAlan,2026-11-25,15:00 - 16:30,130.00,20,AVAILABLE

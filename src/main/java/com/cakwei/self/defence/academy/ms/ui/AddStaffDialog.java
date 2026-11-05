@@ -50,66 +50,67 @@ public class AddStaffDialog extends JDialog {
         setResizable(false);
 
         JPanel panel = new JPanel(new GridBagLayout());
-        panel.setBackground(new Color(30, 41, 59));
+        panel.setBackground(DojoTheme.CANVAS_BG);
+        panel.setBorder(javax.swing.BorderFactory.createEmptyBorder(12, 12, 12, 12));
         GridBagConstraints gbc = new GridBagConstraints();
         gbc.insets = new Insets(8, 12, 8, 12);
         gbc.fill = GridBagConstraints.HORIZONTAL;
 
         JLabel titleLabel = new JLabel("Add New Staff Member");
         titleLabel.setFont(new Font("Helvetica Neue", Font.BOLD, 22));
-        titleLabel.setForeground(new Color(255, 255, 255));
+        titleLabel.setForeground(DojoTheme.TEXT_HEADLINE);
         gbc.gridx = 0;
         gbc.gridy = 0;
         gbc.gridwidth = 2;
         panel.add(titleLabel, gbc);
 
+        JLabel lblUsername = new JLabel("Username:");
+        lblUsername.setForeground(DojoTheme.TEXT_SUB);
         gbc.gridwidth = 1;
         gbc.gridy = 1;
         gbc.gridx = 0;
-        panel.add(new JLabel("Username:"), gbc);
+        panel.add(lblUsername, gbc);
         gbc.gridx = 1;
+        usernameInput.putClientProperty("FlatLaf.style", "arc: 8");
         panel.add(usernameInput, gbc);
 
+        JLabel lblEmail = new JLabel("Email:");
+        lblEmail.setForeground(DojoTheme.TEXT_SUB);
         gbc.gridy = 2;
         gbc.gridx = 0;
-        panel.add(new JLabel("Email:"), gbc);
+        panel.add(lblEmail, gbc);
         gbc.gridx = 1;
+        emailInput.putClientProperty("FlatLaf.style", "arc: 8");
         panel.add(emailInput, gbc);
 
+        JLabel lblPassword = new JLabel("Password:");
+        lblPassword.setForeground(DojoTheme.TEXT_SUB);
         gbc.gridy = 3;
         gbc.gridx = 0;
-        panel.add(new JLabel("Password:"), gbc);
+        panel.add(lblPassword, gbc);
         gbc.gridx = 1;
+        passwordInput.putClientProperty("FlatLaf.style", "arc: 8");
         panel.add(passwordInput, gbc);
 
+        JLabel lblRole = new JLabel("Role:");
+        lblRole.setForeground(DojoTheme.TEXT_SUB);
         gbc.gridy = 4;
         gbc.gridx = 0;
-        panel.add(new JLabel("Role:"), gbc);
+        panel.add(lblRole, gbc);
         gbc.gridx = 1;
+        roleInput.putClientProperty("FlatLaf.style", "arc: 8");
         panel.add(roleInput, gbc);
 
         // Buttons
         JPanel btnPanel = new JPanel();
         btnPanel.setOpaque(false);
 
-        cancelBtn.setBackground(new Color(239, 68, 68));
-        cancelBtn.setForeground(Color.WHITE);
+        DojoTheme.styleDangerButton(cancelBtn);
         cancelBtn.setPreferredSize(new Dimension(115, 36));
-        cancelBtn.setFocusPainted(false);
-        cancelBtn.setBorderPainted(false);
-        cancelBtn.setContentAreaFilled(true);
-        cancelBtn.setOpaque(true);
-        cancelBtn.setCursor(new Cursor(Cursor.HAND_CURSOR));
         cancelBtn.addActionListener(e -> dispose());
 
-        createBtn.setBackground(new Color(79, 70, 229));
-        createBtn.setForeground(Color.WHITE);
+        DojoTheme.stylePrimaryButton(createBtn);
         createBtn.setPreferredSize(new Dimension(125, 36));
-        createBtn.setFocusPainted(false);
-        createBtn.setBorderPainted(false);
-        createBtn.setContentAreaFilled(true);
-        createBtn.setOpaque(true);
-        createBtn.setCursor(new Cursor(Cursor.HAND_CURSOR));
         createBtn.addActionListener(e -> onCreate());
 
         btnPanel.add(cancelBtn);

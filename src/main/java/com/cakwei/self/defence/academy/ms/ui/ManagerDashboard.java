@@ -20,6 +20,71 @@ public class ManagerDashboard extends javax.swing.JPanel {
      */
     public ManagerDashboard() {
         initComponents();
+        manageAdminBtn.setText("Manage Admin");
+        staffReportBtn.setText("Staff Report");
+        revenueReportBtn.setText("Revenue Report");
+        applyZenDojoTheme();
+        showContentPanel(new ManageAdminPanel());
+    }
+
+    private void applyZenDojoTheme() {
+        jPanel2.setBackground(DojoTheme.CANVAS_BG);
+        managerChangingPanel.setBackground(DojoTheme.CANVAS_BG);
+        jPanel1.setBackground(DojoTheme.SIDEBAR_BG);
+        jPanel3.setBackground(DojoTheme.CARD_BG);
+        jPanel3.setBorder(javax.swing.BorderFactory.createMatteBorder(0, 0, 1, 0, DojoTheme.CARD_BORDER));
+
+        signOutBtn.setBackground(new java.awt.Color(254, 242, 242));
+        signOutBtn.setForeground(new java.awt.Color(220, 38, 38));
+        signOutBtn.setFont(new java.awt.Font("Helvetica Neue", java.awt.Font.BOLD, 12));
+        signOutBtn.setBorder(javax.swing.BorderFactory.createEmptyBorder(6, 16, 6, 16));
+        signOutBtn.putClientProperty("FlatLaf.style", "arc: 8");
+        signOutBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+
+        menuUsernameBtn.setBackground(DojoTheme.SIDEBAR_BG);
+        menuUsernameBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        updateUserHeader();
+
+        manageAdminBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        staffReportBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        revenueReportBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+
+        setActiveNav(manageAdminBtn);
+    }
+
+    private void updateUserHeader() {
+        String username = Session.getInstance().getUsername();
+        String displayUser = (username != null && !username.isBlank()) ? username : "Manager";
+        menuUsernameBtn.setText("<html><div style=\"text-align: center; padding: 6px;\">"
+                + "<span style=\"font-size: 20px;\">🥋</span><br>"
+                + "<b style=\"font-size: 13px; color: #FFFFFF; letter-spacing: 1px;\">SDA ACADEMY</b><br>"
+                + "<span style=\"font-size: 11px; color: #94A3B8;\">Manager • " + displayUser + "</span>"
+                + "</div></html>");
+    }
+
+    private void setActiveNav(javax.swing.JButton activeBtn) {
+        javax.swing.JButton[] allBtns = {manageAdminBtn, staffReportBtn, revenueReportBtn};
+        for (javax.swing.JButton b : allBtns) {
+            if (b == activeBtn) {
+                b.setBackground(DojoTheme.SIDEBAR_ACTIVE);
+                b.setForeground(DojoTheme.SIDEBAR_TEXT_WHITE);
+                b.setFont(new java.awt.Font("Helvetica Neue", java.awt.Font.BOLD, 13));
+                b.putClientProperty("FlatLaf.style", "arc: 8");
+            } else {
+                b.setBackground(DojoTheme.SIDEBAR_BG);
+                b.setForeground(DojoTheme.SIDEBAR_TEXT_MUTED);
+                b.setFont(new java.awt.Font("Helvetica Neue", java.awt.Font.PLAIN, 13));
+                b.putClientProperty("FlatLaf.style", "arc: 0");
+            }
+        }
+    }
+
+    public void showContentPanel(javax.swing.JPanel panel) {
+        managerChangingPanel.removeAll();
+        managerChangingPanel.setLayout(new BorderLayout());
+        managerChangingPanel.add(panel, BorderLayout.CENTER);
+        managerChangingPanel.revalidate();
+        managerChangingPanel.repaint();
     }
 
     /**
@@ -41,12 +106,12 @@ public class ManagerDashboard extends javax.swing.JPanel {
         signOutBtn = new javax.swing.JButton();
         managerChangingPanel = new javax.swing.JPanel();
 
-        jPanel2.setBackground(new java.awt.Color(15, 23, 42));
+        jPanel2.setBackground(new java.awt.Color(241, 245, 249));
 
         jPanel1.setBackground(new java.awt.Color(30, 41, 59));
         jPanel1.setForeground(new java.awt.Color(248, 250, 252));
 
-        menuUsernameBtn.setBackground(new java.awt.Color(51, 0, 255));
+        menuUsernameBtn.setBackground(new java.awt.Color(30, 41, 59));
         menuUsernameBtn.setFont(new java.awt.Font("Helvetica Neue", 0, 14)); // NOI18N
         menuUsernameBtn.setForeground(new java.awt.Color(255, 255, 255));
         menuUsernameBtn.setText("<html><div style=\"text-align: center;\">Manager<br>Dashboard</div></html>");
@@ -152,7 +217,7 @@ public class ManagerDashboard extends javax.swing.JPanel {
                 .addGap(165, 165, 165))
         );
 
-        jPanel3.setBackground(new java.awt.Color(30, 41, 59));
+        jPanel3.setBackground(new java.awt.Color(255, 255, 255));
 
         signOutBtn.setBackground(new java.awt.Color(30, 41, 59));
         signOutBtn.setForeground(new java.awt.Color(255, 0, 51));
@@ -229,125 +294,110 @@ public class ManagerDashboard extends javax.swing.JPanel {
     }//GEN-LAST:event_menuUsernameBtnMouseClicked
 
     private void menuUsernameBtnMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_menuUsernameBtnMouseEntered
-        // TODO add your handling code here:
-        menuUsernameBtn.setBackground(new java.awt.Color(55, 48, 163));
-        menuUsernameBtn.setOpaque(true);
-        menuUsernameBtn.setContentAreaFilled(true);
-        menuUsernameBtn.setBorderPainted(false);
-        menuUsernameBtn.setFocusPainted(false);
-        menuUsernameBtn.setBorder(null);
+        menuUsernameBtn.setBackground(DojoTheme.SIDEBAR_HOVER);
     }//GEN-LAST:event_menuUsernameBtnMouseEntered
 
     private void menuUsernameBtnMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_menuUsernameBtnMouseExited
-        // TODO add your handling code here:
-        menuUsernameBtn.setBackground(new java.awt.Color(79, 70, 229));
+        menuUsernameBtn.setBackground(DojoTheme.SIDEBAR_BG);
     }//GEN-LAST:event_menuUsernameBtnMouseExited
 
     private void menuUsernameBtnComponentShown(java.awt.event.ComponentEvent evt) {//GEN-FIRST:event_menuUsernameBtnComponentShown
-        // TODO add your handling code here:
-        menuUsernameBtn.setBackground(new java.awt.Color(55, 48, 163));
+        menuUsernameBtn.setBackground(DojoTheme.SIDEBAR_BG);
+        updateUserHeader();
     }//GEN-LAST:event_menuUsernameBtnComponentShown
 
     private void menuUsernameBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_menuUsernameBtnActionPerformed
-        // TODO add your handling code here:
+        java.awt.Window parentWindow = javax.swing.SwingUtilities.getWindowAncestor(this);
+        ProfileDialog dialog = (parentWindow instanceof java.awt.Frame frame)
+                ? new ProfileDialog(frame, true)
+                : new ProfileDialog(null, true);
+        dialog.setLocationRelativeTo(this);
+        dialog.setVisible(true);
     }//GEN-LAST:event_menuUsernameBtnActionPerformed
 
     private void revenueReportBtnMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_revenueReportBtnMouseClicked
-        // TODO add your handling code here:
-        managerChangingPanel.removeAll();
-        managerChangingPanel.setLayout(new BorderLayout());
-        managerChangingPanel.add(new RevenueReportPanel(), BorderLayout.CENTER);
-        managerChangingPanel.revalidate();
-        managerChangingPanel.repaint();
+        setActiveNav(revenueReportBtn);
+        showContentPanel(new RevenueReportPanel());
     }//GEN-LAST:event_revenueReportBtnMouseClicked
 
     private void revenueReportBtnMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_revenueReportBtnMouseEntered
-        // TODO add your handling code here:
-        revenueReportBtn.setBackground(new java.awt.Color(21, 29, 42)); // Change to your preferred hover color
-        revenueReportBtn.setOpaque(true);
-        revenueReportBtn.setContentAreaFilled(true);
-        revenueReportBtn.setBorderPainted(false);
-        revenueReportBtn.setFocusPainted(false);
-        revenueReportBtn.setBorder(null);
+        if (revenueReportBtn.getBackground() != DojoTheme.SIDEBAR_ACTIVE) {
+            revenueReportBtn.setBackground(DojoTheme.SIDEBAR_HOVER);
+            revenueReportBtn.setForeground(DojoTheme.SIDEBAR_TEXT_WHITE);
+        }
     }//GEN-LAST:event_revenueReportBtnMouseEntered
 
     private void revenueReportBtnMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_revenueReportBtnMouseExited
-        // TODO add your handling code here:
-        revenueReportBtn.setBackground(new java.awt.Color(30, 41, 59)); // Change to your preferred hover color
-        revenueReportBtn.setOpaque(true);
-        revenueReportBtn.setContentAreaFilled(true);
-        revenueReportBtn.setBorderPainted(false);
-        revenueReportBtn.setFocusPainted(false);
-        revenueReportBtn.setBorder(null);
+        if (revenueReportBtn.getBackground() != DojoTheme.SIDEBAR_ACTIVE) {
+            revenueReportBtn.setBackground(DojoTheme.SIDEBAR_BG);
+            revenueReportBtn.setForeground(DojoTheme.SIDEBAR_TEXT_MUTED);
+        }
     }//GEN-LAST:event_revenueReportBtnMouseExited
 
     private void revenueReportBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_revenueReportBtnActionPerformed
-        // TODO add your handling code here:
+        setActiveNav(revenueReportBtn);
+        showContentPanel(new RevenueReportPanel());
     }//GEN-LAST:event_revenueReportBtnActionPerformed
 
     private void staffReportBtnMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_staffReportBtnMouseEntered
-        // TODO add your handling code here:
-        staffReportBtn.setBackground(new java.awt.Color(21, 29, 42)); // Change to your preferred hover color
-
+        if (staffReportBtn.getBackground() != DojoTheme.SIDEBAR_ACTIVE) {
+            staffReportBtn.setBackground(DojoTheme.SIDEBAR_HOVER);
+            staffReportBtn.setForeground(DojoTheme.SIDEBAR_TEXT_WHITE);
+        }
     }//GEN-LAST:event_staffReportBtnMouseEntered
 
     private void staffReportBtnMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_staffReportBtnMouseExited
-        // TODO add your handling code here:
-        staffReportBtn.setBackground(new java.awt.Color(30, 41, 59)); // Change to your preferred hover color
+        if (staffReportBtn.getBackground() != DojoTheme.SIDEBAR_ACTIVE) {
+            staffReportBtn.setBackground(DojoTheme.SIDEBAR_BG);
+            staffReportBtn.setForeground(DojoTheme.SIDEBAR_TEXT_MUTED);
+        }
     }//GEN-LAST:event_staffReportBtnMouseExited
 
     private void staffReportBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_staffReportBtnActionPerformed
-        // TODO add your handling code here:
+        setActiveNav(staffReportBtn);
+        showContentPanel(new StaffReportPanel());
     }//GEN-LAST:event_staffReportBtnActionPerformed
 
     private void manageAdminBtnMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_manageAdminBtnMouseClicked
-        // TODO add your handling code here:
-        ManageAdminPanel ma = new ManageAdminPanel();
-        managerChangingPanel.removeAll();
-        managerChangingPanel.setLayout(new CardLayout()); 
-       
-        managerChangingPanel.add(ma);        
-        managerChangingPanel.revalidate();
-        managerChangingPanel.repaint();
+        setActiveNav(manageAdminBtn);
+        showContentPanel(new ManageAdminPanel());
     }//GEN-LAST:event_manageAdminBtnMouseClicked
 
     private void manageAdminBtnMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_manageAdminBtnMouseEntered
-        // TODO add your handling code here:
-        manageAdminBtn.setBackground(new java.awt.Color(21, 29, 42)); // Change to your preferred hover color
+        if (manageAdminBtn.getBackground() != DojoTheme.SIDEBAR_ACTIVE) {
+            manageAdminBtn.setBackground(DojoTheme.SIDEBAR_HOVER);
+            manageAdminBtn.setForeground(DojoTheme.SIDEBAR_TEXT_WHITE);
+        }
     }//GEN-LAST:event_manageAdminBtnMouseEntered
 
     private void manageAdminBtnMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_manageAdminBtnMouseExited
-        // TODO add your handling code here:
-        manageAdminBtn.setBackground(new java.awt.Color(30, 41, 59)); // Change to your preferred hover color
+        if (manageAdminBtn.getBackground() != DojoTheme.SIDEBAR_ACTIVE) {
+            manageAdminBtn.setBackground(DojoTheme.SIDEBAR_BG);
+            manageAdminBtn.setForeground(DojoTheme.SIDEBAR_TEXT_MUTED);
+        }
     }//GEN-LAST:event_manageAdminBtnMouseExited
 
     private void manageAdminBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_manageAdminBtnActionPerformed
-        // TODO add your handling code here:
+        setActiveNav(manageAdminBtn);
+        showContentPanel(new ManageAdminPanel());
     }//GEN-LAST:event_manageAdminBtnActionPerformed
 
     private void signOutBtnMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_signOutBtnMouseEntered
-        // TODO add your handling code here:
-        signOutBtn.setBackground(new java.awt.Color(21, 29, 42));
+        signOutBtn.setBackground(new java.awt.Color(254, 226, 226));
     }//GEN-LAST:event_signOutBtnMouseEntered
 
     private void signOutBtnMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_signOutBtnMouseExited
-        // TODO add your handling code here:
-        signOutBtn.setBackground(new java.awt.Color(30, 41, 59));
+        signOutBtn.setBackground(new java.awt.Color(254, 242, 242));
     }//GEN-LAST:event_signOutBtnMouseExited
 
     private void signOutBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_signOutBtnActionPerformed
-        // TODO add your handling code here:
         Session.getInstance().logOut();
     }//GEN-LAST:event_signOutBtnActionPerformed
 
     private void staffReportBtnMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_staffReportBtnMouseClicked
-        // TODO add your handling code here:
-        managerChangingPanel.removeAll();
-        managerChangingPanel.setLayout(new BorderLayout());
-        managerChangingPanel.add(new StaffReportPanel(), BorderLayout.CENTER);
-        managerChangingPanel.revalidate();
-        managerChangingPanel.repaint();
-    }//GEN-LAST:event_staffReportBtnMouseClicked
+        setActiveNav(staffReportBtn);
+        showContentPanel(new StaffReportPanel());
+    }//GEN-LAST:event_staffReportBtnMouseClicked//GEN-LAST:event_staffReportBtnMouseClicked
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

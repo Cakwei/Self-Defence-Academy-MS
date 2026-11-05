@@ -1,0 +1,288 @@
+package com.cakwei.self.defence.academy.ms.managers;
+
+import com.cakwei.self.defence.academy.ms.ClassBooking;
+import com.cakwei.self.defence.academy.ms.ClassSchedule;
+
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardOpenOption;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.List;
+
+public class BookingManager {
+
+    public static final Path DEFAULT_DB_PATH = Path.of("src/main/java/com/cakwei/self/defence/academy/ms/db/Bookings.txt");
+    private static final String CSV_HEADER = "bookingId,studentUsername,classId,className,instructorName,scheduleDate,scheduleTime,fee,status,paymentStatus,attendanceStatus,bookingCreatedAt";
+
+    private final Path dbPath;
+
+    public BookingManager() {
+        this(DEFAULT_DB_PATH);
+    }
+
+    public BookingManager(Path dbPath) {
+        this.dbPath = dbPath;
+        initDefaultBookings();
+    }
+
+    public Path getDbPath() {
+        return dbPath;
+    }
+
+    private void initDefaultBookings() {
+        try {
+            if (dbPath.getParent() != null && !Files.exists(dbPath.getParent())) {
+                Files.createDirectories(dbPath.getParent());
+            }
+            if (!Files.exists(dbPath) || Files.size(dbPath) == 0) {
+                List<ClassBooking> seeds = new ArrayList<>();
+                // Past attended class for AlexM to allow rating
+                seeds.add(new ClassBooking("BKG-1001", "AlexM", "CLS-1001", "Judo Fundamentals", "ProfJane",
+                        "2026-10-05", "10:00 - 11:30", 120.00, "BOOKED", "PAID", "PRESENT", "2026-10-01 10:00:00"));
+                // Upcoming booked and unpaid class for AlexM
+                seeds.add(new ClassBooking("BKG-1002", "AlexM", "CLS-1002", "Karate Advanced Kata", "DrAlan",
+                        "2026-11-16", "14:00 - 15:30", 150.00, "BOOKED", "UNPAID", "PENDING", "2026-11-01 15:30:00"));
+                // Upcoming booked class for LiamK
+                seeds.add(new ClassBooking("BKG-1003", "LiamK", "CLS-1003", "Taekwondo Sparring", "ProfJane",
+                        "2026-11-18", "09:00 - 10:30", 140.00, "BOOKED", "UNPAID", "PENDING", "2026-11-02 11:20:00"));
+                saveAllBookings(seeds);
+            }
+        } catch (IOException e) {
+            System.err.println("Failed to seed initial bookings: " + e.getMessage());
+        }
+    }
+
+    public List<ClassBooking> getAllBookings() throws IOException {
+        List<ClassBooking> bookings = new ArrayList<>();
+        if (!Files.exists(dbPath)) {
+            return bookings;
+        }
+
+        List<String> lines = Files.readAllLines(dbPath);
+        for (String line : lines) {
+            if (line.isBlank() || line.startsWith("bookingId,")) {
+                continue;
+            }
+            ClassBooking cb = ClassBooking.fromCsvLine(line);
+            if (cb != null) {
+                bookings.add(cb);
+            }
+        }
+        return bookings;
+    }
+
+    public List<ClassBooking> getBookingsByStudent(String studentUsername) throws IOException {
+        List<ClassBooking> result = new ArrayList<>();
+        if (studentUsername == null || studentUsername.isBlank()) {
+            return result;
+        }
+        for (ClassBooking cb : getAllBookings()) {
+            if (studentUsername.equalsIgnoreCase(cb.getStudentUsername())) {
+                result.add(cb);
+            }
+        }
+        return result;
+    }
+
+    public ClassBooking getBookingById(String bookingId) throws IOException {
+        if (bookingId == null || bookingId.isBlank()) {
+            return null;
+        }
+        for (ClassBooking cb : getAllBookings()) {
+            if (cb.getBookingId().equalsIgnoreCase(bookingId.trim())) {
+                return cb;
+            }
+        }
+        return null;
+    }
+
+    public int getEnrolledCount(String classId) throws IOException {
+        if (classId == null || classId.isBlank()) {
+            return 0;
+        }
+        int count = 0;
+        for (ClassBooking cb : getAllBookings()) {
+            if (classId.equalsIgnoreCase(cb.getClassId()) && !"CANCELLED".equalsIgnoreCase(cb.getStatus())) {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    public int getRemainingSeats(ClassSchedule cs) throws IOException {
+        if (cs == null) {
+            return 0;
+        }
+        return Math.max(0, cs.getCapacity() - getEnrolledCount(cs.getClassId()));
+    }
+
+    public ClassBooking bookClass(String studentUsername, ClassSchedule cs) throws IOException {
+        if (studentUsername == null || studentUsername.isBlank()) {
+            throw new IllegalArgumentException("Student username cannot be empty.");
+        }
+        if (cs == null) {
+            throw new IllegalArgumentException("Class schedule cannot be null.");
+        }
+
+        // Live capacity check & locking
+        int enrolled = getEnrolledCount(cs.getClassId());
+        if (enrolled >= cs.getCapacity() || "FULL".equalsIgnoreCase(cs.getStatus())) {
+            throw new IllegalStateException("Class is fully booked (" + cs.getCapacity() + "/" + cs.getCapacity() + " seats taken).");
+        }
+
+        // Check if student already has an active booking for this class
+        for (ClassBooking existing : getBookingsByStudent(studentUsername)) {
+            if (existing.getClassId().equalsIgnoreCase(cs.getClassId())
+                    && !"CANCELLED".equalsIgnoreCase(existing.getStatus())) {
+                throw new IllegalArgumentException("You have already booked this class (" + cs.getClassName() + ").");
+            }
+        }
+
+        long count = getAllBookings().size() + 1001;
+        String bookingId = "BKG-" + count;
+        String createdAt = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
+
+        ClassBooking booking = new ClassBooking(
+                bookingId,
+                studentUsername.trim(),
+                cs.getClassId(),
+                cs.getClassName(),
+                cs.getInstructorName(),
+                cs.getScheduleDate(),
+                cs.getScheduleTime(),
+                cs.getFee(),
+                "BOOKED",
+                "UNPAID",
+                "PENDING",
+                createdAt
+        );
+
+        saveBooking(booking);
+        return booking;
+    }
+
+    public boolean rescheduleBooking(String bookingId, ClassSchedule newClassSchedule) throws IOException {
+        if (bookingId == null || newClassSchedule == null) {
+            return false;
+        }
+
+        int targetEnrolled = getEnrolledCount(newClassSchedule.getClassId());
+        if (targetEnrolled >= newClassSchedule.getCapacity() || "FULL".equalsIgnoreCase(newClassSchedule.getStatus())) {
+            throw new IllegalStateException("Cannot reschedule: destination class is fully booked.");
+        }
+
+        List<ClassBooking> all = getAllBookings();
+        boolean found = false;
+        for (int i = 0; i < all.size(); i++) {
+            ClassBooking cb = all.get(i);
+            if (cb.getBookingId().equalsIgnoreCase(bookingId.trim())) {
+                if ("CANCELLED".equalsIgnoreCase(cb.getStatus())) {
+                    throw new IllegalArgumentException("Cannot reschedule a cancelled booking.");
+                }
+                cb.setClassId(newClassSchedule.getClassId());
+                cb.setClassName(newClassSchedule.getClassName());
+                cb.setInstructorName(newClassSchedule.getInstructorName());
+                cb.setScheduleDate(newClassSchedule.getScheduleDate());
+                cb.setScheduleTime(newClassSchedule.getScheduleTime());
+                cb.setFee(newClassSchedule.getFee());
+                cb.setStatus("RESCHEDULED");
+                found = true;
+                break;
+            }
+        }
+        if (found) {
+            saveAllBookings(all);
+        }
+        return found;
+    }
+
+    public boolean cancelBooking(String bookingId) throws IOException {
+        if (bookingId == null || bookingId.isBlank()) {
+            return false;
+        }
+        List<ClassBooking> all = getAllBookings();
+        boolean found = false;
+        for (int i = 0; i < all.size(); i++) {
+            ClassBooking cb = all.get(i);
+            if (cb.getBookingId().equalsIgnoreCase(bookingId.trim())) {
+                if ("CANCELLED".equalsIgnoreCase(cb.getStatus())) {
+                    return true;
+                }
+                cb.setStatus("CANCELLED");
+                found = true;
+                break;
+            }
+        }
+        if (found) {
+            saveAllBookings(all);
+        }
+        return found;
+    }
+
+    public boolean updatePaymentStatus(String bookingId, String paymentStatus) throws IOException {
+        if (bookingId == null || paymentStatus == null) {
+            return false;
+        }
+        List<ClassBooking> all = getAllBookings();
+        boolean found = false;
+        for (int i = 0; i < all.size(); i++) {
+            ClassBooking cb = all.get(i);
+            if (cb.getBookingId().equalsIgnoreCase(bookingId.trim())) {
+                cb.setPaymentStatus(paymentStatus);
+                found = true;
+                break;
+            }
+        }
+        if (found) {
+            saveAllBookings(all);
+        }
+        return found;
+    }
+
+    public List<ClassBooking> searchBookings(String studentUsername, String query) throws IOException {
+        List<ClassBooking> myBookings = getBookingsByStudent(studentUsername);
+        if (query == null || query.isBlank()) {
+            return myBookings;
+        }
+        String q = query.trim().toLowerCase();
+        List<ClassBooking> filtered = new ArrayList<>();
+        for (ClassBooking cb : myBookings) {
+            if (cb.getClassName().toLowerCase().contains(q)
+                    || cb.getInstructorName().toLowerCase().contains(q)
+                    || cb.getScheduleDate().toLowerCase().contains(q)
+                    || cb.getStatus().toLowerCase().contains(q)
+                    || cb.getPaymentStatus().toLowerCase().contains(q)) {
+                filtered.add(cb);
+            }
+        }
+        return filtered;
+    }
+
+    public void saveBooking(ClassBooking booking) throws IOException {
+        if (booking == null) {
+            throw new IllegalArgumentException("Booking cannot be null.");
+        }
+        if (dbPath.getParent() != null && !Files.exists(dbPath.getParent())) {
+            Files.createDirectories(dbPath.getParent());
+        }
+        if (!Files.exists(dbPath)) {
+            Files.writeString(dbPath, CSV_HEADER + System.lineSeparator(), StandardOpenOption.CREATE);
+        }
+        Files.writeString(dbPath, booking.toCsvLine(), StandardOpenOption.CREATE, StandardOpenOption.APPEND);
+    }
+
+    public void saveAllBookings(List<ClassBooking> list) throws IOException {
+        if (dbPath.getParent() != null && !Files.exists(dbPath.getParent())) {
+            Files.createDirectories(dbPath.getParent());
+        }
+        StringBuilder sb = new StringBuilder(CSV_HEADER).append(System.lineSeparator());
+        for (ClassBooking cb : list) {
+            sb.append(cb.toCsvLine());
+        }
+        Files.writeString(dbPath, sb.toString(), StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING);
+    }
+}
+

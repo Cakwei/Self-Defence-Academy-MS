@@ -8,13 +8,13 @@ import com.cakwei.self.defence.academy.ms.ui.ManagerDashboard;
 import com.cakwei.self.defence.academy.ms.managers.NavigationManager;
 import com.cakwei.self.defence.academy.ms.ui.RegisterPage;
 import com.cakwei.self.defence.academy.ms.ui.StudentDashboard;
-import com.formdev.flatlaf.FlatDarkLaf;
+import com.formdev.flatlaf.themes.FlatMacLightLaf;
 import javax.swing.JFrame;
 
 public class Main {
     void main(String[] args) {
         System.out.println("Starting Application");
-        FlatDarkLaf.setup(); 
+        FlatMacLightLaf.setup(); 
         
         JFrame frame = new JFrame("Self Defence Academy Management System");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);

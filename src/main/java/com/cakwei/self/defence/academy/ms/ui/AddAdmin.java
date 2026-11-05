@@ -31,6 +31,18 @@ public class AddAdmin extends javax.swing.JDialog {
     public AddAdmin(Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        applyZenDojoTheme();
+    }
+
+    private void applyZenDojoTheme() {
+        getContentPane().setBackground(DojoTheme.CANVAS_BG);
+        jLabel1.setForeground(DojoTheme.TEXT_HEADLINE);
+        jLabel3.setForeground(DojoTheme.TEXT_SUB);
+        jLabel4.setForeground(DojoTheme.TEXT_SUB);
+        DojoTheme.stylePrimaryButton(createAdminBtn);
+        DojoTheme.styleDangerButton(cancelBtn);
+        jTextField1.putClientProperty("FlatLaf.style", "arc: 8");
+        jTextField2.putClientProperty("FlatLaf.style", "arc: 8");
     }
 
     /**
@@ -52,20 +64,24 @@ public class AddAdmin extends javax.swing.JDialog {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
-        createAdminBtn.setBackground(new java.awt.Color(79, 70, 229));
+        createAdminBtn.setBackground(new java.awt.Color(30, 41, 59));
+        createAdminBtn.setForeground(new java.awt.Color(255, 255, 255));
         createAdminBtn.setText("Create Admin ");
         createAdminBtn.addActionListener(this::createAdminBtnActionPerformed);
 
+        jLabel3.setForeground(new java.awt.Color(71, 85, 105));
         jLabel3.setText("Username:");
 
+        jLabel4.setForeground(new java.awt.Color(71, 85, 105));
         jLabel4.setText("Password:");
 
-        cancelBtn.setBackground(new java.awt.Color(239, 68, 68));
+        cancelBtn.setBackground(new java.awt.Color(220, 38, 38));
+        cancelBtn.setForeground(new java.awt.Color(255, 255, 255));
         cancelBtn.setText("Cancel");
         cancelBtn.addActionListener(this::cancelBtnActionPerformed);
 
         jLabel1.setFont(new java.awt.Font("Helvetica Neue", 1, 22)); // NOI18N
-        jLabel1.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel1.setForeground(new java.awt.Color(15, 23, 42));
         jLabel1.setText("Add New Admin");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());

@@ -17,6 +17,7 @@ public class TableActionPanel extends JPanel {
     public TableActionPanel() {
         setLayout(new FlowLayout(FlowLayout.CENTER, 6, 4));
         setOpaque(true);
+        setBackground(Color.WHITE);
 
         styleButton(editBtn, new Color(37, 99, 235), Color.WHITE, new Dimension(68, 26));
         styleButton(deleteBtn, new Color(220, 38, 38), Color.WHITE, new Dimension(72, 26));
@@ -35,6 +36,7 @@ public class TableActionPanel extends JPanel {
         btn.setBorderPainted(false);
         btn.setContentAreaFilled(true);
         btn.setOpaque(true);
+        btn.putClientProperty("FlatLaf.style", "arc: 6");
     }
 
     public JButton getEditBtn() {

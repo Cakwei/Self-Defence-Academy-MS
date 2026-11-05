@@ -22,6 +22,24 @@ public class RegisterPage extends javax.swing.JPanel {
      */
     public RegisterPage() {
         initComponents();
+        applyZenDojoTheme();
+    }
+
+    private void applyZenDojoTheme() {
+        jPanel4.setBackground(DojoTheme.CANVAS_BG);
+        jLabel5.setForeground(DojoTheme.TEXT_HEADLINE);
+        jLabel6.setForeground(DojoTheme.TEXT_SUB);
+        jLabel7.setForeground(DojoTheme.TEXT_SUB);
+        jLabel8.setForeground(DojoTheme.TEXT_SUB);
+        DojoTheme.stylePrimaryButton(registerBtn);
+        usernameInput.putClientProperty("FlatLaf.style", "arc: 8");
+        emailInput.putClientProperty("FlatLaf.style", "arc: 8");
+        passwordInput.putClientProperty("FlatLaf.style", "arc: 8");
+        jPanel3.setBackground(DojoTheme.SIDEBAR_BG);
+        jLabel4.setForeground(new java.awt.Color(148, 163, 184));
+        switchToLoginPageBtn.setBackground(new java.awt.Color(51, 65, 85));
+        switchToLoginPageBtn.setForeground(java.awt.Color.WHITE);
+        switchToLoginPageBtn.putClientProperty("FlatLaf.style", "arc: 8");
     }
 
     /**
@@ -46,23 +64,24 @@ public class RegisterPage extends javax.swing.JPanel {
         jLabel4 = new javax.swing.JLabel();
         switchToLoginPageBtn = new javax.swing.JButton();
 
-        jPanel4.setBackground(new java.awt.Color(30, 41, 59));
+        jPanel4.setBackground(new java.awt.Color(241, 245, 249));
 
-        jLabel5.setFont(new java.awt.Font("Helvetica Neue", 1, 64)); // NOI18N
-        jLabel5.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel5.setFont(new java.awt.Font("Helvetica Neue", 1, 48)); // NOI18N
+        jLabel5.setForeground(new java.awt.Color(15, 23, 42));
         jLabel5.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel5.setText("Sign Up");
 
         usernameInput.setHorizontalAlignment(javax.swing.JTextField.LEFT);
         usernameInput.addActionListener(this::usernameInputjTextField3ActionPerformed);
 
-        jLabel6.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel6.setForeground(new java.awt.Color(51, 65, 85));
         jLabel6.setText("Username:");
 
-        jLabel7.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel7.setText("Email Address");
+        jLabel7.setForeground(new java.awt.Color(51, 65, 85));
+        jLabel7.setText("Email Address:");
 
-        registerBtn.setBackground(new java.awt.Color(79, 70, 229));
+        registerBtn.setBackground(new java.awt.Color(30, 41, 59));
+        registerBtn.setForeground(new java.awt.Color(255, 255, 255));
         registerBtn.setText("Register");
         registerBtn.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
@@ -73,7 +92,7 @@ public class RegisterPage extends javax.swing.JPanel {
 
         passwordInput.addActionListener(this::passwordInputActionPerformed);
 
-        jLabel8.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel8.setForeground(new java.awt.Color(51, 65, 85));
         jLabel8.setText("Password:");
 
         emailInput.setHorizontalAlignment(javax.swing.JTextField.LEFT);
@@ -119,13 +138,16 @@ public class RegisterPage extends javax.swing.JPanel {
                 .addGap(0, 72, Short.MAX_VALUE))
         );
 
-        jPanel3.setBackground(new java.awt.Color(21, 29, 42));
+        jPanel3.setBackground(new java.awt.Color(30, 41, 59));
 
+        jLabel4.setFont(new java.awt.Font("Helvetica Neue", 0, 14)); // NOI18N
+        jLabel4.setForeground(new java.awt.Color(148, 163, 184));
         jLabel4.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel4.setText("Switch?");
+        jLabel4.setText("Already have an account?");
         jLabel4.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
 
-        switchToLoginPageBtn.setBackground(new java.awt.Color(79, 70, 229));
+        switchToLoginPageBtn.setBackground(new java.awt.Color(51, 65, 85));
+        switchToLoginPageBtn.setForeground(new java.awt.Color(255, 255, 255));
         switchToLoginPageBtn.setText("Go to Login →");
         switchToLoginPageBtn.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {

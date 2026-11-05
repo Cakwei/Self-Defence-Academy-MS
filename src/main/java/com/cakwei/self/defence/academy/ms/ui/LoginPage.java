@@ -19,6 +19,18 @@ public class LoginPage extends javax.swing.JPanel {
      */
     public LoginPage() {
         initComponents();
+        applyZenDojoTheme();
+    }
+
+    private void applyZenDojoTheme() {
+        setBackground(DojoTheme.CANVAS_BG);
+        jPanel4.setBackground(DojoTheme.CANVAS_BG);
+        jLabel5.setForeground(DojoTheme.TEXT_HEADLINE);
+        jLabel6.setForeground(DojoTheme.TEXT_MUTED);
+        jLabel7.setForeground(DojoTheme.TEXT_MUTED);
+        DojoTheme.stylePrimaryButton(loginBtn);
+        usernameInput.putClientProperty("FlatLaf.style", "arc: 10");
+        passwordInput.putClientProperty("FlatLaf.style", "arc: 10");
     }
 
     /**
@@ -44,23 +56,23 @@ public class LoginPage extends javax.swing.JPanel {
             }
         });
 
-        jPanel4.setBackground(new java.awt.Color(30, 41, 59));
+        jPanel4.setBackground(new java.awt.Color(241, 245, 249));
 
-        jLabel5.setFont(new java.awt.Font("Helvetica Neue", 1, 64)); // NOI18N
-        jLabel5.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel5.setFont(new java.awt.Font("Helvetica Neue", 1, 48)); // NOI18N
+        jLabel5.setForeground(new java.awt.Color(15, 23, 42));
         jLabel5.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel5.setText("Sign In");
 
         usernameInput.setHorizontalAlignment(javax.swing.JTextField.LEFT);
         usernameInput.addActionListener(this::usernameInputjTextField3ActionPerformed);
 
-        jLabel6.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel6.setForeground(new java.awt.Color(51, 65, 85));
         jLabel6.setText("Username:");
 
-        jLabel7.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel7.setForeground(new java.awt.Color(51, 65, 85));
         jLabel7.setText("Password:");
 
-        loginBtn.setBackground(new java.awt.Color(79, 70, 229));
+        loginBtn.setBackground(new java.awt.Color(30, 41, 59));
         loginBtn.setText("Login");
         loginBtn.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {

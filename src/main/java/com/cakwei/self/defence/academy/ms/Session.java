@@ -52,4 +52,26 @@ public class Session {
         
         NavigationManager.getInstance().showView(NavigationPage.LOGIN_PAGE);
     }
+
+    public String getUserId() {
+        return userId;
+    }
+
+    public String getUsername() {
+        return username;
+    }
+
+    public Role getRole() {
+        return role;
+    }
+
+    public boolean isLoggedIn() {
+        return userId != null && username != null;
+    }
+
+    public void setCurrentUser(String userId, String username, Role role) {
+        this.userId = userId;
+        this.username = username;
+        this.role = role;
+    }
 }

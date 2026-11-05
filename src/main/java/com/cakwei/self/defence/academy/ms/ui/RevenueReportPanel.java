@@ -46,9 +46,23 @@ public class RevenueReportPanel extends javax.swing.JPanel {
      */
     public RevenueReportPanel() {
         initComponents();
+        applyZenDojoTheme();
         setupTable();
         setupSearchAndFilters();
         loadTableData();
+    }
+
+    private void applyZenDojoTheme() {
+        setBackground(DojoTheme.CANVAS_BG);
+        jPanel1.setBackground(DojoTheme.CANVAS_BG);
+        jLabel7.setForeground(DojoTheme.TEXT_HEADLINE);
+        summaryLabel.setForeground(DojoTheme.TEXT_MUTED);
+        jLabel8.setForeground(DojoTheme.TEXT_SUB);
+        yearFilterComboBox.putClientProperty("FlatLaf.style", "arc: 8");
+        monthFilterComboBox.putClientProperty("FlatLaf.style", "arc: 8");
+        jTextField4.putClientProperty("FlatLaf.style", "arc: 8");
+        jScrollPane4.setBorder(javax.swing.BorderFactory.createLineBorder(DojoTheme.BORDER_COLOR, 1));
+        jScrollPane4.getViewport().setBackground(DojoTheme.CARD_BG);
     }
 
     /**
@@ -72,18 +86,21 @@ public class RevenueReportPanel extends javax.swing.JPanel {
 
         addHierarchyListener(this::formHierarchyChanged);
 
+        jPanel1.setBackground(new java.awt.Color(241, 245, 249));
+
         jLabel7.setFont(new java.awt.Font("Helvetica Neue", 1, 32)); // NOI18N
-        jLabel7.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel7.setText("<html><p>Revenue Report</p></html>");
+        jLabel7.setForeground(new java.awt.Color(15, 23, 42));
+        jLabel7.setText("<html><b style=\"color: #0F172A;\">Revenue Report</b></html>");
 
         summaryLabel.setFont(new java.awt.Font("Helvetica Neue", 0, 14)); // NOI18N
-        summaryLabel.setForeground(new java.awt.Color(255, 255, 255));
+        summaryLabel.setForeground(new java.awt.Color(100, 116, 139));
         summaryLabel.setText("%Summary%");
 
         yearFilterComboBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "All Years", "2026", "2025" }));
 
         monthFilterComboBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "All Months", "01 - January", "02 - February", "03 - March", "04 - April", "05 - May", "06 - June", "07 - July", "08 - August", "09 - September", "10 - October", "11 - November", "12 - December" }));
 
+        jLabel8.setForeground(new java.awt.Color(71, 85, 105));
         jLabel8.setText("Search:");
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
@@ -181,6 +198,7 @@ public class RevenueReportPanel extends javax.swing.JPanel {
     }//GEN-LAST:event_jTable4ComponentShown
 
     private void setupTable() {
+        DojoTheme.styleTable(jTable4);
         jTable4.setRowHeight(38);
 
         String[] columnNames = {"Registration ID", "Student Name", "Class Name", "Fee ($)", "Date", "Action"};
