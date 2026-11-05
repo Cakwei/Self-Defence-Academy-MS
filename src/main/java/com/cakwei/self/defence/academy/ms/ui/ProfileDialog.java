@@ -34,11 +34,11 @@ public class ProfileDialog extends javax.swing.JDialog {
         super(parent, modal);
         initComponents();
         this.currentUserId = userId;
-        applyZenDojoTheme();
+        applyTheme();
         loadUserProfile();
     }
 
-    private void applyZenDojoTheme() {
+    private void applyTheme() {
         getContentPane().setBackground(DojoTheme.CANVAS_BG);
         DojoTheme.stylePrimaryButton(saveEmailBtn);
         DojoTheme.stylePrimaryButton(updatePasswordBtn);

@@ -230,5 +230,74 @@ public class UserManagerTest {
         assertFalse(userManager.isUsernameTaken("other"));
         assertFalse(userManager.isEmailTaken("other@example.com"));
     }
+
+    @Test
+    public void testGetUserByIdAndUsername() throws IOException {
+        User u = userManager.registerUser("profile_user", "profile@example.com", "Secret@123", "STUDENT");
+        User byId = userManager.getUserById(u.getUserId());
+        assertNotNull(byId);
+        assertEquals("profile_user", byId.getUsername());
+
+        User byUsername = userManager.getUserByUsername("PROFILE_USER");
+        assertNotNull(byUsername);
+        assertEquals(u.getUserId(), byUsername.getUserId());
+
+        assertNull(userManager.getUserById("NON_EXISTENT"));
+        assertNull(userManager.getUserByUsername("NON_EXISTENT"));
+    }
+
+    @Test
+    public void testChangePasswordSuccess() throws IOException {
+        User u = userManager.registerUser("pwd_user", "pwd@example.com", "OldSecret@123", "STUDENT");
+
+        boolean changed = userManager.changePassword(u.getUserId(), "OldSecret@123", "NewSecret@456");
+        assertTrue(changed);
+
+        User updated = userManager.getUserById(u.getUserId());
+        assertTrue(PasswordUtils.verifyPassword("NewSecret@456", updated.getPassword()));
+        assertFalse(PasswordUtils.verifyPassword("OldSecret@123", updated.getPassword()));
+    }
+
+    @Test
+    public void testChangePasswordWrongOldPasswordThrows() throws IOException {
+        User u = userManager.registerUser("wrong_old", "wrong@example.com", "OldSecret@123", "STUDENT");
+
+        IllegalArgumentException ex = assertThrows(IllegalArgumentException.class, () -> {
+            userManager.changePassword(u.getUserId(), "WrongOldPass@123", "NewSecret@456");
+        });
+        assertTrue(ex.getMessage().contains("incorrect"));
+    }
+
+    @Test
+    public void testChangePasswordWeakNewPasswordThrows() throws IOException {
+        User u = userManager.registerUser("weak_new", "weak@example.com", "OldSecret@123", "STUDENT");
+
+        IllegalArgumentException ex = assertThrows(IllegalArgumentException.class, () -> {
+            userManager.changePassword(u.getUserId(), "OldSecret@123", "weak");
+        });
+        assertTrue(ex.getMessage().contains("at least 8 characters"));
+    }
+
+    @Test
+    public void testUpdateEmailSuccessAndValidation() throws IOException {
+        User u1 = userManager.registerUser("email_u1", "u1@example.com", "Secret@123", "STUDENT");
+        User u2 = userManager.registerUser("email_u2", "u2@example.com", "Secret@123", "STUDENT");
+
+        // Success
+        User updated = userManager.updateEmail(u1.getUserId(), "new_u1@example.com");
+        assertNotNull(updated);
+        assertEquals("new_u1@example.com", updated.getEmail());
+        assertEquals("new_u1@example.com", userManager.getUserById(u1.getUserId()).getEmail());
+
+        // Duplicate email throws
+        assertThrows(IllegalArgumentException.class, () -> {
+            userManager.updateEmail(u1.getUserId(), "u2@example.com");
+        });
+
+        // Invalid format throws
+        assertThrows(IllegalArgumentException.class, () -> {
+            userManager.updateEmail(u1.getUserId(), "not-an-email");
+        });
+    }
 }
 

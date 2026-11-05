@@ -19,14 +19,11 @@ public class StudentDashboard extends javax.swing.JPanel {
      */
     public StudentDashboard() {
         initComponents();
-        manageAdminBtn.setText("Book Classes");
-        revenueReportBtn.setText("Manage Payment");
-        staffReportBtn.setText("Instructor Rating");
-        applyZenDojoTheme();
+        applyTheme();
         showContentPanel(new BookClassPanel());
     }
 
-    private void applyZenDojoTheme() {
+    private void applyTheme() {
         jPanel2.setBackground(DojoTheme.CANVAS_BG);
         jPanel4.setBackground(DojoTheme.CANVAS_BG);
         jPanel1.setBackground(DojoTheme.SIDEBAR_BG);
@@ -41,9 +38,9 @@ public class StudentDashboard extends javax.swing.JPanel {
         signOutBtn.putClientProperty("FlatLaf.style", "arc: 8");
         signOutBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
 
-        // Menu username header button
-        menuUsernameBtn.setBackground(DojoTheme.SIDEBAR_BG);
-        menuUsernameBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        // User header panel
+        userHeaderPanel.setBackground(DojoTheme.SIDEBAR_BG);
+        userHeaderPanel.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         updateUserHeader();
 
         // Nav buttons cursor & styling
@@ -57,11 +54,7 @@ public class StudentDashboard extends javax.swing.JPanel {
     private void updateUserHeader() {
         String username = Session.getInstance().getUsername();
         String displayUser = (username != null && !username.isBlank()) ? username : "Student";
-        menuUsernameBtn.setText("<html><div style=\"text-align: center; padding: 6px;\">"
-                + "<span style=\"font-size: 20px;\">🥋</span><br>"
-                + "<b style=\"font-size: 13px; color: #FFFFFF; letter-spacing: 1px;\">SDA ACADEMY</b><br>"
-                + "<span style=\"font-size: 11px; color: #94A3B8;\">" + displayUser + "</span>"
-                + "</div></html>");
+        headerUserLabel.setText(displayUser);
     }
 
     private void setActiveNav(javax.swing.JButton activeBtn) {
@@ -112,7 +105,10 @@ public class StudentDashboard extends javax.swing.JPanel {
 
         jPanel2 = new javax.swing.JPanel();
         jPanel1 = new javax.swing.JPanel();
-        menuUsernameBtn = new javax.swing.JButton();
+        userHeaderPanel = new javax.swing.JPanel();
+        headerIconLabel = new javax.swing.JLabel();
+        headerTitleLabel = new javax.swing.JLabel();
+        headerUserLabel = new javax.swing.JLabel();
         revenueReportBtn = new javax.swing.JButton();
         staffReportBtn = new javax.swing.JButton();
         manageAdminBtn = new javax.swing.JButton();
@@ -125,32 +121,58 @@ public class StudentDashboard extends javax.swing.JPanel {
         jPanel1.setBackground(new java.awt.Color(30, 41, 59));
         jPanel1.setForeground(new java.awt.Color(248, 250, 252));
 
-        menuUsernameBtn.setBackground(new java.awt.Color(30, 41, 59));
-        menuUsernameBtn.setFont(new java.awt.Font("Helvetica Neue", 0, 14)); // NOI18N
-        menuUsernameBtn.setForeground(new java.awt.Color(255, 255, 255));
-        menuUsernameBtn.setText("<html><div style=\"text-align: center;\">Student<br>Dashboard</div></html>");
-        menuUsernameBtn.setBorder(null);
-        menuUsernameBtn.setBorderPainted(false);
-        menuUsernameBtn.setFocusPainted(false);
-        menuUsernameBtn.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
-        menuUsernameBtn.setOpaque(true);
-        menuUsernameBtn.addMouseListener(new java.awt.event.MouseAdapter() {
+        userHeaderPanel.setBackground(new java.awt.Color(30, 41, 59));
+        userHeaderPanel.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        userHeaderPanel.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
-                menuUsernameBtnMouseClicked(evt);
+                userHeaderPanelMouseClicked(evt);
             }
             public void mouseEntered(java.awt.event.MouseEvent evt) {
-                menuUsernameBtnMouseEntered(evt);
+                userHeaderPanelMouseEntered(evt);
             }
             public void mouseExited(java.awt.event.MouseEvent evt) {
-                menuUsernameBtnMouseExited(evt);
+                userHeaderPanelMouseExited(evt);
             }
         });
-        menuUsernameBtn.addComponentListener(new java.awt.event.ComponentAdapter() {
-            public void componentShown(java.awt.event.ComponentEvent evt) {
-                menuUsernameBtnComponentShown(evt);
-            }
-        });
-        menuUsernameBtn.addActionListener(this::menuUsernameBtnActionPerformed);
+
+        headerIconLabel.setFont(new java.awt.Font("Helvetica Neue", 0, 20)); // NOI18N
+        headerIconLabel.setForeground(new java.awt.Color(255, 255, 255));
+        headerIconLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        headerIconLabel.setText("🥋");
+
+        headerTitleLabel.setFont(new java.awt.Font("Helvetica Neue", 1, 13)); // NOI18N
+        headerTitleLabel.setForeground(new java.awt.Color(255, 255, 255));
+        headerTitleLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        headerTitleLabel.setText("SDA ACADEMY");
+
+        headerUserLabel.setFont(new java.awt.Font("Helvetica Neue", 0, 11)); // NOI18N
+        headerUserLabel.setForeground(new java.awt.Color(148, 163, 184));
+        headerUserLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        headerUserLabel.setText("Student");
+
+        javax.swing.GroupLayout userHeaderPanelLayout = new javax.swing.GroupLayout(userHeaderPanel);
+        userHeaderPanel.setLayout(userHeaderPanelLayout);
+        userHeaderPanelLayout.setHorizontalGroup(
+            userHeaderPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(userHeaderPanelLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(userHeaderPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(headerIconLabel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(headerTitleLabel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(headerUserLabel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap())
+        );
+        userHeaderPanelLayout.setVerticalGroup(
+            userHeaderPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(userHeaderPanelLayout.createSequentialGroup()
+                .addGap(12, 12, 12)
+                .addComponent(headerIconLabel)
+                .addGap(4, 4, 4)
+                .addComponent(headerTitleLabel)
+                .addGap(2, 2, 2)
+                .addComponent(headerUserLabel)
+                .addGap(12, 12, 12))
+        );
 
         revenueReportBtn.setBackground(new java.awt.Color(30, 41, 59));
         revenueReportBtn.setFont(new java.awt.Font("Helvetica Neue", 0, 14)); // NOI18N
@@ -210,15 +232,15 @@ public class StudentDashboard extends javax.swing.JPanel {
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(menuUsernameBtn, javax.swing.GroupLayout.DEFAULT_SIZE, 184, Short.MAX_VALUE)
+            .addComponent(userHeaderPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addComponent(manageAdminBtn, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addComponent(revenueReportBtn, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addComponent(staffReportBtn, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(staffReportBtn, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 184, javax.swing.GroupLayout.PREFERRED_SIZE)
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addComponent(menuUsernameBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 64, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(userHeaderPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(0, 0, 0)
                 .addComponent(manageAdminBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(0, 0, 0)
@@ -303,26 +325,17 @@ public class StudentDashboard extends javax.swing.JPanel {
         );
     }// </editor-fold>//GEN-END:initComponents
 
-    private void menuUsernameBtnMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_menuUsernameBtnMouseClicked
+    private void userHeaderPanelMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_userHeaderPanelMouseClicked
         openProfileDialog();
-    }//GEN-LAST:event_menuUsernameBtnMouseClicked
+    }//GEN-LAST:event_userHeaderPanelMouseClicked
 
-    private void menuUsernameBtnMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_menuUsernameBtnMouseEntered
-        menuUsernameBtn.setBackground(DojoTheme.SIDEBAR_HOVER);
-    }//GEN-LAST:event_menuUsernameBtnMouseEntered
+    private void userHeaderPanelMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_userHeaderPanelMouseEntered
+        userHeaderPanel.setBackground(DojoTheme.SIDEBAR_HOVER);
+    }//GEN-LAST:event_userHeaderPanelMouseEntered
 
-    private void menuUsernameBtnMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_menuUsernameBtnMouseExited
-        menuUsernameBtn.setBackground(DojoTheme.SIDEBAR_BG);
-    }//GEN-LAST:event_menuUsernameBtnMouseExited
-
-    private void menuUsernameBtnComponentShown(java.awt.event.ComponentEvent evt) {//GEN-FIRST:event_menuUsernameBtnComponentShown
-        menuUsernameBtn.setBackground(DojoTheme.SIDEBAR_BG);
-        updateUserHeader();
-    }//GEN-LAST:event_menuUsernameBtnComponentShown
-
-    private void menuUsernameBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_menuUsernameBtnActionPerformed
-        openProfileDialog();
-    }//GEN-LAST:event_menuUsernameBtnActionPerformed
+    private void userHeaderPanelMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_userHeaderPanelMouseExited
+        userHeaderPanel.setBackground(DojoTheme.SIDEBAR_BG);
+    }//GEN-LAST:event_userHeaderPanelMouseExited
 
     private void revenueReportBtnMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_revenueReportBtnMouseClicked
         setActiveNav(revenueReportBtn);
@@ -411,14 +424,17 @@ public class StudentDashboard extends javax.swing.JPanel {
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JLabel headerIconLabel;
+    private javax.swing.JLabel headerTitleLabel;
+    private javax.swing.JLabel headerUserLabel;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel4;
     private javax.swing.JButton manageAdminBtn;
-    private javax.swing.JButton menuUsernameBtn;
     private javax.swing.JButton revenueReportBtn;
     private javax.swing.JButton signOutBtn;
     private javax.swing.JButton staffReportBtn;
+    private javax.swing.JPanel userHeaderPanel;
     // End of variables declaration//GEN-END:variables
 }

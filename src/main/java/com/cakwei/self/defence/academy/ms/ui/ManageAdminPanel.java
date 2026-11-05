@@ -75,7 +75,7 @@ public class ManageAdminPanel extends javax.swing.JPanel {
 
         jLabel7.setFont(new java.awt.Font("Helvetica Neue", 1, 32)); // NOI18N
         jLabel7.setForeground(new java.awt.Color(15, 23, 42));
-        jLabel7.setText("<html><b style=\"color: #0F172A;\">Manage Administrators</b></html>");
+        jLabel7.setText("Manage Administrators");
 
         jLabel8.setForeground(new java.awt.Color(71, 85, 105));
         jLabel8.setText("Search Admin:");

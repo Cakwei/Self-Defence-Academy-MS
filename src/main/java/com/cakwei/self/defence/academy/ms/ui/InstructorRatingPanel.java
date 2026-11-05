@@ -27,13 +27,13 @@ public class InstructorRatingPanel extends javax.swing.JPanel {
     public InstructorRatingPanel() {
         initComponents();
         setupTableModels();
-        applyZenDojoTheme();
+        applyTheme();
         setupSearchFilter();
         populateInstructorOptions();
         loadRatingsTable();
     }
 
-    private void applyZenDojoTheme() {
+    private void applyTheme() {
         setBackground(DojoTheme.CANVAS_BG);
         headerPanel.setBackground(DojoTheme.CANVAS_BG);
 
@@ -174,7 +174,7 @@ public class InstructorRatingPanel extends javax.swing.JPanel {
 
         titleLabel.setFont(new java.awt.Font("Helvetica Neue", 1, 26)); // NOI18N
         titleLabel.setForeground(new java.awt.Color(15, 23, 42));
-        titleLabel.setText("<html><b style=\"color: #0F172A;\">Instructor Ratings & Reviews</b></html>");
+        titleLabel.setText("Instructor Ratings & Reviews");
 
         javax.swing.GroupLayout headerPanelLayout = new javax.swing.GroupLayout(headerPanel);
         headerPanel.setLayout(headerPanelLayout);

@@ -44,13 +44,13 @@ public class StaffReportPanel extends javax.swing.JPanel {
      */
     public StaffReportPanel() {
         initComponents();
-        applyZenDojoTheme();
+        applyTheme();
         setupTable();
         setupSearchAndFilters();
         loadTableData();
     }
 
-    private void applyZenDojoTheme() {
+    private void applyTheme() {
         setBackground(DojoTheme.CANVAS_BG);
         jPanel1.setBackground(DojoTheme.CANVAS_BG);
         jLabel7.setForeground(DojoTheme.TEXT_HEADLINE);
@@ -88,7 +88,7 @@ public class StaffReportPanel extends javax.swing.JPanel {
 
         jLabel7.setFont(new java.awt.Font("Helvetica Neue", 1, 32)); // NOI18N
         jLabel7.setForeground(new java.awt.Color(15, 23, 42));
-        jLabel7.setText("<html><b style=\"color: #0F172A;\">Staff Report</b></html>");
+        jLabel7.setText("Staff Report");
 
         jLabel8.setForeground(new java.awt.Color(71, 85, 105));
         jLabel8.setText("Search Staff:");

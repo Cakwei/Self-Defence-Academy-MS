@@ -22,10 +22,10 @@ public class RegisterPage extends javax.swing.JPanel {
      */
     public RegisterPage() {
         initComponents();
-        applyZenDojoTheme();
+        applyTheme();
     }
 
-    private void applyZenDojoTheme() {
+    private void applyTheme() {
         jPanel4.setBackground(DojoTheme.CANVAS_BG);
         jLabel5.setForeground(DojoTheme.TEXT_HEADLINE);
         jLabel6.setForeground(DojoTheme.TEXT_SUB);

@@ -165,7 +165,7 @@ public class ManagePaymentPanel extends javax.swing.JPanel {
 
         titleLabel.setFont(new java.awt.Font("Helvetica Neue", 1, 26)); // NOI18N
         titleLabel.setForeground(new java.awt.Color(15, 23, 42));
-        titleLabel.setText("<html><b style=\"color: #0F172A;\">Manage Payments</b></html>");
+        titleLabel.setText("Manage Payments");
 
         javax.swing.GroupLayout headerPanelLayout = new javax.swing.GroupLayout(headerPanel);
         headerPanel.setLayout(headerPanelLayout);

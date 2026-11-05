@@ -19,10 +19,10 @@ public class LoginPage extends javax.swing.JPanel {
      */
     public LoginPage() {
         initComponents();
-        applyZenDojoTheme();
+        applyTheme();
     }
 
-    private void applyZenDojoTheme() {
+    private void applyTheme() {
         setBackground(DojoTheme.CANVAS_BG);
         jPanel4.setBackground(DojoTheme.CANVAS_BG);
         jLabel5.setForeground(DojoTheme.TEXT_HEADLINE);

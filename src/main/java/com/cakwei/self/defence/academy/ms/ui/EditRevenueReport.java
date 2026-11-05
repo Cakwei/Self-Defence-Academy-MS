@@ -40,17 +40,17 @@ public class EditRevenueReport extends javax.swing.JDialog {
     public EditRevenueReport(Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
-        applyZenDojoTheme();
+        applyTheme();
     }
 
     public EditRevenueReport(Frame parent, boolean modal, String registrationId, String student, String className, String fee, String date) {
         super(parent, modal);
         initComponents();
-        applyZenDojoTheme();
+        applyTheme();
         setRecordData(registrationId, student, className, fee, date);
     }
 
-    private void applyZenDojoTheme() {
+    private void applyTheme() {
         getContentPane().setBackground(DojoTheme.CANVAS_BG);
         jLabel5.setForeground(DojoTheme.TEXT_HEADLINE);
         jLabel1.setForeground(DojoTheme.TEXT_SUB);

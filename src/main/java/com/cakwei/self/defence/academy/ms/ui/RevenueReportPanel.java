@@ -46,13 +46,13 @@ public class RevenueReportPanel extends javax.swing.JPanel {
      */
     public RevenueReportPanel() {
         initComponents();
-        applyZenDojoTheme();
+        applyTheme();
         setupTable();
         setupSearchAndFilters();
         loadTableData();
     }
 
-    private void applyZenDojoTheme() {
+    private void applyTheme() {
         setBackground(DojoTheme.CANVAS_BG);
         jPanel1.setBackground(DojoTheme.CANVAS_BG);
         jLabel7.setForeground(DojoTheme.TEXT_HEADLINE);
@@ -90,7 +90,7 @@ public class RevenueReportPanel extends javax.swing.JPanel {
 
         jLabel7.setFont(new java.awt.Font("Helvetica Neue", 1, 32)); // NOI18N
         jLabel7.setForeground(new java.awt.Color(15, 23, 42));
-        jLabel7.setText("<html><b style=\"color: #0F172A;\">Revenue Report</b></html>");
+        jLabel7.setText("Revenue Report");
 
         summaryLabel.setFont(new java.awt.Font("Helvetica Neue", 0, 14)); // NOI18N
         summaryLabel.setForeground(new java.awt.Color(100, 116, 139));

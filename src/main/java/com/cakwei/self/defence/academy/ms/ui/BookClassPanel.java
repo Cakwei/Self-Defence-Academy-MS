@@ -25,38 +25,24 @@ public class BookClassPanel extends javax.swing.JPanel {
     private DefaultTableModel myBookingsModel;
     private TableRowSorter<DefaultTableModel> myBookingsSorter;
 
-    private final JPanel statsCard1 = DojoTheme.createStatCard("Available Classes", "0", "Updated live");
-    private final JPanel statsCard2 = DojoTheme.createStatCard("My Bookings", "0", "Enrolled");
-    private final JPanel statsCard3 = DojoTheme.createStatCard("Academy Status", "Open", "Daily sessions");
-    private final JPanel statsCard4 = DojoTheme.createStatCard("Total Fee", "$0.00", "Enrolled classes");
-    private final JPanel statsRow = new JPanel(new java.awt.GridLayout(1, 4, 12, 0));
-
     public BookClassPanel() {
         initComponents();
         setupTableModels();
-        applyZenDojoTheme();
+        applyTheme();
         setupSearchListeners();
         loadAvailableClasses();
         loadMyBookings();
     }
 
-    private void applyZenDojoTheme() {
+    private void applyTheme() {
         setBackground(DojoTheme.CANVAS_BG);
         headerPanel.setBackground(DojoTheme.CANVAS_BG);
 
-        // Stats row setup
-        statsRow.setBackground(DojoTheme.CANVAS_BG);
-        statsRow.removeAll();
-        statsRow.add(statsCard1);
-        statsRow.add(statsCard2);
-        statsRow.add(statsCard3);
-        statsRow.add(statsCard4);
-        statsRow.setBorder(BorderFactory.createEmptyBorder(0, 0, 10, 0));
-
-        headerPanel.removeAll();
-        headerPanel.setLayout(new java.awt.BorderLayout(0, 10));
-        headerPanel.add(titleLabel, java.awt.BorderLayout.NORTH);
-        headerPanel.add(statsRow, java.awt.BorderLayout.CENTER);
+        // Stats card arc styling
+        statsCard1.putClientProperty("FlatLaf.style", "arc: 12");
+        statsCard2.putClientProperty("FlatLaf.style", "arc: 12");
+        statsCard3.putClientProperty("FlatLaf.style", "arc: 12");
+        statsCard4.putClientProperty("FlatLaf.style", "arc: 12");
 
         // Card tab backgrounds
         availableClassesTab.setBackground(DojoTheme.CARD_BG);
@@ -152,7 +138,9 @@ public class BookClassPanel extends javax.swing.JPanel {
                         status
                 });
             }
-            DojoTheme.updateStatCard(statsCard1, String.valueOf(list.size()), "Classes listed");
+            if (statValueLabel1 != null) {
+                statValueLabel1.setText(String.valueOf(list.size()));
+            }
         } catch (IOException e) {
             JOptionPane.showMessageDialog(this, "Failed to load classes: " + e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
         }
@@ -185,8 +173,12 @@ public class BookClassPanel extends javax.swing.JPanel {
                         cb.getAttendanceStatus()
                 });
             }
-            DojoTheme.updateStatCard(statsCard2, String.valueOf(activeCount), "Active sessions");
-            DojoTheme.updateStatCard(statsCard4, "$" + String.format("%.2f", totalFee), "Enrolled total");
+            if (statValueLabel2 != null) {
+                statValueLabel2.setText(String.valueOf(activeCount));
+            }
+            if (statValueLabel4 != null) {
+                statValueLabel4.setText("$" + String.format("%.2f", totalFee));
+            }
         } catch (IOException e) {
             JOptionPane.showMessageDialog(this, "Failed to load bookings: " + e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
         }
@@ -197,6 +189,23 @@ public class BookClassPanel extends javax.swing.JPanel {
 
         headerPanel = new javax.swing.JPanel();
         titleLabel = new javax.swing.JLabel();
+        statsPanel = new javax.swing.JPanel();
+        statsCard1 = new javax.swing.JPanel();
+        statTitleLabel1 = new javax.swing.JLabel();
+        statValueLabel1 = new javax.swing.JLabel();
+        statSubLabel1 = new javax.swing.JLabel();
+        statsCard2 = new javax.swing.JPanel();
+        statTitleLabel2 = new javax.swing.JLabel();
+        statValueLabel2 = new javax.swing.JLabel();
+        statSubLabel2 = new javax.swing.JLabel();
+        statsCard3 = new javax.swing.JPanel();
+        statTitleLabel3 = new javax.swing.JLabel();
+        statValueLabel3 = new javax.swing.JLabel();
+        statSubLabel3 = new javax.swing.JLabel();
+        statsCard4 = new javax.swing.JPanel();
+        statTitleLabel4 = new javax.swing.JLabel();
+        statValueLabel4 = new javax.swing.JLabel();
+        statSubLabel4 = new javax.swing.JLabel();
         jTabbedPane1 = new javax.swing.JTabbedPane();
         availableClassesTab = new javax.swing.JPanel();
         bookClassBtn = new javax.swing.JButton();
@@ -216,7 +225,174 @@ public class BookClassPanel extends javax.swing.JPanel {
 
         titleLabel.setFont(new java.awt.Font("Helvetica Neue", 1, 26)); // NOI18N
         titleLabel.setForeground(new java.awt.Color(15, 23, 42));
-        titleLabel.setText("<html><b style=\"color: #0F172A;\">Available Classes</b></html>");
+        titleLabel.setText("Available Classes");
+
+        statsPanel.setBackground(new java.awt.Color(241, 245, 249));
+        statsPanel.setLayout(new java.awt.GridLayout(1, 4, 12, 0));
+
+        statsCard1.setBackground(new java.awt.Color(255, 255, 255));
+        statsCard1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(226, 232, 240)));
+
+        statTitleLabel1.setFont(new java.awt.Font("Helvetica Neue", 1, 10)); // NOI18N
+        statTitleLabel1.setForeground(new java.awt.Color(100, 116, 139));
+        statTitleLabel1.setText("AVAILABLE CLASSES");
+
+        statValueLabel1.setFont(new java.awt.Font("Helvetica Neue", 1, 20)); // NOI18N
+        statValueLabel1.setForeground(new java.awt.Color(15, 23, 42));
+        statValueLabel1.setText("0");
+
+        statSubLabel1.setFont(new java.awt.Font("Helvetica Neue", 0, 11)); // NOI18N
+        statSubLabel1.setForeground(new java.awt.Color(71, 85, 105));
+        statSubLabel1.setText("Updated live");
+
+        javax.swing.GroupLayout statsCard1Layout = new javax.swing.GroupLayout(statsCard1);
+        statsCard1.setLayout(statsCard1Layout);
+        statsCard1Layout.setHorizontalGroup(
+            statsCard1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(statsCard1Layout.createSequentialGroup()
+                .addGap(14, 14, 14)
+                .addGroup(statsCard1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(statTitleLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(statValueLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(statSubLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGap(14, 14, 14))
+        );
+        statsCard1Layout.setVerticalGroup(
+            statsCard1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(statsCard1Layout.createSequentialGroup()
+                .addGap(8, 8, 8)
+                .addComponent(statTitleLabel1)
+                .addGap(2, 2, 2)
+                .addComponent(statValueLabel1)
+                .addGap(2, 2, 2)
+                .addComponent(statSubLabel1)
+                .addGap(8, 8, 8))
+        );
+
+        statsPanel.add(statsCard1);
+
+        statsCard2.setBackground(new java.awt.Color(255, 255, 255));
+        statsCard2.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(226, 232, 240)));
+
+        statTitleLabel2.setFont(new java.awt.Font("Helvetica Neue", 1, 10)); // NOI18N
+        statTitleLabel2.setForeground(new java.awt.Color(100, 116, 139));
+        statTitleLabel2.setText("MY BOOKINGS");
+
+        statValueLabel2.setFont(new java.awt.Font("Helvetica Neue", 1, 20)); // NOI18N
+        statValueLabel2.setForeground(new java.awt.Color(15, 23, 42));
+        statValueLabel2.setText("0");
+
+        statSubLabel2.setFont(new java.awt.Font("Helvetica Neue", 0, 11)); // NOI18N
+        statSubLabel2.setForeground(new java.awt.Color(71, 85, 105));
+        statSubLabel2.setText("Enrolled");
+
+        javax.swing.GroupLayout statsCard2Layout = new javax.swing.GroupLayout(statsCard2);
+        statsCard2.setLayout(statsCard2Layout);
+        statsCard2Layout.setHorizontalGroup(
+            statsCard2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(statsCard2Layout.createSequentialGroup()
+                .addGap(14, 14, 14)
+                .addGroup(statsCard2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(statTitleLabel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(statValueLabel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(statSubLabel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGap(14, 14, 14))
+        );
+        statsCard2Layout.setVerticalGroup(
+            statsCard2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(statsCard2Layout.createSequentialGroup()
+                .addGap(8, 8, 8)
+                .addComponent(statTitleLabel2)
+                .addGap(2, 2, 2)
+                .addComponent(statValueLabel2)
+                .addGap(2, 2, 2)
+                .addComponent(statSubLabel2)
+                .addGap(8, 8, 8))
+        );
+
+        statsPanel.add(statsCard2);
+
+        statsCard3.setBackground(new java.awt.Color(255, 255, 255));
+        statsCard3.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(226, 232, 240)));
+
+        statTitleLabel3.setFont(new java.awt.Font("Helvetica Neue", 1, 10)); // NOI18N
+        statTitleLabel3.setForeground(new java.awt.Color(100, 116, 139));
+        statTitleLabel3.setText("ACADEMY STATUS");
+
+        statValueLabel3.setFont(new java.awt.Font("Helvetica Neue", 1, 20)); // NOI18N
+        statValueLabel3.setForeground(new java.awt.Color(15, 23, 42));
+        statValueLabel3.setText("Open");
+
+        statSubLabel3.setFont(new java.awt.Font("Helvetica Neue", 0, 11)); // NOI18N
+        statSubLabel3.setForeground(new java.awt.Color(71, 85, 105));
+        statSubLabel3.setText("Daily sessions");
+
+        javax.swing.GroupLayout statsCard3Layout = new javax.swing.GroupLayout(statsCard3);
+        statsCard3.setLayout(statsCard3Layout);
+        statsCard3Layout.setHorizontalGroup(
+            statsCard3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(statsCard3Layout.createSequentialGroup()
+                .addGap(14, 14, 14)
+                .addGroup(statsCard3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(statTitleLabel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(statValueLabel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(statSubLabel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGap(14, 14, 14))
+        );
+        statsCard3Layout.setVerticalGroup(
+            statsCard3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(statsCard3Layout.createSequentialGroup()
+                .addGap(8, 8, 8)
+                .addComponent(statTitleLabel3)
+                .addGap(2, 2, 2)
+                .addComponent(statValueLabel3)
+                .addGap(2, 2, 2)
+                .addComponent(statSubLabel3)
+                .addGap(8, 8, 8))
+        );
+
+        statsPanel.add(statsCard3);
+
+        statsCard4.setBackground(new java.awt.Color(255, 255, 255));
+        statsCard4.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(226, 232, 240)));
+
+        statTitleLabel4.setFont(new java.awt.Font("Helvetica Neue", 1, 10)); // NOI18N
+        statTitleLabel4.setForeground(new java.awt.Color(100, 116, 139));
+        statTitleLabel4.setText("TOTAL FEE");
+
+        statValueLabel4.setFont(new java.awt.Font("Helvetica Neue", 1, 20)); // NOI18N
+        statValueLabel4.setForeground(new java.awt.Color(15, 23, 42));
+        statValueLabel4.setText("$0.00");
+
+        statSubLabel4.setFont(new java.awt.Font("Helvetica Neue", 0, 11)); // NOI18N
+        statSubLabel4.setForeground(new java.awt.Color(71, 85, 105));
+        statSubLabel4.setText("Enrolled classes");
+
+        javax.swing.GroupLayout statsCard4Layout = new javax.swing.GroupLayout(statsCard4);
+        statsCard4.setLayout(statsCard4Layout);
+        statsCard4Layout.setHorizontalGroup(
+            statsCard4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(statsCard4Layout.createSequentialGroup()
+                .addGap(14, 14, 14)
+                .addGroup(statsCard4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(statTitleLabel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(statValueLabel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(statSubLabel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGap(14, 14, 14))
+        );
+        statsCard4Layout.setVerticalGroup(
+            statsCard4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(statsCard4Layout.createSequentialGroup()
+                .addGap(8, 8, 8)
+                .addComponent(statTitleLabel4)
+                .addGap(2, 2, 2)
+                .addComponent(statValueLabel4)
+                .addGap(2, 2, 2)
+                .addComponent(statSubLabel4)
+                .addGap(8, 8, 8))
+        );
+
+        statsPanel.add(statsCard4);
 
         javax.swing.GroupLayout headerPanelLayout = new javax.swing.GroupLayout(headerPanel);
         headerPanel.setLayout(headerPanelLayout);
@@ -224,15 +400,19 @@ public class BookClassPanel extends javax.swing.JPanel {
             headerPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(headerPanelLayout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(titleLabel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGroup(headerPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(titleLabel)
+                    .addComponent(statsPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap())
         );
         headerPanelLayout.setVerticalGroup(
             headerPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(headerPanelLayout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(titleLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 0, 0))
+                .addComponent(titleLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(statsPanel, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap())
         );
 
         bookClassBtn.setBackground(new java.awt.Color(79, 70, 229));
@@ -536,6 +716,23 @@ public class BookClassPanel extends javax.swing.JPanel {
     private javax.swing.JLabel searchBookingLabel;
     private javax.swing.JTextField searchClassField;
     private javax.swing.JLabel searchClassLabel;
+    private javax.swing.JLabel statSubLabel1;
+    private javax.swing.JLabel statSubLabel2;
+    private javax.swing.JLabel statSubLabel3;
+    private javax.swing.JLabel statSubLabel4;
+    private javax.swing.JLabel statTitleLabel1;
+    private javax.swing.JLabel statTitleLabel2;
+    private javax.swing.JLabel statTitleLabel3;
+    private javax.swing.JLabel statTitleLabel4;
+    private javax.swing.JLabel statValueLabel1;
+    private javax.swing.JLabel statValueLabel2;
+    private javax.swing.JLabel statValueLabel3;
+    private javax.swing.JLabel statValueLabel4;
+    private javax.swing.JPanel statsCard1;
+    private javax.swing.JPanel statsCard2;
+    private javax.swing.JPanel statsCard3;
+    private javax.swing.JPanel statsCard4;
+    private javax.swing.JPanel statsPanel;
     private javax.swing.JLabel titleLabel;
     // End of variables declaration//GEN-END:variables
 }

@@ -31,10 +31,10 @@ public class AddAdmin extends javax.swing.JDialog {
     public AddAdmin(Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
-        applyZenDojoTheme();
+        applyTheme();
     }
 
-    private void applyZenDojoTheme() {
+    private void applyTheme() {
         getContentPane().setBackground(DojoTheme.CANVAS_BG);
         jLabel1.setForeground(DojoTheme.TEXT_HEADLINE);
         jLabel3.setForeground(DojoTheme.TEXT_SUB);
