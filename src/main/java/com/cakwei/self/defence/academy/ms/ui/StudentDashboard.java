@@ -35,7 +35,7 @@ public class StudentDashboard extends javax.swing.JPanel {
         signOutBtn.setForeground(new java.awt.Color(220, 38, 38));
         signOutBtn.setFont(new java.awt.Font("Helvetica Neue", java.awt.Font.BOLD, 12));
         signOutBtn.setBorder(javax.swing.BorderFactory.createEmptyBorder(6, 16, 6, 16));
-        signOutBtn.putClientProperty("FlatLaf.style", "arc: 8");
+        // signOutBtn.putClientProperty("FlatLaf.style", "arc: 8");
         signOutBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
 
         // User header panel

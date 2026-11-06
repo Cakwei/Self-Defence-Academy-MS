@@ -41,8 +41,6 @@ public class AddAdmin extends javax.swing.JDialog {
         jLabel4.setForeground(DojoTheme.TEXT_SUB);
         DojoTheme.stylePrimaryButton(createAdminBtn);
         DojoTheme.styleDangerButton(cancelBtn);
-        jTextField1.putClientProperty("FlatLaf.style", "arc: 8");
-        jTextField2.putClientProperty("FlatLaf.style", "arc: 8");
     }
 
     /**

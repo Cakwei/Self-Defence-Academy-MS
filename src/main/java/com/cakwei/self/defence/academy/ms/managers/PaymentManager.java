@@ -110,13 +110,13 @@ public class PaymentManager {
                 "SUCCESS"
         );
 
-        // 1. Save payment record
+        // Save payment record
         savePayment(payment);
 
-        // 2. Update booking payment status
+        // Update booking payment status
         bookingManager.updatePaymentStatus(booking.getBookingId(), "PAID");
 
-        // 3. Sync to Revenue report so manager can see it
+        // Sync to Revenue report so manager can see it
         if (revenueService != null) {
             RevenueReport revRecord = new RevenueReport(
                     booking.getBookingId(),

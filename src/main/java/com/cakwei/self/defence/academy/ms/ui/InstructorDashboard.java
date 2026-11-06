@@ -4,9 +4,6 @@
  */
 package com.cakwei.self.defence.academy.ms.ui;
 
-import java.awt.CardLayout;
-import java.awt.Dimension;
-
 /**
  *
  * @author cakwei
@@ -36,7 +33,6 @@ public class InstructorDashboard extends javax.swing.JPanel {
         signOutBtn.setForeground(new java.awt.Color(220, 38, 38));
         signOutBtn.setFont(new java.awt.Font("Helvetica Neue", java.awt.Font.BOLD, 12));
         signOutBtn.setBorder(javax.swing.BorderFactory.createEmptyBorder(6, 16, 6, 16));
-        signOutBtn.putClientProperty("FlatLaf.style", "arc: 8");
         signOutBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
 
         userHeaderPanel.setBackground(DojoTheme.SIDEBAR_BG);
@@ -63,12 +59,10 @@ public class InstructorDashboard extends javax.swing.JPanel {
                 b.setBackground(DojoTheme.SIDEBAR_ACTIVE);
                 b.setForeground(DojoTheme.SIDEBAR_TEXT_WHITE);
                 b.setFont(new java.awt.Font("Helvetica Neue", java.awt.Font.BOLD, 13));
-                b.putClientProperty("FlatLaf.style", "arc: 8");
             } else {
                 b.setBackground(DojoTheme.SIDEBAR_BG);
                 b.setForeground(DojoTheme.SIDEBAR_TEXT_MUTED);
                 b.setFont(new java.awt.Font("Helvetica Neue", java.awt.Font.PLAIN, 13));
-                b.putClientProperty("FlatLaf.style", "arc: 0");
             }
         }
     }

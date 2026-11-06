@@ -38,12 +38,6 @@ public class BookClassPanel extends javax.swing.JPanel {
         setBackground(DojoTheme.CANVAS_BG);
         headerPanel.setBackground(DojoTheme.CANVAS_BG);
 
-        // Stats card arc styling
-        statsCard1.putClientProperty("FlatLaf.style", "arc: 12");
-        statsCard2.putClientProperty("FlatLaf.style", "arc: 12");
-        statsCard3.putClientProperty("FlatLaf.style", "arc: 12");
-        statsCard4.putClientProperty("FlatLaf.style", "arc: 12");
-
         // Card tab backgrounds
         availableClassesTab.setBackground(DojoTheme.CARD_BG);
         myBookingsTab.setBackground(DojoTheme.CARD_BG);
@@ -64,8 +58,6 @@ public class BookClassPanel extends javax.swing.JPanel {
         DojoTheme.styleDangerButton(cancelBtn);
 
         // Search inputs
-        searchClassField.putClientProperty("FlatLaf.style", "arc: 10");
-        searchBookingField.putClientProperty("FlatLaf.style", "arc: 10");
         searchClassField.putClientProperty("JTextField.placeholderText", "Search classes...");
         searchBookingField.putClientProperty("JTextField.placeholderText", "Search bookings...");
     }

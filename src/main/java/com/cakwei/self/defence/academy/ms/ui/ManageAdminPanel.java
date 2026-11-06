@@ -47,7 +47,6 @@ public class ManageAdminPanel extends javax.swing.JPanel {
         jLabel7.setForeground(DojoTheme.TEXT_HEADLINE);
         jLabel8.setForeground(DojoTheme.TEXT_SUB);
         DojoTheme.stylePrimaryButton(addAdminBtn);
-        jTextField4.putClientProperty("FlatLaf.style", "arc: 8");
         jScrollPane4.setBorder(javax.swing.BorderFactory.createLineBorder(DojoTheme.BORDER_COLOR, 1));
         jScrollPane4.getViewport().setBackground(DojoTheme.CARD_BG);
     }

@@ -2,8 +2,6 @@ package com.cakwei.self.defence.academy.ms.ui;
 
 import com.cakwei.self.defence.academy.ms.Role;
 import com.cakwei.self.defence.academy.ms.StaffReport;
-import java.awt.Color;
-import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Frame;
@@ -71,7 +69,6 @@ public class AddStaffDialog extends JDialog {
         gbc.gridx = 0;
         panel.add(lblUsername, gbc);
         gbc.gridx = 1;
-        usernameInput.putClientProperty("FlatLaf.style", "arc: 8");
         panel.add(usernameInput, gbc);
 
         JLabel lblEmail = new JLabel("Email:");
@@ -80,7 +77,6 @@ public class AddStaffDialog extends JDialog {
         gbc.gridx = 0;
         panel.add(lblEmail, gbc);
         gbc.gridx = 1;
-        emailInput.putClientProperty("FlatLaf.style", "arc: 8");
         panel.add(emailInput, gbc);
 
         JLabel lblPassword = new JLabel("Password:");
@@ -89,7 +85,6 @@ public class AddStaffDialog extends JDialog {
         gbc.gridx = 0;
         panel.add(lblPassword, gbc);
         gbc.gridx = 1;
-        passwordInput.putClientProperty("FlatLaf.style", "arc: 8");
         panel.add(passwordInput, gbc);
 
         JLabel lblRole = new JLabel("Role:");
@@ -98,7 +93,6 @@ public class AddStaffDialog extends JDialog {
         gbc.gridx = 0;
         panel.add(lblRole, gbc);
         gbc.gridx = 1;
-        roleInput.putClientProperty("FlatLaf.style", "arc: 8");
         panel.add(roleInput, gbc);
 
         // Buttons

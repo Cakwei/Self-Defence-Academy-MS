@@ -57,8 +57,6 @@ public class ManageStaffPanel extends javax.swing.JPanel {
         headcountLabel.setForeground(DojoTheme.TEXT_MUTED);
         jLabel8.setForeground(DojoTheme.TEXT_SUB);
         DojoTheme.stylePrimaryButton(addStaffBtn);
-        jTextField4.putClientProperty("FlatLaf.style", "arc: 8");
-        roleFilterComboBox.putClientProperty("FlatLaf.style", "arc: 8");
         jScrollPane4.setBorder(javax.swing.BorderFactory.createLineBorder(DojoTheme.BORDER_COLOR, 1));
         jScrollPane4.getViewport().setBackground(DojoTheme.CARD_BG);
     }

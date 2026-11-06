@@ -54,7 +54,6 @@ public class InstructorRatingPanel extends javax.swing.JPanel {
         DojoTheme.styleTable(ratingsTable);
         DojoTheme.stylePrimaryButton(submitRatingBtn);
 
-        searchField.putClientProperty("FlatLaf.style", "arc: 10");
         searchField.putClientProperty("JTextField.placeholderText", "Search ratings...");
     }
 

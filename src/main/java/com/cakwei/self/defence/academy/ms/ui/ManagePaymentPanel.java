@@ -62,7 +62,6 @@ public class ManagePaymentPanel extends javax.swing.JPanel {
 
         DojoTheme.stylePrimaryButton(payBtn);
 
-        historySearchField.putClientProperty("FlatLaf.style", "arc: 10");
         historySearchField.putClientProperty("JTextField.placeholderText", "Search history...");
     }
 

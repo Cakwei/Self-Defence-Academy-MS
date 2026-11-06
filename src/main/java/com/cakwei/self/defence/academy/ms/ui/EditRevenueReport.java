@@ -59,10 +59,6 @@ public class EditRevenueReport extends javax.swing.JDialog {
         jLabel4.setForeground(DojoTheme.TEXT_SUB);
         DojoTheme.stylePrimaryButton(createAdminBtn);
         DojoTheme.styleDangerButton(cancelBtn);
-        studentInput.putClientProperty("FlatLaf.style", "arc: 8");
-        classInput.putClientProperty("FlatLaf.style", "arc: 8");
-        feeInput.putClientProperty("FlatLaf.style", "arc: 8");
-        dateInput.putClientProperty("FlatLaf.style", "arc: 8");
     }
 
     public void setRecordData(String registrationId, String student, String className, String fee, String date) {

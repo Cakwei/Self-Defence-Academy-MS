@@ -69,7 +69,6 @@ public final class DojoTheme {
         button.setFont(new Font("Helvetica Neue", Font.BOLD, 13));
         button.setFocusPainted(false);
         button.setBorder(BorderFactory.createEmptyBorder(6, 16, 6, 16));
-        button.putClientProperty("FlatLaf.style", "arc: 12");
     }
 
     public static void styleDangerButton(JButton button) {
@@ -78,7 +77,6 @@ public final class DojoTheme {
         button.setFont(new Font("Helvetica Neue", Font.BOLD, 13));
         button.setFocusPainted(false);
         button.setBorder(BorderFactory.createEmptyBorder(6, 16, 6, 16));
-        button.putClientProperty("FlatLaf.style", "arc: 12");
     }
 
     public static JPanel createStatCard(String title, String value, String subtitle) {
@@ -88,7 +86,6 @@ public final class DojoTheme {
                 BorderFactory.createLineBorder(CARD_BORDER, 1),
                 BorderFactory.createEmptyBorder(12, 16, 12, 16)
         ));
-        card.putClientProperty("FlatLaf.style", "arc: 12");
 
         JLabel titleLbl = new JLabel(title);
         titleLbl.setFont(new Font("Helvetica Neue", Font.PLAIN, 12));

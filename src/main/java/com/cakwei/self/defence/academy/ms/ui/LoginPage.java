@@ -20,6 +20,7 @@ public class LoginPage extends javax.swing.JPanel {
     public LoginPage() {
         initComponents();
         applyTheme();
+        this.setSize(100, 150);
     }
 
     private void applyTheme() {
@@ -29,8 +30,6 @@ public class LoginPage extends javax.swing.JPanel {
         jLabel6.setForeground(DojoTheme.TEXT_MUTED);
         jLabel7.setForeground(DojoTheme.TEXT_MUTED);
         DojoTheme.stylePrimaryButton(loginBtn);
-        usernameInput.putClientProperty("FlatLaf.style", "arc: 10");
-        passwordInput.putClientProperty("FlatLaf.style", "arc: 10");
     }
 
     /**
