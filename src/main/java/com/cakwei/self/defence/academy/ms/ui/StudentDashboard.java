@@ -43,6 +43,14 @@ public class StudentDashboard extends javax.swing.JPanel {
         userHeaderPanel.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         updateUserHeader();
 
+        addHierarchyListener(evt -> {
+            if ((evt.getChangeFlags() & java.awt.event.HierarchyEvent.SHOWING_CHANGED) != 0 && isShowing()) {
+                updateUserHeader();
+                showContentPanel(new BookClassPanel());
+                setActiveNav(manageAdminBtn);
+            }
+        });
+
         // Nav buttons cursor & styling
         manageAdminBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         revenueReportBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -53,7 +61,7 @@ public class StudentDashboard extends javax.swing.JPanel {
 
     private void updateUserHeader() {
         String username = Session.getInstance().getUsername();
-        String displayUser = (username != null && !username.isBlank()) ? username : "Student";
+        String displayUser = (username != null && !username.isBlank()) ? "Student • " + username : "Student";
         headerUserLabel.setText(displayUser);
     }
 

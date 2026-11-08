@@ -39,6 +39,12 @@ public class InstructorDashboard extends javax.swing.JPanel {
         userHeaderPanel.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         updateUserHeader();
 
+        addHierarchyListener(evt -> {
+            if ((evt.getChangeFlags() & java.awt.event.HierarchyEvent.SHOWING_CHANGED) != 0 && isShowing()) {
+                updateUserHeader();
+            }
+        });
+
         manageAdminBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         revenueReportBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         staffReportBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));

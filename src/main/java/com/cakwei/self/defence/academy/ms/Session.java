@@ -34,9 +34,7 @@ public class Session {
             boolean isUsernameEqual = u.getUsername().equalsIgnoreCase(username.trim());
             boolean isPasswordEqual = PasswordUtils.verifyPassword(password, u.getPassword());
             if (isUsernameEqual && isPasswordEqual) {
-                this.userId = u.getUserId();
-                this.username = u.getUsername(); 
-                this.role = u.getRole();
+                setCurrentUser(u.getUserId(), u.getUsername(), u.getRole());
                 // u.logIn(); // Calls the template method on the polymorphic User subclass
                 NavigationManager.getInstance().showView(u.getDashboardRoute());
                 return true;

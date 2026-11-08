@@ -41,6 +41,12 @@ public class ManagerDashboard extends javax.swing.JPanel {
         userHeaderPanel.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         updateUserHeader();
 
+        addHierarchyListener(evt -> {
+            if ((evt.getChangeFlags() & java.awt.event.HierarchyEvent.SHOWING_CHANGED) != 0 && isShowing()) {
+                updateUserHeader();
+            }
+        });
+
         manageAdminBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         staffReportBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         revenueReportBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -270,7 +276,7 @@ public class ManagerDashboard extends javax.swing.JPanel {
         managerChangingPanel.setLayout(managerChangingPanelLayout);
         managerChangingPanelLayout.setHorizontalGroup(
             managerChangingPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 567, Short.MAX_VALUE)
+            .addGap(0, 836, Short.MAX_VALUE)
         );
         managerChangingPanelLayout.setVerticalGroup(
             managerChangingPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
