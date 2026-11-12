@@ -15,11 +15,8 @@ public class FacilitiesOfficerDashboard extends javax.swing.JPanel {
      */
     public FacilitiesOfficerDashboard() {
         initComponents();
-        manageAdminBtn.setText("Book Classes");
-        revenueReportBtn.setText("Manage Payment");
-        staffReportBtn.setText("Instructor Rating");
         applyTheme();
-        showContentPanel(new BookClassPanel());
+        showContentPanel(new EquipmentManagementPanel());
     }
 
     private void applyTheme() {
@@ -182,7 +179,7 @@ public class FacilitiesOfficerDashboard extends javax.swing.JPanel {
         staffReportBtn.setBackground(new java.awt.Color(30, 41, 59));
         staffReportBtn.setFont(new java.awt.Font("Helvetica Neue", 0, 14)); // NOI18N
         staffReportBtn.setForeground(new java.awt.Color(241, 245, 249));
-        staffReportBtn.setText("Instructor Payments");
+        staffReportBtn.setText("Stock Reports");
         staffReportBtn.setBorder(null);
         staffReportBtn.setOpaque(true);
         staffReportBtn.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -221,8 +218,8 @@ public class FacilitiesOfficerDashboard extends javax.swing.JPanel {
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(userHeaderPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addComponent(manageAdminBtn, javax.swing.GroupLayout.DEFAULT_SIZE, 200, Short.MAX_VALUE)
-            .addComponent(revenueReportBtn)
-            .addComponent(staffReportBtn, javax.swing.GroupLayout.Alignment.TRAILING)
+            .addComponent(revenueReportBtn, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(staffReportBtn, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -330,7 +327,7 @@ public class FacilitiesOfficerDashboard extends javax.swing.JPanel {
 
     private void revenueReportBtnMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_revenueReportBtnMouseClicked
         setActiveNav(revenueReportBtn);
-        showContentPanel(new ManagePaymentPanel());
+        showContentPanel(new FacilityProblemPanel());
     }//GEN-LAST:event_revenueReportBtnMouseClicked
 
     private void revenueReportBtnMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_revenueReportBtnMouseEntered
@@ -349,7 +346,7 @@ public class FacilitiesOfficerDashboard extends javax.swing.JPanel {
 
     private void revenueReportBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_revenueReportBtnActionPerformed
         setActiveNav(revenueReportBtn);
-        showContentPanel(new ManagePaymentPanel());
+        showContentPanel(new FacilityProblemPanel());
     }//GEN-LAST:event_revenueReportBtnActionPerformed
 
     private void staffReportBtnMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_staffReportBtnMouseEntered
@@ -368,12 +365,12 @@ public class FacilitiesOfficerDashboard extends javax.swing.JPanel {
 
     private void staffReportBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_staffReportBtnActionPerformed
         setActiveNav(staffReportBtn);
-        showContentPanel(new InstructorRatingPanel());
+        showContentPanel(new StockReportPanel());
     }//GEN-LAST:event_staffReportBtnActionPerformed
 
     private void manageAdminBtnMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_manageAdminBtnMouseClicked
         setActiveNav(manageAdminBtn);
-        showContentPanel(new BookClassPanel());
+        showContentPanel(new EquipmentManagementPanel());
     }//GEN-LAST:event_manageAdminBtnMouseClicked
 
     private void manageAdminBtnMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_manageAdminBtnMouseEntered
@@ -392,7 +389,7 @@ public class FacilitiesOfficerDashboard extends javax.swing.JPanel {
 
     private void manageAdminBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_manageAdminBtnActionPerformed
         setActiveNav(manageAdminBtn);
-        showContentPanel(new BookClassPanel());
+        showContentPanel(new EquipmentManagementPanel());
     }//GEN-LAST:event_manageAdminBtnActionPerformed
 
     private void signOutBtnMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_signOutBtnMouseEntered

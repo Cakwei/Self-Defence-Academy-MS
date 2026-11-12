@@ -42,7 +42,7 @@ public class ProfileDialog extends javax.swing.JDialog {
         getContentPane().setBackground(DojoTheme.CANVAS_BG);
         DojoTheme.stylePrimaryButton(saveEmailBtn);
         DojoTheme.stylePrimaryButton(updatePasswordBtn);
-        closeBtn.putClientProperty("FlatLaf.style", "arc: 8");
+        DojoTheme.styleSecondaryButton(closeBtn);
         emailField.putClientProperty("FlatLaf.style", "arc: 8");
         currentPasswordField.putClientProperty("FlatLaf.style", "arc: 8");
         newPasswordField.putClientProperty("FlatLaf.style", "arc: 8");

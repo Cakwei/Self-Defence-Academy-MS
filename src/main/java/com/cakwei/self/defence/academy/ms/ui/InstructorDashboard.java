@@ -15,11 +15,8 @@ public class InstructorDashboard extends javax.swing.JPanel {
      */
     public InstructorDashboard() {
         initComponents();
-        manageAdminBtn.setText("Ratings & Reviews");
-        revenueReportBtn.setText("Manage Payment");
-        staffReportBtn.setText("Book Classes");
         applyTheme();
-        showContentPanel(new InstructorRatingPanel());
+        showContentPanel(new BookClassPanel());
     }
 
     private void applyTheme() {
@@ -314,7 +311,7 @@ public class InstructorDashboard extends javax.swing.JPanel {
 
     private void revenueReportBtnMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_revenueReportBtnMouseClicked
         setActiveNav(revenueReportBtn);
-        showContentPanel(new ManagePaymentPanel());
+        showContentPanel(new InstructorFacilityIssuePanel());
     }//GEN-LAST:event_revenueReportBtnMouseClicked
 
     private void revenueReportBtnMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_revenueReportBtnMouseEntered
@@ -333,7 +330,7 @@ public class InstructorDashboard extends javax.swing.JPanel {
 
     private void revenueReportBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_revenueReportBtnActionPerformed
         setActiveNav(revenueReportBtn);
-        showContentPanel(new ManagePaymentPanel());
+        showContentPanel(new InstructorFacilityIssuePanel());
     }//GEN-LAST:event_revenueReportBtnActionPerformed
 
     private void staffReportBtnMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_staffReportBtnMouseEntered
@@ -352,12 +349,12 @@ public class InstructorDashboard extends javax.swing.JPanel {
 
     private void staffReportBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_staffReportBtnActionPerformed
         setActiveNav(staffReportBtn);
-        showContentPanel(new BookClassPanel());
+        showContentPanel(new InstructorRatingPanel());
     }//GEN-LAST:event_staffReportBtnActionPerformed
 
     private void manageAdminBtnMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_manageAdminBtnMouseClicked
         setActiveNav(manageAdminBtn);
-        showContentPanel(new InstructorRatingPanel());
+        showContentPanel(new BookClassPanel());
     }//GEN-LAST:event_manageAdminBtnMouseClicked
 
     private void manageAdminBtnMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_manageAdminBtnMouseEntered
@@ -376,7 +373,7 @@ public class InstructorDashboard extends javax.swing.JPanel {
 
     private void manageAdminBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_manageAdminBtnActionPerformed
         setActiveNav(manageAdminBtn);
-        showContentPanel(new InstructorRatingPanel());
+        showContentPanel(new BookClassPanel());
     }//GEN-LAST:event_manageAdminBtnActionPerformed
 
     private void signOutBtnMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_signOutBtnMouseEntered
@@ -393,7 +390,7 @@ public class InstructorDashboard extends javax.swing.JPanel {
 
     private void staffReportBtnMouseClicked(java.awt.event.MouseEvent evt) {                                            
         setActiveNav(staffReportBtn);
-        showContentPanel(new BookClassPanel());
+        showContentPanel(new InstructorRatingPanel());
     }                                          
 
 

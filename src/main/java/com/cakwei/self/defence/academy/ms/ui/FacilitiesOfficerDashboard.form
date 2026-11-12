@@ -210,7 +210,7 @@
                 <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                   <Color blue="f9" green="f5" red="f1" type="rgb"/>
                 </Property>
-                <Property name="text" type="java.lang.String" value="Instructor Payments"/>
+                <Property name="text" type="java.lang.String" value="Stock Reports"/>
                 <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                   <Border info="null"/>
                 </Property>

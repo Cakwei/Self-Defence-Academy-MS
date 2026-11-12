@@ -51,19 +51,22 @@ public class StatusBadgeRenderer extends DefaultTableCellRenderer {
         setText(text);
 
         String upper = text.toUpperCase();
-        if (upper.contains("AVAILABLE") || upper.contains("PAID")) {
+        if (upper.contains("AVAILABLE") || upper.contains("PAID")
+                || upper.contains("RESOLVED") || upper.equals("IN STOCK") || upper.equals("GOOD")) {
             currentBadgeBg = AVAILABLE_BG;
             currentBadgeFg = AVAILABLE_FG;
-        } else if (upper.contains("FULL") || upper.contains("UNPAID")) {
+        } else if (upper.contains("FULL") || upper.contains("UNPAID")
+                || upper.contains("OUT OF STOCK") || upper.contains("DAMAGED")) {
             currentBadgeBg = FULL_BG;
             currentBadgeFg = FULL_FG;
-        } else if (upper.contains("BOOKED")) {
+        } else if (upper.contains("BOOKED") || upper.contains("IN PROGRESS")) {
             currentBadgeBg = BOOKED_BG;
             currentBadgeFg = BOOKED_FG;
         } else if (upper.contains("CANCELLED") || upper.contains("REFUNDED")) {
             currentBadgeBg = CANCELLED_BG;
             currentBadgeFg = CANCELLED_FG;
-        } else if (upper.contains("RESCHEDULED")) {
+        } else if (upper.contains("RESCHEDULED") || upper.contains("PENDING")
+                || upper.contains("LOW STOCK") || upper.equals("FAIR") || upper.contains("UNDER REPAIR")) {
             currentBadgeBg = RESCHEDULED_BG;
             currentBadgeFg = RESCHEDULED_FG;
         } else if (upper.contains("ADMIN")) {

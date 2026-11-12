@@ -1,6 +1,7 @@
 package com.cakwei.self.defence.academy.ms.ui;
 
 import java.awt.Color;
+import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.GridLayout;
@@ -64,19 +65,30 @@ public final class DojoTheme {
     }
 
     public static void stylePrimaryButton(JButton button) {
-        button.setBackground(BTN_PRIMARY_BG);
-        button.setForeground(BTN_PRIMARY_FG);
-        button.setFont(new Font("Helvetica Neue", Font.BOLD, 13));
-        button.setFocusPainted(false);
+        applyButtonBase(button, BTN_PRIMARY_BG, BTN_PRIMARY_FG);
         button.setBorder(BorderFactory.createEmptyBorder(6, 16, 6, 16));
     }
 
+    public static void styleSecondaryButton(JButton button) {
+        applyButtonBase(button, CARD_BG, TEXT_HEADLINE);
+        button.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(new Color(203, 213, 225), 1),
+                BorderFactory.createEmptyBorder(5, 15, 5, 15)
+        ));
+    }
+
     public static void styleDangerButton(JButton button) {
-        button.setBackground(BTN_DANGER_BG);
-        button.setForeground(BTN_DANGER_FG);
+        applyButtonBase(button, BTN_DANGER_BG, BTN_DANGER_FG);
+        button.setBorder(BorderFactory.createEmptyBorder(6, 16, 6, 16));
+    }
+
+    private static void applyButtonBase(JButton button, Color bg, Color fg) {
+        button.setBackground(bg);
+        button.setForeground(fg);
         button.setFont(new Font("Helvetica Neue", Font.BOLD, 13));
         button.setFocusPainted(false);
-        button.setBorder(BorderFactory.createEmptyBorder(6, 16, 6, 16));
+        button.setOpaque(true);
+        button.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
     }
 
     public static JPanel createStatCard(String title, String value, String subtitle) {
