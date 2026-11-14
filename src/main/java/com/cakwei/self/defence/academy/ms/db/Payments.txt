@@ -1,3 +1,4 @@
 paymentId,bookingId,studentUsername,className,amount,paymentDate,paymentMethod,status
 PAY-1001,BKG-1001,AlexM,Judo Fundamentals,120.00,2026-10-05,Credit Card,SUCCESS
 PAY-1002,BKG-1004,EthanW,Judo Fundamentals,120.00,2026-11-05,Cash,SUCCESS
+PAY-1003,BKG-1005,EthanW,Taekwondo Sparring,140.00,2026-11-15,Credit Card,SUCCESS
