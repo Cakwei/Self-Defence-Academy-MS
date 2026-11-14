@@ -51,7 +51,7 @@ public class StatusBadgeRenderer extends DefaultTableCellRenderer {
         setText(text);
 
         String upper = text.toUpperCase();
-        if (upper.contains("AVAILABLE") || upper.contains("PAID")
+        if (upper.contains("AVAILABLE") || upper.contains("PAID") || upper.contains("SUCCESS")
                 || upper.contains("RESOLVED") || upper.equals("IN STOCK") || upper.equals("GOOD")) {
             currentBadgeBg = AVAILABLE_BG;
             currentBadgeFg = AVAILABLE_FG;

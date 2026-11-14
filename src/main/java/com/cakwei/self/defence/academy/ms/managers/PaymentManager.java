@@ -133,20 +133,50 @@ public class PaymentManager {
 
     public List<Payment> searchPayments(String studentUsername, String query) throws IOException {
         List<Payment> myPayments = getPaymentsByStudent(studentUsername);
-        if (query == null || query.isBlank()) {
-            return myPayments;
-        }
-        String q = query.trim().toLowerCase();
+        return filterPaymentsList(myPayments, query, null);
+    }
+
+    public List<Payment> searchAllPayments(String query, String statusFilter) throws IOException {
+        return filterPaymentsList(getAllPayments(), query, statusFilter);
+    }
+
+    private List<Payment> filterPaymentsList(List<Payment> source, String query, String statusFilter) {
+        String q = (query != null) ? query.trim().toLowerCase() : "";
+        String status = (statusFilter != null) ? statusFilter.trim() : "";
+        boolean filterByStatus = !status.isEmpty() && !status.equalsIgnoreCase("All") && !status.equalsIgnoreCase("All Statuses");
+
         List<Payment> results = new ArrayList<>();
-        for (Payment p : myPayments) {
-            if (p.getClassName().toLowerCase().contains(q)
-                    || p.getPaymentMethod().toLowerCase().contains(q)
-                    || p.getPaymentDate().toLowerCase().contains(q)
-                    || p.getPaymentId().toLowerCase().contains(q)) {
-                results.add(p);
+        for (Payment p : source) {
+            if (filterByStatus && !status.equalsIgnoreCase(p.getStatus())) {
+                continue;
             }
+            if (!q.isEmpty()) {
+                boolean matches = p.getPaymentId().toLowerCase().contains(q)
+                        || p.getBookingId().toLowerCase().contains(q)
+                        || p.getStudentUsername().toLowerCase().contains(q)
+                        || p.getClassName().toLowerCase().contains(q)
+                        || p.getPaymentMethod().toLowerCase().contains(q)
+                        || p.getPaymentDate().toLowerCase().contains(q);
+                if (!matches) {
+                    continue;
+                }
+            }
+            results.add(p);
         }
         return results;
+    }
+
+    public double calculateTotalAmount(List<Payment> payments) {
+        if (payments == null) {
+            return 0.0;
+        }
+        double total = 0.0;
+        for (Payment p : payments) {
+            if ("SUCCESS".equalsIgnoreCase(p.getStatus()) || "PAID".equalsIgnoreCase(p.getStatus())) {
+                total += p.getAmount();
+            }
+        }
+        return total;
     }
 
     public void savePayment(Payment payment) throws IOException {

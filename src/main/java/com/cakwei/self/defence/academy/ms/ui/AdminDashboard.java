@@ -18,8 +18,8 @@ public class AdminDashboard extends javax.swing.JPanel {
     public AdminDashboard() {
         initComponents();
         manageAdminBtn.setText("Manage Staff");
-        revenueReportBtn.setText("Manage Student");
-        staffReportBtn.setText("Revenue Report");
+        revenueReportBtn.setText("Manage Students");
+        staffReportBtn.setText("Payment Records");
         applyTheme();
         showContentPanel(new ManageStaffPanel());
     }
@@ -368,7 +368,7 @@ public class AdminDashboard extends javax.swing.JPanel {
 
     private void staffReportBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_staffReportBtnActionPerformed
         setActiveNav(staffReportBtn);
-        showContentPanel(new RevenueReportPanel());
+        showContentPanel(new AdminPaymentRecordsPanel());
     }//GEN-LAST:event_staffReportBtnActionPerformed
 
     private void manageAdminBtnMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_manageAdminBtnMouseClicked
