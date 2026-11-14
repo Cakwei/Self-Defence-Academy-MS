@@ -61,6 +61,7 @@ public class RevenueReportPanel extends javax.swing.JPanel {
         yearFilterComboBox.putClientProperty("FlatLaf.style", "arc: 8");
         monthFilterComboBox.putClientProperty("FlatLaf.style", "arc: 8");
         jTextField4.putClientProperty("FlatLaf.style", "arc: 8");
+        DojoTheme.styleSecondaryButton(refreshBtn);
         jScrollPane4.setBorder(javax.swing.BorderFactory.createLineBorder(DojoTheme.BORDER_COLOR, 1));
         jScrollPane4.getViewport().setBackground(DojoTheme.CARD_BG);
     }
@@ -81,6 +82,7 @@ public class RevenueReportPanel extends javax.swing.JPanel {
         monthFilterComboBox = new javax.swing.JComboBox<>();
         jTextField4 = new javax.swing.JTextField();
         jLabel8 = new javax.swing.JLabel();
+        refreshBtn = new javax.swing.JButton();
         jScrollPane4 = new javax.swing.JScrollPane();
         jTable4 = new javax.swing.JTable();
 
@@ -103,12 +105,17 @@ public class RevenueReportPanel extends javax.swing.JPanel {
         jLabel8.setForeground(new java.awt.Color(71, 85, 105));
         jLabel8.setText("Search:");
 
+        refreshBtn.setText("Refresh");
+        refreshBtn.addActionListener(this::refreshBtnActionPerformed);
+
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                .addContainerGap(269, Short.MAX_VALUE)
+                .addContainerGap()
+                .addComponent(refreshBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 168, Short.MAX_VALUE)
                 .addComponent(yearFilterComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(monthFilterComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -133,6 +140,7 @@ public class RevenueReportPanel extends javax.swing.JPanel {
                     .addComponent(summaryLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(0, 0, 0)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE, false)
+                    .addComponent(refreshBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jTextField4)
                     .addComponent(jLabel8)
                     .addComponent(monthFilterComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -485,6 +493,10 @@ public class RevenueReportPanel extends javax.swing.JPanel {
         return summaryLabel;
     }
 
+    private void refreshBtnActionPerformed(java.awt.event.ActionEvent evt) {
+        loadTableData();
+    }
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
@@ -493,6 +505,7 @@ public class RevenueReportPanel extends javax.swing.JPanel {
     private javax.swing.JTable jTable4;
     private javax.swing.JTextField jTextField4;
     private javax.swing.JComboBox<String> monthFilterComboBox;
+    private javax.swing.JButton refreshBtn;
     private javax.swing.JLabel summaryLabel;
     private javax.swing.JComboBox<String> yearFilterComboBox;
     // End of variables declaration//GEN-END:variables

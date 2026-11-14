@@ -47,6 +47,7 @@ public class ManageAdminPanel extends javax.swing.JPanel {
         jLabel7.setForeground(DojoTheme.TEXT_HEADLINE);
         jLabel8.setForeground(DojoTheme.TEXT_SUB);
         DojoTheme.stylePrimaryButton(addAdminBtn);
+        DojoTheme.styleSecondaryButton(refreshBtn);
         jScrollPane4.setBorder(javax.swing.BorderFactory.createLineBorder(DojoTheme.BORDER_COLOR, 1));
         jScrollPane4.getViewport().setBackground(DojoTheme.CARD_BG);
     }
@@ -65,6 +66,7 @@ public class ManageAdminPanel extends javax.swing.JPanel {
         jTextField4 = new javax.swing.JTextField();
         jLabel8 = new javax.swing.JLabel();
         addAdminBtn = new javax.swing.JButton();
+        refreshBtn = new javax.swing.JButton();
         jScrollPane4 = new javax.swing.JScrollPane();
         jTable4 = new javax.swing.JTable();
 
@@ -89,6 +91,9 @@ public class ManageAdminPanel extends javax.swing.JPanel {
         });
         addAdminBtn.addActionListener(this::addAdminBtnActionPerformed);
 
+        refreshBtn.setText("Refresh");
+        refreshBtn.addActionListener(this::refreshBtnActionPerformed);
+
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
@@ -98,6 +103,8 @@ public class ManageAdminPanel extends javax.swing.JPanel {
                 .addContainerGap(419, Short.MAX_VALUE))
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addComponent(addAdminBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 117, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(refreshBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(jLabel8)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -114,7 +121,9 @@ public class ManageAdminPanel extends javax.swing.JPanel {
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addComponent(jLabel7, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(0, 0, 0)
-                        .addComponent(addAdminBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(addAdminBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(refreshBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE))))
                 .addGap(0, 0, 0))
         );
 
@@ -185,6 +194,10 @@ public class ManageAdminPanel extends javax.swing.JPanel {
     private void addAdminBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_addAdminBtnActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_addAdminBtnActionPerformed
+
+    private void refreshBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_refreshBtnActionPerformed
+        loadTableData();
+    }//GEN-LAST:event_refreshBtnActionPerformed
 
     private void setupTable() {
         DojoTheme.styleTable(jTable4);
@@ -349,5 +362,6 @@ public class ManageAdminPanel extends javax.swing.JPanel {
     private javax.swing.JScrollPane jScrollPane4;
     private javax.swing.JTable jTable4;
     private javax.swing.JTextField jTextField4;
+    private javax.swing.JButton refreshBtn;
     // End of variables declaration//GEN-END:variables
 }

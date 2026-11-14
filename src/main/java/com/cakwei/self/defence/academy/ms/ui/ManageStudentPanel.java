@@ -44,6 +44,7 @@ public class ManageStudentPanel extends javax.swing.JPanel {
         headcountLabel.setForeground(DojoTheme.TEXT_MUTED);
         jLabel8.setForeground(DojoTheme.TEXT_SUB);
         DojoTheme.stylePrimaryButton(addStudentBtn);
+        DojoTheme.styleSecondaryButton(refreshBtn);
         jScrollPane4.setBorder(javax.swing.BorderFactory.createLineBorder(DojoTheme.BORDER_COLOR, 1));
         jScrollPane4.getViewport().setBackground(DojoTheme.CARD_BG);
     }
@@ -57,6 +58,7 @@ public class ManageStudentPanel extends javax.swing.JPanel {
         searchField = new javax.swing.JTextField();
         jLabel8 = new javax.swing.JLabel();
         addStudentBtn = new javax.swing.JButton();
+        refreshBtn = new javax.swing.JButton();
         headcountLabel = new javax.swing.JLabel();
         jScrollPane4 = new javax.swing.JScrollPane();
         studentTable = new javax.swing.JTable();
@@ -77,6 +79,9 @@ public class ManageStudentPanel extends javax.swing.JPanel {
         addStudentBtn.setText("+ Add Student");
         addStudentBtn.addActionListener(this::addStudentBtnActionPerformed);
 
+        refreshBtn.setText("Refresh");
+        refreshBtn.addActionListener(this::refreshBtnActionPerformed);
+
         headcountLabel.setFont(new java.awt.Font("Helvetica Neue", 0, 18)); // NOI18N
         headcountLabel.setForeground(new java.awt.Color(100, 116, 139));
         headcountLabel.setText("Total Students: 0");
@@ -90,7 +95,9 @@ public class ManageStudentPanel extends javax.swing.JPanel {
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                         .addComponent(addStudentBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 135, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 480, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(refreshBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 373, Short.MAX_VALUE)
                         .addComponent(jLabel8)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(searchField, javax.swing.GroupLayout.PREFERRED_SIZE, 180, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -111,6 +118,7 @@ public class ManageStudentPanel extends javax.swing.JPanel {
                 .addGap(12, 12, 12)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(addStudentBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(refreshBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel8)
                     .addComponent(searchField, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(15, Short.MAX_VALUE))
@@ -161,6 +169,10 @@ public class ManageStudentPanel extends javax.swing.JPanel {
     private void addStudentBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_addStudentBtnActionPerformed
         handleAddStudent();
     }//GEN-LAST:event_addStudentBtnActionPerformed
+
+    private void refreshBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_refreshBtnActionPerformed
+        loadTableData();
+    }//GEN-LAST:event_refreshBtnActionPerformed
 
     private void setupSearchFilter() {
         searchField.getDocument().addDocumentListener(new DocumentListener() {
@@ -360,6 +372,7 @@ public class ManageStudentPanel extends javax.swing.JPanel {
     private javax.swing.JLabel jLabel8;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane4;
+    private javax.swing.JButton refreshBtn;
     private javax.swing.JTextField searchField;
     private javax.swing.JTable studentTable;
     // End of variables declaration//GEN-END:variables
