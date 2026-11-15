@@ -58,6 +58,7 @@ public class StaffReportPanel extends javax.swing.JPanel {
         jLabel8.setForeground(DojoTheme.TEXT_SUB);
         DojoTheme.stylePrimaryButton(addStaffBtn);
         DojoTheme.styleSecondaryButton(refreshBtn);
+        DojoTheme.styleSecondaryButton(exportCsvBtn);
         jTextField4.putClientProperty("FlatLaf.style", "arc: 8");
         roleFilterComboBox.putClientProperty("FlatLaf.style", "arc: 8");
         jScrollPane4.setBorder(javax.swing.BorderFactory.createLineBorder(DojoTheme.BORDER_COLOR, 1));
@@ -79,6 +80,7 @@ public class StaffReportPanel extends javax.swing.JPanel {
         jLabel8 = new javax.swing.JLabel();
         addStaffBtn = new javax.swing.JButton();
         refreshBtn = new javax.swing.JButton();
+        exportCsvBtn = new javax.swing.JButton();
         roleFilterComboBox = new javax.swing.JComboBox<>();
         headcountLabel = new javax.swing.JLabel();
         jScrollPane4 = new javax.swing.JScrollPane();
@@ -108,6 +110,9 @@ public class StaffReportPanel extends javax.swing.JPanel {
         refreshBtn.setText("Refresh");
         refreshBtn.addActionListener(this::refreshBtnActionPerformed);
 
+        exportCsvBtn.setText("Export CSV");
+        exportCsvBtn.addActionListener(this::exportCsvBtnActionPerformed);
+
         roleFilterComboBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "All Roles", "ADMIN", "INSTRUCTOR", "FACILITIES_OFFICER" }));
 
         headcountLabel.setFont(new java.awt.Font("Helvetica Neue", 0, 14)); // NOI18N
@@ -125,7 +130,9 @@ public class StaffReportPanel extends javax.swing.JPanel {
                         .addComponent(addStaffBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 117, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addComponent(refreshBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 270, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(exportCsvBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 160, Short.MAX_VALUE)
                         .addComponent(roleFilterComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addComponent(jLabel8)
@@ -152,7 +159,8 @@ public class StaffReportPanel extends javax.swing.JPanel {
                         .addComponent(jLabel8)
                         .addComponent(roleFilterComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addComponent(addStaffBtn, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(refreshBtn, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(refreshBtn, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(exportCsvBtn, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(0, 0, 0))
         );
 
@@ -214,6 +222,10 @@ public class StaffReportPanel extends javax.swing.JPanel {
     private void refreshBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_refreshBtnActionPerformed
         loadTableData();
     }//GEN-LAST:event_refreshBtnActionPerformed
+
+    private void exportCsvBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_exportCsvBtnActionPerformed
+        com.cakwei.self.defence.academy.ms.utils.CsvExportUtil.exportTableToCsv(this, jTable4, "staff_report.csv");
+    }//GEN-LAST:event_exportCsvBtnActionPerformed
 
     private void setupSearchAndFilters() {
         roleFilterComboBox.setModel(new DefaultComboBoxModel<>(new String[]{
@@ -458,6 +470,7 @@ public class StaffReportPanel extends javax.swing.JPanel {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton addStaffBtn;
+    private javax.swing.JButton exportCsvBtn;
     private javax.swing.JLabel headcountLabel;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;

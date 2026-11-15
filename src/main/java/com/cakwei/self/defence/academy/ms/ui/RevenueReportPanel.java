@@ -62,6 +62,7 @@ public class RevenueReportPanel extends javax.swing.JPanel {
         monthFilterComboBox.putClientProperty("FlatLaf.style", "arc: 8");
         jTextField4.putClientProperty("FlatLaf.style", "arc: 8");
         DojoTheme.styleSecondaryButton(refreshBtn);
+        DojoTheme.styleSecondaryButton(exportCsvBtn);
         jScrollPane4.setBorder(javax.swing.BorderFactory.createLineBorder(DojoTheme.BORDER_COLOR, 1));
         jScrollPane4.getViewport().setBackground(DojoTheme.CARD_BG);
     }
@@ -83,6 +84,7 @@ public class RevenueReportPanel extends javax.swing.JPanel {
         jTextField4 = new javax.swing.JTextField();
         jLabel8 = new javax.swing.JLabel();
         refreshBtn = new javax.swing.JButton();
+        exportCsvBtn = new javax.swing.JButton();
         jScrollPane4 = new javax.swing.JScrollPane();
         jTable4 = new javax.swing.JTable();
 
@@ -108,6 +110,9 @@ public class RevenueReportPanel extends javax.swing.JPanel {
         refreshBtn.setText("Refresh");
         refreshBtn.addActionListener(this::refreshBtnActionPerformed);
 
+        exportCsvBtn.setText("Export CSV");
+        exportCsvBtn.addActionListener(this::exportCsvBtnActionPerformed);
+
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
@@ -115,7 +120,9 @@ public class RevenueReportPanel extends javax.swing.JPanel {
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(refreshBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 168, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(exportCsvBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 120, Short.MAX_VALUE)
                 .addComponent(yearFilterComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(monthFilterComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -141,6 +148,7 @@ public class RevenueReportPanel extends javax.swing.JPanel {
                 .addGap(0, 0, 0)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE, false)
                     .addComponent(refreshBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(exportCsvBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jTextField4)
                     .addComponent(jLabel8)
                     .addComponent(monthFilterComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -497,7 +505,12 @@ public class RevenueReportPanel extends javax.swing.JPanel {
         loadTableData();
     }
 
+    private void exportCsvBtnActionPerformed(java.awt.event.ActionEvent evt) {
+        com.cakwei.self.defence.academy.ms.utils.CsvExportUtil.exportTableToCsv(this, jTable4, "revenue_report.csv");
+    }
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton exportCsvBtn;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
     private javax.swing.JPanel jPanel1;

@@ -43,9 +43,13 @@ public class AdminPaymentRecordsPanel extends javax.swing.JPanel {
         searchLabel.setForeground(DojoTheme.TEXT_SUB);
         statusLabel.setForeground(DojoTheme.TEXT_SUB);
         DojoTheme.styleSecondaryButton(refreshBtn);
+        DojoTheme.styleSecondaryButton(viewReceiptBtn);
+        DojoTheme.styleSecondaryButton(exportCsvBtn);
         jScrollPane1.setBorder(javax.swing.BorderFactory.createLineBorder(DojoTheme.BORDER_COLOR, 1));
         jScrollPane1.getViewport().setBackground(DojoTheme.CARD_BG);
         searchField.putClientProperty("JTextField.placeholderText", "Search ID, student, class...");
+        fromDateField.putClientProperty("JTextField.placeholderText", "From (YYYY-MM-DD)");
+        toDateField.putClientProperty("JTextField.placeholderText", "To (YYYY-MM-DD)");
     }
 
     @SuppressWarnings("unchecked")
@@ -59,7 +63,11 @@ public class AdminPaymentRecordsPanel extends javax.swing.JPanel {
         statusFilterCombo = new javax.swing.JComboBox<>();
         searchLabel = new javax.swing.JLabel();
         searchField = new javax.swing.JTextField();
+        fromDateField = new javax.swing.JTextField();
+        toDateField = new javax.swing.JTextField();
         refreshBtn = new javax.swing.JButton();
+        viewReceiptBtn = new javax.swing.JButton();
+        exportCsvBtn = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
         paymentsTable = new javax.swing.JTable();
 
@@ -86,6 +94,12 @@ public class AdminPaymentRecordsPanel extends javax.swing.JPanel {
         refreshBtn.setText("Refresh");
         refreshBtn.addActionListener(this::refreshBtnActionPerformed);
 
+        viewReceiptBtn.setText("View Receipt");
+        viewReceiptBtn.addActionListener(this::viewReceiptBtnActionPerformed);
+
+        exportCsvBtn.setText("Export CSV");
+        exportCsvBtn.addActionListener(this::exportCsvBtnActionPerformed);
+
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
@@ -99,15 +113,23 @@ public class AdminPaymentRecordsPanel extends javax.swing.JPanel {
                         .addComponent(summaryLabel)
                         .addGap(0, 0, Short.MAX_VALUE))
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(refreshBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 280, Short.MAX_VALUE)
+                        .addComponent(refreshBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(viewReceiptBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(exportCsvBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(fromDateField, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(toDateField, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(10, 10, 10)
                         .addComponent(statusLabel)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(statusFilterCombo, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(18, 18, 18)
+                        .addComponent(statusFilterCombo, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(12, 12, 12)
                         .addComponent(searchLabel)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(searchField, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addComponent(searchField, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap())
         );
         jPanel1Layout.setVerticalGroup(
@@ -120,6 +142,10 @@ public class AdminPaymentRecordsPanel extends javax.swing.JPanel {
                 .addGap(12, 12, 12)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(refreshBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(viewReceiptBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(exportCsvBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(fromDateField, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(toDateField, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(statusLabel)
                     .addComponent(statusFilterCombo, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(searchLabel)
@@ -128,7 +154,9 @@ public class AdminPaymentRecordsPanel extends javax.swing.JPanel {
         );
 
         paymentsTable.setModel(new javax.swing.table.DefaultTableModel(
-            new Object [][] {},
+            new Object [][] {
+
+            },
             new String [] {
                 "Payment ID", "Booking ID", "Student", "Class Name", "Amount ($)", "Date", "Method", "Status"
             }
@@ -150,7 +178,7 @@ public class AdminPaymentRecordsPanel extends javax.swing.JPanel {
             .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 880, Short.MAX_VALUE)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 978, Short.MAX_VALUE)
                 .addContainerGap())
         );
         layout.setVerticalGroup(
@@ -158,7 +186,7 @@ public class AdminPaymentRecordsPanel extends javax.swing.JPanel {
             .addGroup(layout.createSequentialGroup()
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 346, Short.MAX_VALUE)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 340, Short.MAX_VALUE)
                 .addContainerGap())
         );
     }// </editor-fold>//GEN-END:initComponents
@@ -172,6 +200,30 @@ public class AdminPaymentRecordsPanel extends javax.swing.JPanel {
     private void refreshBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_refreshBtnActionPerformed
         loadTableData();
     }//GEN-LAST:event_refreshBtnActionPerformed
+
+    private void viewReceiptBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_viewReceiptBtnActionPerformed
+        int selectedRow = paymentsTable.getSelectedRow();
+        if (selectedRow < 0) {
+            JOptionPane.showMessageDialog(this, "Please select a payment record to view its receipt.", "Notice", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        int modelRow = paymentsTable.convertRowIndexToModel(selectedRow);
+        com.cakwei.self.defence.academy.ms.utils.ReceiptHelper.showReceiptDialog(
+                this,
+                String.valueOf(tableModel.getValueAt(modelRow, 0)),
+                String.valueOf(tableModel.getValueAt(modelRow, 1)),
+                String.valueOf(tableModel.getValueAt(modelRow, 2)),
+                String.valueOf(tableModel.getValueAt(modelRow, 3)),
+                String.valueOf(tableModel.getValueAt(modelRow, 4)),
+                String.valueOf(tableModel.getValueAt(modelRow, 5)),
+                String.valueOf(tableModel.getValueAt(modelRow, 6)),
+                String.valueOf(tableModel.getValueAt(modelRow, 7))
+        );
+    }//GEN-LAST:event_viewReceiptBtnActionPerformed
+
+    private void exportCsvBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_exportCsvBtnActionPerformed
+        com.cakwei.self.defence.academy.ms.utils.CsvExportUtil.exportTableToCsv(this, paymentsTable, "payment_records.csv");
+    }//GEN-LAST:event_exportCsvBtnActionPerformed
 
     private void setupTable() {
         DojoTheme.styleTable(paymentsTable);
@@ -213,6 +265,17 @@ public class AdminPaymentRecordsPanel extends javax.swing.JPanel {
                 loadTableData();
             }
         });
+
+        DocumentListener dateListener = new DocumentListener() {
+            @Override
+            public void insertUpdate(DocumentEvent e) { loadTableData(); }
+            @Override
+            public void removeUpdate(DocumentEvent e) { loadTableData(); }
+            @Override
+            public void changedUpdate(DocumentEvent e) { loadTableData(); }
+        };
+        fromDateField.getDocument().addDocumentListener(dateListener);
+        toDateField.getDocument().addDocumentListener(dateListener);
     }
 
     public void loadTableData() {
@@ -221,10 +284,21 @@ public class AdminPaymentRecordsPanel extends javax.swing.JPanel {
 
         String query = searchField != null ? searchField.getText() : "";
         String statusFilter = statusFilterCombo != null ? String.valueOf(statusFilterCombo.getSelectedItem()) : "All Statuses";
+        String fromDate = fromDateField != null ? fromDateField.getText().trim() : "";
+        String toDate = toDateField != null ? toDateField.getText().trim() : "";
 
         try {
             List<Payment> payments = paymentManager.searchAllPayments(query, statusFilter);
+            List<Payment> filtered = new java.util.ArrayList<>();
             for (Payment p : payments) {
+                String d = p.getPaymentDate() != null ? p.getPaymentDate().trim() : "";
+                if (!fromDate.isEmpty() && !d.isEmpty() && d.compareTo(fromDate) < 0) {
+                    continue;
+                }
+                if (!toDate.isEmpty() && !d.isEmpty() && d.compareTo(toDate) > 0) {
+                    continue;
+                }
+                filtered.add(p);
                 tableModel.addRow(new Object[]{
                     p.getPaymentId(),
                     p.getBookingId(),
@@ -236,10 +310,10 @@ public class AdminPaymentRecordsPanel extends javax.swing.JPanel {
                     p.getStatus()
                 });
             }
-            double totalCollected = paymentManager.calculateTotalAmount(payments);
+            double totalCollected = paymentManager.calculateTotalAmount(filtered);
             summaryLabel.setText(String.format(
                 "<html>Records: <b>%d</b> &nbsp;|&nbsp; Collected (SUCCESS): <b>$%.2f</b></html>",
-                payments.size(), totalCollected
+                filtered.size(), totalCollected
             ));
         } catch (IOException ex) {
             JOptionPane.showMessageDialog(this, "Failed to load payment records: " + ex.getMessage(), "File Error", JOptionPane.ERROR_MESSAGE);
@@ -251,6 +325,8 @@ public class AdminPaymentRecordsPanel extends javax.swing.JPanel {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton exportCsvBtn;
+    private javax.swing.JTextField fromDateField;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTable paymentsTable;
@@ -261,5 +337,7 @@ public class AdminPaymentRecordsPanel extends javax.swing.JPanel {
     private javax.swing.JLabel statusLabel;
     private javax.swing.JLabel summaryLabel;
     private javax.swing.JLabel titleLabel;
+    private javax.swing.JTextField toDateField;
+    private javax.swing.JButton viewReceiptBtn;
     // End of variables declaration//GEN-END:variables
 }

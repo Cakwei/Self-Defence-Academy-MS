@@ -6,13 +6,13 @@ import javax.swing.ListSelectionModel;
 import javax.swing.table.DefaultTableModel;
 import java.awt.Component;
 
-/** Small shared Swing helpers so the screens don't repeat the same code. */
+/** Small shared Swing helpers so the screens don't repeat the same code */
 public class UiUtil {
 
     private UiUtil() {
     }
 
-    /** A table model the user can't type into, which also sorts numbers properly. */
+    /** A table model the user can't type into, which also sorts numbers properly */
     public static DefaultTableModel readOnlyModel(String[] columns) {
         return new DefaultTableModel(columns, 0) {
             @Override
@@ -37,7 +37,7 @@ public class UiUtil {
         table.setRowHeight(24);
     }
 
-    /** ID (first column) of the selected row, or null if nothing is selected. Works with sorting. */
+    /** ID (first column) of the selected row, or null if nothing is selected. Works with sorting */
     public static String selectedId(JTable table) {
         int viewRow = table.getSelectedRow();
         if (viewRow < 0) {

@@ -52,7 +52,9 @@
               <Group type="102" alignment="1" attributes="0">
                   <EmptySpace max="-2" attributes="0"/>
                   <Component id="refreshBtn" min="-2" pref="95" max="-2" attributes="0"/>
-                  <EmptySpace pref="168" max="32767" attributes="0"/>
+                  <EmptySpace max="-2" attributes="0"/>
+                  <Component id="exportCsvBtn" min="-2" pref="110" max="-2" attributes="0"/>
+                  <EmptySpace pref="120" max="32767" attributes="0"/>
                   <Component id="yearFilterComboBox" min="-2" pref="110" max="-2" attributes="0"/>
                   <EmptySpace type="unrelated" max="-2" attributes="0"/>
                   <Component id="monthFilterComboBox" min="-2" pref="140" max="-2" attributes="0"/>
@@ -82,6 +84,7 @@
                   <EmptySpace min="0" pref="0" max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="3" max="-2" attributes="0">
                       <Component id="refreshBtn" alignment="3" min="-2" pref="33" max="-2" attributes="0"/>
+                      <Component id="exportCsvBtn" alignment="3" min="-2" pref="33" max="-2" attributes="0"/>
                       <Component id="jTextField4" alignment="3" max="32767" attributes="0"/>
                       <Component id="jLabel8" alignment="3" min="-2" max="-2" attributes="0"/>
                       <Component id="monthFilterComboBox" alignment="3" min="-2" max="-2" attributes="0"/>
@@ -169,6 +172,14 @@
           </Properties>
           <Events>
             <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="refreshBtnActionPerformed"/>
+          </Events>
+        </Component>
+        <Component class="javax.swing.JButton" name="exportCsvBtn">
+          <Properties>
+            <Property name="text" type="java.lang.String" value="Export CSV"/>
+          </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="exportCsvBtnActionPerformed"/>
           </Events>
         </Component>
       </SubComponents>

@@ -42,6 +42,7 @@ public class PaymentManager {
             if (!Files.exists(dbPath) || Files.size(dbPath) == 0) {
                 List<Payment> seeds = new ArrayList<>();
                 seeds.add(new Payment("PAY-1001", "BKG-1001", "AlexM", "Judo Fundamentals", 120.00, "2026-10-05", "Credit Card", "SUCCESS"));
+                seeds.add(new Payment("PAY-1002", "BKG-1004", "EthanW", "Judo Fundamentals", 120.00, "2026-11-05", "Cash", "SUCCESS"));
                 saveAllPayments(seeds);
             }
         } catch (IOException e) {

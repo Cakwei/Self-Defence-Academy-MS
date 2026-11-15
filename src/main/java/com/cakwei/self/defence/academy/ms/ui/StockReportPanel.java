@@ -57,6 +57,7 @@ public class StockReportPanel extends javax.swing.JPanel {
 
         DojoTheme.stylePrimaryButton(searchBtn);
         DojoTheme.styleSecondaryButton(showAllBtn);
+        DojoTheme.styleSecondaryButton(exportCsvBtn);
         searchField.putClientProperty("JTextField.placeholderText", "Filter by equipment ID, name, or category...");
     }
 
@@ -111,6 +112,7 @@ public class StockReportPanel extends javax.swing.JPanel {
         searchField = new javax.swing.JTextField();
         searchBtn = new javax.swing.JButton();
         showAllBtn = new javax.swing.JButton();
+        exportCsvBtn = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
         stockTable = new javax.swing.JTable();
         categoryScrollPane = new javax.swing.JScrollPane();
@@ -329,6 +331,9 @@ public class StockReportPanel extends javax.swing.JPanel {
         showAllBtn.setText("Show All");
         showAllBtn.addActionListener(this::showAllBtnActionPerformed);
 
+        exportCsvBtn.setText("Export CSV");
+        exportCsvBtn.addActionListener(this::exportCsvBtnActionPerformed);
+
         javax.swing.GroupLayout searchPanelLayout = new javax.swing.GroupLayout(searchPanel);
         searchPanel.setLayout(searchPanelLayout);
         searchPanelLayout.setHorizontalGroup(
@@ -342,6 +347,8 @@ public class StockReportPanel extends javax.swing.JPanel {
                 .addComponent(searchBtn)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(showAllBtn)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(exportCsvBtn)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         searchPanelLayout.setVerticalGroup(
@@ -352,7 +359,8 @@ public class StockReportPanel extends javax.swing.JPanel {
                     .addComponent(searchLabel)
                     .addComponent(searchField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(searchBtn)
-                    .addComponent(showAllBtn))
+                    .addComponent(showAllBtn)
+                    .addComponent(exportCsvBtn))
                 .addGap(10, 10, 10))
         );
 
@@ -441,7 +449,12 @@ public class StockReportPanel extends javax.swing.JPanel {
         showReport("");
     }//GEN-LAST:event_showAllBtnActionPerformed
 
+    private void exportCsvBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_exportCsvBtnActionPerformed
+        com.cakwei.self.defence.academy.ms.utils.CsvExportUtil.exportTableToCsv(this, stockTable, "stock_report.csv");
+    }//GEN-LAST:event_exportCsvBtnActionPerformed
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton exportCsvBtn;
     private javax.swing.JScrollPane categoryScrollPane;
     private javax.swing.JTable categoryTable;
     private javax.swing.JPanel headerPanel;

@@ -61,6 +61,8 @@ public class ManagePaymentPanel extends javax.swing.JPanel {
         historyTable.getColumnModel().getColumn(6).setCellRenderer(new StatusBadgeRenderer());
 
         DojoTheme.stylePrimaryButton(payBtn);
+        DojoTheme.styleSecondaryButton(refreshBtn);
+        DojoTheme.styleSecondaryButton(viewReceiptBtn);
 
         historySearchField.putClientProperty("JTextField.placeholderText", "Search history...");
     }
@@ -151,12 +153,14 @@ public class ManagePaymentPanel extends javax.swing.JPanel {
         pendingPanel = new javax.swing.JPanel();
         pendingTitleLabel = new javax.swing.JLabel();
         payBtn = new javax.swing.JButton();
+        refreshBtn = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
         pendingTable = new javax.swing.JTable();
         historyPanel = new javax.swing.JPanel();
         historyTitleLabel = new javax.swing.JLabel();
         historySearchLabel = new javax.swing.JLabel();
         historySearchField = new javax.swing.JTextField();
+        viewReceiptBtn = new javax.swing.JButton();
         jScrollPane2 = new javax.swing.JScrollPane();
         historyTable = new javax.swing.JTable();
 
@@ -194,6 +198,9 @@ public class ManagePaymentPanel extends javax.swing.JPanel {
         payBtn.setText("Pay for Selected Class");
         payBtn.addActionListener(this::payBtnActionPerformed);
 
+        refreshBtn.setText("Refresh");
+        refreshBtn.addActionListener(this::refreshBtnActionPerformed);
+
         pendingTable.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -223,6 +230,8 @@ public class ManagePaymentPanel extends javax.swing.JPanel {
                     .addGroup(pendingPanelLayout.createSequentialGroup()
                         .addComponent(pendingTitleLabel)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(refreshBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(payBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 210, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap())
         );
@@ -232,7 +241,8 @@ public class ManagePaymentPanel extends javax.swing.JPanel {
                 .addContainerGap()
                 .addGroup(pendingPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(pendingTitleLabel)
-                    .addComponent(payBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(payBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(refreshBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 145, Short.MAX_VALUE)
                 .addContainerGap())
@@ -244,6 +254,9 @@ public class ManagePaymentPanel extends javax.swing.JPanel {
         historyTitleLabel.setText("Payment History:");
 
         historySearchLabel.setText("Filter Records:");
+
+        viewReceiptBtn.setText("View Receipt");
+        viewReceiptBtn.addActionListener(this::viewReceiptBtnActionPerformed);
 
         historyTable.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -276,7 +289,9 @@ public class ManagePaymentPanel extends javax.swing.JPanel {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(historySearchLabel)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(historySearchField, javax.swing.GroupLayout.PREFERRED_SIZE, 180, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addComponent(historySearchField, javax.swing.GroupLayout.PREFERRED_SIZE, 180, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(viewReceiptBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap())
         );
         historyPanelLayout.setVerticalGroup(
@@ -286,7 +301,8 @@ public class ManagePaymentPanel extends javax.swing.JPanel {
                 .addGroup(historyPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(historyTitleLabel)
                     .addComponent(historySearchField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(historySearchLabel))
+                    .addComponent(historySearchLabel)
+                    .addComponent(viewReceiptBtn))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 150, Short.MAX_VALUE)
                 .addContainerGap())
@@ -315,6 +331,32 @@ public class ManagePaymentPanel extends javax.swing.JPanel {
                 .addContainerGap())
         );
     }// </editor-fold>//GEN-END:initComponents
+
+    private void refreshBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_refreshBtnActionPerformed
+        loadPendingBookings();
+        loadPaymentHistory();
+    }//GEN-LAST:event_refreshBtnActionPerformed
+
+    private void viewReceiptBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_viewReceiptBtnActionPerformed
+        int selectedRow = historyTable.getSelectedRow();
+        if (selectedRow < 0) {
+            JOptionPane.showMessageDialog(this, "Please select a payment record to view its receipt.", "Notice", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        int modelRow = historyTable.convertRowIndexToModel(selectedRow);
+        String studentName = Session.getInstance().getUsername();
+        com.cakwei.self.defence.academy.ms.utils.ReceiptHelper.showReceiptDialog(
+                this,
+                String.valueOf(historyModel.getValueAt(modelRow, 0)),
+                String.valueOf(historyModel.getValueAt(modelRow, 1)),
+                studentName,
+                String.valueOf(historyModel.getValueAt(modelRow, 2)),
+                String.valueOf(historyModel.getValueAt(modelRow, 3)),
+                String.valueOf(historyModel.getValueAt(modelRow, 4)),
+                String.valueOf(historyModel.getValueAt(modelRow, 5)),
+                String.valueOf(historyModel.getValueAt(modelRow, 6))
+        );
+    }//GEN-LAST:event_viewReceiptBtnActionPerformed
 
     private void payBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_payBtnActionPerformed
         int selectedRow = pendingTable.getSelectedRow();
@@ -385,6 +427,8 @@ public class ManagePaymentPanel extends javax.swing.JPanel {
     private javax.swing.JPanel pendingPanel;
     private javax.swing.JTable pendingTable;
     private javax.swing.JLabel pendingTitleLabel;
+    private javax.swing.JButton refreshBtn;
     private javax.swing.JLabel titleLabel;
+    private javax.swing.JButton viewReceiptBtn;
     // End of variables declaration//GEN-END:variables
 }
