@@ -7,7 +7,6 @@ package com.cakwei.self.defence.academy.ms.ui;
 import com.cakwei.self.defence.academy.ms.Session;
 
 import java.awt.BorderLayout;
-import java.awt.CardLayout;
 
 /**
  *
@@ -50,6 +49,8 @@ public class ManagerDashboard extends javax.swing.JPanel {
         manageAdminBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         staffReportBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         revenueReportBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        attendanceReportBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        stockReportBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
 
         setActiveNav(manageAdminBtn);
     }
@@ -61,7 +62,7 @@ public class ManagerDashboard extends javax.swing.JPanel {
     }
 
     private void setActiveNav(javax.swing.JButton activeBtn) {
-        javax.swing.JButton[] allBtns = {manageAdminBtn, staffReportBtn, revenueReportBtn};
+        javax.swing.JButton[] allBtns = {manageAdminBtn, staffReportBtn, revenueReportBtn, attendanceReportBtn, stockReportBtn};
         for (javax.swing.JButton b : allBtns) {
             if (b == activeBtn) {
                 b.setBackground(DojoTheme.SIDEBAR_ACTIVE);
@@ -101,6 +102,8 @@ public class ManagerDashboard extends javax.swing.JPanel {
         revenueReportBtn = new javax.swing.JButton();
         staffReportBtn = new javax.swing.JButton();
         manageAdminBtn = new javax.swing.JButton();
+        attendanceReportBtn = new javax.swing.JButton();
+        stockReportBtn = new javax.swing.JButton();
         jPanel3 = new javax.swing.JPanel();
         signOutBtn = new javax.swing.JButton();
         managerChangingPanel = new javax.swing.JPanel();
@@ -220,6 +223,22 @@ public class ManagerDashboard extends javax.swing.JPanel {
         });
         manageAdminBtn.addActionListener(this::manageAdminBtnActionPerformed);
 
+        attendanceReportBtn.setBackground(new java.awt.Color(30, 41, 59));
+        attendanceReportBtn.setFont(new java.awt.Font("Helvetica Neue", 0, 14)); // NOI18N
+        attendanceReportBtn.setForeground(new java.awt.Color(241, 245, 249));
+        attendanceReportBtn.setText("Attendance Report");
+        attendanceReportBtn.setBorder(null);
+        attendanceReportBtn.setOpaque(true);
+        attendanceReportBtn.addActionListener(this::attendanceReportBtnActionPerformed);
+
+        stockReportBtn.setBackground(new java.awt.Color(30, 41, 59));
+        stockReportBtn.setFont(new java.awt.Font("Helvetica Neue", 0, 14)); // NOI18N
+        stockReportBtn.setForeground(new java.awt.Color(241, 245, 249));
+        stockReportBtn.setText("Stock Report");
+        stockReportBtn.setBorder(null);
+        stockReportBtn.setOpaque(true);
+        stockReportBtn.addActionListener(this::stockReportBtnActionPerformed);
+
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
@@ -228,6 +247,8 @@ public class ManagerDashboard extends javax.swing.JPanel {
             .addComponent(manageAdminBtn, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addComponent(revenueReportBtn, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addComponent(staffReportBtn, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(attendanceReportBtn, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(stockReportBtn, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -239,6 +260,10 @@ public class ManagerDashboard extends javax.swing.JPanel {
                 .addComponent(revenueReportBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(0, 0, 0)
                 .addComponent(staffReportBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, 0)
+                .addComponent(attendanceReportBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, 0)
+                .addComponent(stockReportBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(0, 0, 0))
         );
 
@@ -413,10 +438,21 @@ public class ManagerDashboard extends javax.swing.JPanel {
     private void staffReportBtnMouseClicked(java.awt.event.MouseEvent evt) {                                            
         setActiveNav(staffReportBtn);
         showContentPanel(new StaffReportPanel());
-    }                                                                                      
+    }
+
+    private void attendanceReportBtnActionPerformed(java.awt.event.ActionEvent evt) {
+        setActiveNav(attendanceReportBtn);
+        showContentPanel(new AttendanceReportPanel());
+    }
+
+    private void stockReportBtnActionPerformed(java.awt.event.ActionEvent evt) {
+        setActiveNav(stockReportBtn);
+        showContentPanel(new StockReportPanel());
+    }
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton attendanceReportBtn;
     private javax.swing.JLabel headerIconLabel;
     private javax.swing.JLabel headerTitleLabel;
     private javax.swing.JLabel headerUserLabel;
@@ -428,6 +464,7 @@ public class ManagerDashboard extends javax.swing.JPanel {
     private javax.swing.JButton revenueReportBtn;
     private javax.swing.JButton signOutBtn;
     private javax.swing.JButton staffReportBtn;
+    private javax.swing.JButton stockReportBtn;
     private javax.swing.JPanel userHeaderPanel;
     // End of variables declaration//GEN-END:variables
 }

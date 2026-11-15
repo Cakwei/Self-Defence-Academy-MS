@@ -3,7 +3,6 @@ package com.cakwei.self.defence.academy.ms;
 import com.cakwei.self.defence.academy.ms.managers.UserManager;
 import java.io.IOException;
 import java.time.LocalDate;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -28,29 +27,6 @@ public class Manager extends User {
     public Admin addAdministrator(String username, String email, String password) throws IOException, IllegalArgumentException {
         User user = userManager.registerUser(username, email, password, Role.ADMIN);
         return (Admin) user;
-    }
-
-    public List<Admin> viewAdministrators() {
-        // TODO: Read from Users.txt and filter for users with Role.ADMIN
-        return new ArrayList<>();
-    }
-
-    // Searches administrators by matching username or email
-    public List<Admin> searchAdministrators(String query) {
-        // TODO: Filter viewAdministrators() by username or email containing query
-        return new ArrayList<>();
-    }
-
-    // Updates an existing administrator's details
-    public boolean updateAdministrator(String adminId, String newUsername, String newEmail) {
-        // TODO: Locate administrator by adminId in Users.txt and update fields
-        return false;
-    }
-
-    // Deletes an administrator by user ID
-    public boolean deleteAdministrator(String adminId) {
-        // TODO: Remove administrator record with matching adminId from Users.txt
-        return false;
     }
 
     // STAFF REPORT (Delegates to StaffReport)
