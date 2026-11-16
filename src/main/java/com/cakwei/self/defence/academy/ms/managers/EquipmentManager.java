@@ -108,7 +108,7 @@ public class EquipmentManager {
             return "Please choose a condition.";
         }
         if (name.contains(FileRecord.DELIMITER) || category.contains(FileRecord.DELIMITER)) {
-            return "Fields cannot contain the '|' character.";
+            return "Fields cannot contain the ',' character.";
         }
         try {
             int quantity = Integer.parseInt(quantityText.trim());

@@ -2,6 +2,7 @@ package com.cakwei.self.defence.academy.ms.ui;
 
 import com.cakwei.self.defence.academy.ms.ClassBooking;
 import com.cakwei.self.defence.academy.ms.InstructorRating;
+import com.cakwei.self.defence.academy.ms.Role;
 import com.cakwei.self.defence.academy.ms.Session;
 import com.cakwei.self.defence.academy.ms.managers.BookingManager;
 import com.cakwei.self.defence.academy.ms.managers.RatingManager;
@@ -12,9 +13,10 @@ import javax.swing.event.DocumentListener;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableRowSorter;
 import java.io.IOException;
-import java.util.HashSet;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Set;
+import java.util.Map;
 
 public class InstructorRatingPanel extends javax.swing.JPanel {
 
@@ -23,14 +25,31 @@ public class InstructorRatingPanel extends javax.swing.JPanel {
 
     private DefaultTableModel ratingsModel;
     private TableRowSorter<DefaultTableModel> ratingsSorter;
+    private final Map<String, List<ClassBooking>> instructorBookingsMap = new LinkedHashMap<>();
+    private final List<ClassBooking> currentInstructorBookings = new ArrayList<>();
+    private boolean isPopulatingOptions = false;
 
     public InstructorRatingPanel() {
         initComponents();
+        classComboBox.setEditable(false);
+        instructorComboBox.addActionListener(e -> {
+            if (!isPopulatingOptions) {
+                updateClassOptionsForSelectedInstructor();
+            }
+        });
         setupTableModels();
         applyTheme();
+        applyRoleMode();
         setupSearchFilter();
         populateInstructorOptions();
         loadRatingsTable();
+    }
+
+    private void applyRoleMode() {
+        if (Session.getInstance().getRole() == Role.INSTRUCTOR) {
+            formPanel.setVisible(false);
+            titleLabel.setText("My Ratings & Reviews");
+        }
     }
 
     private void applyTheme() {
@@ -53,6 +72,7 @@ public class InstructorRatingPanel extends javax.swing.JPanel {
 
         DojoTheme.styleTable(ratingsTable);
         DojoTheme.stylePrimaryButton(submitRatingBtn);
+        DojoTheme.styleSecondaryButton(refreshBtn);
 
         searchField.putClientProperty("JTextField.placeholderText", "Search ratings...");
     }
@@ -88,42 +108,69 @@ public class InstructorRatingPanel extends javax.swing.JPanel {
             username = "AlexM";
         }
 
+        isPopulatingOptions = true;
+        instructorBookingsMap.clear();
+        currentInstructorBookings.clear();
+        instructorComboBox.removeAllItems();
+        classComboBox.removeAllItems();
         try {
             List<ClassBooking> bookings = bookingManager.getBookingsByStudent(username);
-            Set<String> instructors = new HashSet<>();
-            Set<String> classes = new HashSet<>();
-
             for (ClassBooking cb : bookings) {
-                if (cb.getInstructorName() != null && !cb.getInstructorName().isBlank()) {
-                    instructors.add(cb.getInstructorName());
+                if ("CANCELLED".equalsIgnoreCase(cb.getStatus()) || !"PAID".equalsIgnoreCase(cb.getPaymentStatus())) {
+                    continue;
                 }
-                if (cb.getClassName() != null && !cb.getClassName().isBlank()) {
-                    classes.add(cb.getClassName());
+                String inst = cb.getInstructorName();
+                String cls = cb.getClassName();
+                if (inst != null && !inst.isBlank() && cls != null && !cls.isBlank()) {
+                    instructorBookingsMap
+                            .computeIfAbsent(inst.trim(), k -> new ArrayList<>())
+                            .add(cb);
                 }
             }
 
-            if (!instructors.isEmpty()) {
-                instructorComboBox.removeAllItems();
-                for (String inst : instructors) {
+            if (instructorBookingsMap.isEmpty()) {
+                submitRatingBtn.setEnabled(false);
+                submitRatingBtn.setToolTipText("You must have a paid, non-cancelled booking before submitting a rating.");
+            } else {
+                for (String inst : instructorBookingsMap.keySet()) {
                     instructorComboBox.addItem(inst);
                 }
-            }
-
-            if (!classes.isEmpty()) {
-                classComboBox.removeAllItems();
-                for (String cls : classes) {
-                    classComboBox.addItem(cls);
-                }
+                submitRatingBtn.setEnabled(true);
+                submitRatingBtn.setToolTipText(null);
             }
         } catch (IOException e) {
-            // Keep default combo options
+            submitRatingBtn.setEnabled(false);
+        } finally {
+            isPopulatingOptions = false;
+        }
+        updateClassOptionsForSelectedInstructor();
+    }
+
+    private void updateClassOptionsForSelectedInstructor() {
+        classComboBox.removeAllItems();
+        currentInstructorBookings.clear();
+        Object selectedInst = instructorComboBox.getSelectedItem();
+        if (selectedInst == null) {
+            return;
+        }
+        List<ClassBooking> bookings = instructorBookingsMap.get(selectedInst.toString());
+        if (bookings != null) {
+            for (ClassBooking cb : bookings) {
+                currentInstructorBookings.add(cb);
+                classComboBox.addItem(cb.getBookingId() + " - " + cb.getClassName()
+                        + " (" + cb.getScheduleDate() + " " + cb.getScheduleTime() + ")");
+            }
         }
     }
 
     public void loadRatingsTable() {
         ratingsModel.setRowCount(0);
         try {
-            List<InstructorRating> list = ratingManager.getAllRatings();
+            boolean isInstructor = Session.getInstance().getRole() == Role.INSTRUCTOR;
+            String currentUser = Session.getInstance().getUsername();
+            List<InstructorRating> list = (isInstructor && currentUser != null && !currentUser.isBlank())
+                    ? ratingManager.getRatingsForInstructor(currentUser)
+                    : ratingManager.getAllRatings();
             for (InstructorRating r : list) {
                 String stars = "★".repeat(Math.max(1, Math.min(5, r.getScore())));
                 ratingsModel.addRow(new Object[]{
@@ -137,10 +184,16 @@ public class InstructorRatingPanel extends javax.swing.JPanel {
                 });
             }
 
-            double janeAvg = ratingManager.getAverageScoreForInstructor("ProfJane");
-            double alanAvg = ratingManager.getAverageScoreForInstructor("DrAlan");
-            summaryLabel.setText(String.format("Average Ratings — ProfJane: %.1f ★ | DrAlan: %.1f ★ | Total Reviews: %d",
-                    janeAvg, alanAvg, list.size()));
+            if (isInstructor && currentUser != null && !currentUser.isBlank()) {
+                double myAvg = ratingManager.getAverageScoreForInstructor(currentUser);
+                summaryLabel.setText(String.format("My Average Rating (%s): %.1f ★ | Total Reviews: %d",
+                        currentUser, myAvg, list.size()));
+            } else {
+                double janeAvg = ratingManager.getAverageScoreForInstructor("ProfJane");
+                double alanAvg = ratingManager.getAverageScoreForInstructor("DrAlan");
+                summaryLabel.setText(String.format("Average Ratings — ProfJane: %.1f ★ | DrAlan: %.1f ★ | Total Reviews: %d",
+                        janeAvg, alanAvg, list.size()));
+            }
 
         } catch (IOException e) {
             JOptionPane.showMessageDialog(this, "Failed to load ratings: " + e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
@@ -166,6 +219,7 @@ public class InstructorRatingPanel extends javax.swing.JPanel {
         summaryLabel = new javax.swing.JLabel();
         searchLabel = new javax.swing.JLabel();
         searchField = new javax.swing.JTextField();
+        refreshBtn = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
         ratingsTable = new javax.swing.JTable();
 
@@ -269,6 +323,9 @@ public class InstructorRatingPanel extends javax.swing.JPanel {
 
         searchLabel.setText("Filter Ratings:");
 
+        refreshBtn.setText("Refresh");
+        refreshBtn.addActionListener(this::refreshBtnActionPerformed);
+
         ratingsTable.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -300,7 +357,9 @@ public class InstructorRatingPanel extends javax.swing.JPanel {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(searchLabel)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(searchField, javax.swing.GroupLayout.PREFERRED_SIZE, 180, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addComponent(searchField, javax.swing.GroupLayout.PREFERRED_SIZE, 180, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(refreshBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap())
         );
         ratingsPanelLayout.setVerticalGroup(
@@ -310,7 +369,8 @@ public class InstructorRatingPanel extends javax.swing.JPanel {
                 .addGroup(ratingsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(summaryLabel)
                     .addComponent(searchField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(searchLabel))
+                    .addComponent(searchLabel)
+                    .addComponent(refreshBtn))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 195, Short.MAX_VALUE)
                 .addContainerGap())
@@ -341,9 +401,18 @@ public class InstructorRatingPanel extends javax.swing.JPanel {
     }// </editor-fold>//GEN-END:initComponents
 
     private void submitRatingBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_submitRatingBtnActionPerformed
-        String instructor = (String) instructorComboBox.getSelectedItem();
-        Object classObj = classComboBox.getSelectedItem();
-        String className = (classObj != null) ? classObj.toString().trim() : "";
+        if (instructorBookingsMap.isEmpty() || currentInstructorBookings.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "You can only rate instructors and classes with a paid booking.", "Not Eligible", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        int classIndex = classComboBox.getSelectedIndex();
+        if (classIndex < 0 || classIndex >= currentInstructorBookings.size()) {
+            JOptionPane.showMessageDialog(this, "Please select an instructor and class session.", "Validation Error", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        ClassBooking selectedBooking = currentInstructorBookings.get(classIndex);
+
         String scoreSelection = (String) scoreComboBox.getSelectedItem();
         int score = 5;
         if (scoreSelection != null && scoreSelection.length() > 0) {
@@ -353,25 +422,26 @@ public class InstructorRatingPanel extends javax.swing.JPanel {
         }
         String feedback = feedbackField.getText().trim();
 
-        if (instructor == null || instructor.isBlank() || className.isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Please select an instructor and class.", "Validation Error", JOptionPane.WARNING_MESSAGE);
-            return;
-        }
-
         String username = Session.getInstance().getUsername();
         if (username == null || username.isBlank()) {
             username = "AlexM";
         }
 
         try {
-            ratingManager.addRating(username, instructor, className, score, feedback);
+            ratingManager.addRatingForBooking(username, selectedBooking.getBookingId(), score, feedback, bookingManager);
             JOptionPane.showMessageDialog(this, "Rating submitted successfully!", "Success", JOptionPane.INFORMATION_MESSAGE);
             feedbackField.setText("");
             loadRatingsTable();
+        } catch (IllegalStateException | IllegalArgumentException ex) {
+            JOptionPane.showMessageDialog(this, ex.getMessage(), "Validation Error", JOptionPane.WARNING_MESSAGE);
         } catch (Exception ex) {
             JOptionPane.showMessageDialog(this, "Failed to submit rating: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
         }
     }//GEN-LAST:event_submitRatingBtnActionPerformed
+
+    private void refreshBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_refreshBtnActionPerformed
+        loadRatingsTable();
+    }//GEN-LAST:event_refreshBtnActionPerformed
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JComboBox<String> classComboBox;
@@ -385,6 +455,7 @@ public class InstructorRatingPanel extends javax.swing.JPanel {
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JPanel ratingsPanel;
     private javax.swing.JTable ratingsTable;
+    private javax.swing.JButton refreshBtn;
     private javax.swing.JComboBox<String> scoreComboBox;
     private javax.swing.JLabel scoreLabel;
     private javax.swing.JButton submitRatingBtn;

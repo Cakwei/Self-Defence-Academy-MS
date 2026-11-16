@@ -46,7 +46,50 @@ public class FacilitiesOfficerDashboard extends javax.swing.JPanel {
         revenueReportBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         staffReportBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
 
+        initAlertBanner();
         setActiveNav(manageAdminBtn);
+    }
+
+    private javax.swing.JLabel alertBannerLabel;
+
+    private void initAlertBanner() {
+        alertBannerLabel = new javax.swing.JLabel();
+        alertBannerLabel.setFont(new java.awt.Font("Helvetica Neue", java.awt.Font.BOLD, 12));
+        alertBannerLabel.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 16, 0, 12));
+        jPanel3.setLayout(new java.awt.BorderLayout());
+        signOutBtn.setPreferredSize(new java.awt.Dimension(150, 64));
+        jPanel3.add(alertBannerLabel, java.awt.BorderLayout.WEST);
+        jPanel3.add(signOutBtn, java.awt.BorderLayout.EAST);
+        refreshAlertBanner();
+    }
+
+    private void refreshAlertBanner() {
+        if (alertBannerLabel == null) return;
+        try {
+            com.cakwei.self.defence.academy.ms.StockReport stock = new com.cakwei.self.defence.academy.ms.StockReport(
+                    new com.cakwei.self.defence.academy.ms.managers.EquipmentManager());
+            stock.generate();
+            int lowOrOut = stock.countByStatus(com.cakwei.self.defence.academy.ms.StockReport.LOW_STOCK)
+                    + stock.countByStatus(com.cakwei.self.defence.academy.ms.StockReport.OUT_OF_STOCK);
+
+            int openIssues = 0;
+            for (com.cakwei.self.defence.academy.ms.FacilityIssue issue
+                    : new com.cakwei.self.defence.academy.ms.managers.FacilityIssueManager().getAll()) {
+                if (!"RESOLVED".equalsIgnoreCase(issue.getStatus())) {
+                    openIssues++;
+                }
+            }
+
+            if (lowOrOut > 0 || openIssues > 0) {
+                alertBannerLabel.setForeground(new java.awt.Color(180, 83, 9));
+                alertBannerLabel.setText("Alerts: " + lowOrOut + " Low/Out-of-Stock Item(s)  |  " + openIssues + " Open Facility Issue(s)");
+            } else {
+                alertBannerLabel.setForeground(new java.awt.Color(21, 128, 61));
+                alertBannerLabel.setText("All equipment stocked and all facility issues resolved");
+            }
+        } catch (Exception ex) {
+            alertBannerLabel.setText("");
+        }
     }
 
     private void updateUserHeader() {
@@ -71,6 +114,7 @@ public class FacilitiesOfficerDashboard extends javax.swing.JPanel {
     }
 
     public void showContentPanel(javax.swing.JPanel panel) {
+        refreshAlertBanner();
         jPanel4.removeAll();
         jPanel4.setLayout(new java.awt.BorderLayout());
         jPanel4.add(panel, java.awt.BorderLayout.CENTER);

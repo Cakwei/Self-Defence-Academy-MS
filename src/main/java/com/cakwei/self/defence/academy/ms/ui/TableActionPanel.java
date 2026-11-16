@@ -15,6 +15,10 @@ public class TableActionPanel extends JPanel {
     private final JButton deleteBtn = new JButton("Delete");
 
     public TableActionPanel() {
+        this(true, true);
+    }
+
+    public TableActionPanel(boolean showEdit, boolean showDelete) {
         setLayout(new FlowLayout(FlowLayout.CENTER, 6, 4));
         setOpaque(true);
         setBackground(Color.WHITE);
@@ -22,8 +26,12 @@ public class TableActionPanel extends JPanel {
         styleButton(editBtn, new Color(37, 99, 235), Color.WHITE, new Dimension(68, 26));
         styleButton(deleteBtn, new Color(220, 38, 38), Color.WHITE, new Dimension(72, 26));
 
-        add(editBtn);
-        add(deleteBtn);
+        if (showEdit) {
+            add(editBtn);
+        }
+        if (showDelete) {
+            add(deleteBtn);
+        }
     }
 
     private void styleButton(JButton btn, Color bg, Color fg, Dimension size) {

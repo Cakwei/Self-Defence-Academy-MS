@@ -217,11 +217,11 @@ public class RevenueReportPanel extends javax.swing.JPanel {
         DojoTheme.styleTable(jTable4);
         jTable4.setRowHeight(38);
 
-        String[] columnNames = {"Registration ID", "Student Name", "Class Name", "Fee ($)", "Date", "Action"};
+        String[] columnNames = {"Registration ID", "Student Name", "Class Name", "Fee ($)", "Date"};
         tableModel = new DefaultTableModel(columnNames, 0) {
             @Override
             public boolean isCellEditable(int row, int column) {
-                return column == 5; // Only the Action column is editable/clickable
+                return false;
             }
 
             @Override
@@ -233,24 +233,6 @@ public class RevenueReportPanel extends javax.swing.JPanel {
 
         rowSorter = new TableRowSorter<>(tableModel);
         jTable4.setRowSorter(rowSorter);
-
-        int actionCol = 5;
-        jTable4.getColumnModel().getColumn(actionCol).setMinWidth(160);
-        jTable4.getColumnModel().getColumn(actionCol).setMaxWidth(180);
-        jTable4.getColumnModel().getColumn(actionCol).setPreferredWidth(170);
-
-        jTable4.getColumnModel().getColumn(actionCol).setCellRenderer(new TableActionRenderer());
-        jTable4.getColumnModel().getColumn(actionCol).setCellEditor(new TableActionEditor(new TableActionCallback() {
-            @Override
-            public void onEdit(int row) {
-                handleEditRow(row);
-            }
-
-            @Override
-            public void onDelete(int row) {
-                handleDeleteRow(row);
-            }
-        }));
     }
 
     private void setupSearchAndFilters() {
@@ -305,8 +287,7 @@ public class RevenueReportPanel extends javax.swing.JPanel {
                 r.getStudentName(),
                 r.getClassName(),
                 String.format(Locale.US, "%.2f", r.getFee()),
-                r.getDate(),
-                ""
+                r.getDate()
             });
         }
         populateYearFilter(records);
@@ -417,68 +398,6 @@ public class RevenueReportPanel extends javax.swing.JPanel {
             period, rowCount, sum
         );
         summaryLabel.setText(summary);
-    }
-
-    private void handleEditRow(int viewRow) {
-        if (viewRow < 0) {
-            return;
-        }
-        int modelRow = jTable4.convertRowIndexToModel(viewRow);
-
-        String regId = String.valueOf(tableModel.getValueAt(modelRow, 0));
-        String currentStudent = String.valueOf(tableModel.getValueAt(modelRow, 1));
-        String currentClass = String.valueOf(tableModel.getValueAt(modelRow, 2));
-        String currentFee = String.valueOf(tableModel.getValueAt(modelRow, 3));
-        String currentDate = String.valueOf(tableModel.getValueAt(modelRow, 4));
-
-        Frame parentFrame = (Frame) SwingUtilities.getWindowAncestor(this);
-        EditRevenueReport editRevenueReport = new EditRevenueReport(parentFrame, true);
-        editRevenueReport.setRegistrationId(regId);
-        editRevenueReport.studentInput.setText(currentStudent);
-        editRevenueReport.classInput.setText(currentClass);
-        editRevenueReport.feeInput.setText(currentFee);
-        editRevenueReport.dateInput.setText(currentDate);
-        editRevenueReport.setLocationRelativeTo(this);
-        editRevenueReport.setSize(new Dimension(300, 350));
-        editRevenueReport.setVisible(true);
-
-        if (editRevenueReport.isSaved()) {
-            loadTableData();
-        }
-    }
-
-    private void handleDeleteRow(int viewRow) {
-        if (viewRow < 0) {
-            return;
-        }
-        int modelRow = jTable4.convertRowIndexToModel(viewRow);
-
-        String regId = String.valueOf(tableModel.getValueAt(modelRow, 0));
-        String studentName = String.valueOf(tableModel.getValueAt(modelRow, 1));
-        String className = String.valueOf(tableModel.getValueAt(modelRow, 2));
-
-        int confirm = JOptionPane.showConfirmDialog(
-            this,
-            "Are you sure you want to delete this record?\n\nRegistration: " + regId + "\nStudent: " + studentName + "\nClass: " + className,
-            "Confirm Delete",
-            JOptionPane.YES_NO_OPTION,
-            JOptionPane.WARNING_MESSAGE
-        );
-
-        if (confirm == JOptionPane.YES_OPTION) {
-            try {
-                boolean success = revenueReportService.deleteRecord(regId);
-                if (success) {
-                    tableModel.removeRow(modelRow);
-                    updateSummary();
-                    JOptionPane.showMessageDialog(this, "Record deleted successfully!", "Deleted", JOptionPane.INFORMATION_MESSAGE);
-                } else {
-                    JOptionPane.showMessageDialog(this, "Record with ID " + regId + " was not found.", "Error", JOptionPane.ERROR_MESSAGE);
-                }
-            } catch (IOException ex) {
-                JOptionPane.showMessageDialog(this, "Failed to delete record: " + ex.getMessage(), "File Error", JOptionPane.ERROR_MESSAGE);
-            }
-        }
     }
 
     public JTable getTable() {

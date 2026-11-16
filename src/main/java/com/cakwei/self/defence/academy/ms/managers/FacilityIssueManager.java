@@ -76,7 +76,7 @@ public class FacilityIssueManager {
         }
         String cleanRemarks = remarks == null ? "" : remarks.trim();
         if (cleanRemarks.contains(FileRecord.DELIMITER)) {
-            throw new IllegalArgumentException("Remarks cannot contain the '|' character.");
+            throw new IllegalArgumentException("Remarks cannot contain the ',' character.");
         }
         if (newStatus.equals(FacilityIssue.RESOLVED) && cleanRemarks.isEmpty()) {
             throw new IllegalArgumentException("Please add a remark explaining how the issue was resolved.");
@@ -145,7 +145,7 @@ public class FacilityIssueManager {
             throw new IllegalArgumentException(fieldName + " cannot be empty.");
         }
         if (value.contains(FileRecord.DELIMITER)) {
-            throw new IllegalArgumentException(fieldName + " cannot contain the '|' character.");
+            throw new IllegalArgumentException(fieldName + " cannot contain the ',' character.");
         }
     }
 

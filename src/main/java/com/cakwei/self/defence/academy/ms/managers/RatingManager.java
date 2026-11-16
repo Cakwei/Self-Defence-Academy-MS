@@ -1,5 +1,6 @@
 package com.cakwei.self.defence.academy.ms.managers;
 
+import com.cakwei.self.defence.academy.ms.ClassBooking;
 import com.cakwei.self.defence.academy.ms.InstructorRating;
 
 import java.io.IOException;
@@ -13,7 +14,7 @@ import java.util.List;
 public class RatingManager {
 
     public static final Path DEFAULT_DB_PATH = Path.of("src/main/java/com/cakwei/self/defence/academy/ms/db/Ratings.txt");
-    private static final String CSV_HEADER = "ratingId,studentUsername,instructorName,className,score,feedback,ratingDate";
+    private static final String CSV_HEADER = "ratingId,studentUsername,instructorName,className,score,feedback,ratingDate,bookingId";
 
     private final Path dbPath;
 
@@ -37,8 +38,8 @@ public class RatingManager {
             }
             if (!Files.exists(dbPath) || Files.size(dbPath) == 0) {
                 List<InstructorRating> seeds = new ArrayList<>();
-                seeds.add(new InstructorRating("RAT-1001", "AlexM", "ProfJane", "Judo Fundamentals", 5, "Excellent technique and very patient!", "2026-10-06"));
-                seeds.add(new InstructorRating("RAT-1002", "LiamK", "DrAlan", "Karate Advanced Kata", 4, "Challenging workout; great corrections on stances.", "2026-10-15"));
+                seeds.add(new InstructorRating("RAT-1001", "AlexM", "ProfJane", "Judo Fundamentals", 5, "Excellent technique and very patient!", "2026-10-06", "BKG-1001"));
+                seeds.add(new InstructorRating("RAT-1002", "LiamK", "DrAlan", "Karate Advanced Kata", 4, "Challenging workout; great corrections on stances.", "2026-10-15", ""));
                 saveAllRatings(seeds);
             }
         } catch (IOException e) {
@@ -103,6 +104,122 @@ public class RatingManager {
         return result;
     }
 
+    public boolean hasRatedBooking(String bookingId) throws IOException {
+        if (bookingId == null || bookingId.isBlank()) {
+            return false;
+        }
+        String target = bookingId.trim();
+        for (InstructorRating r : getAllRatings()) {
+            if (target.equalsIgnoreCase(r.getBookingId())) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public InstructorRating addRatingForBooking(String studentUsername, String bookingId,
+                                                int score, String feedback, BookingManager bookingManager) throws IOException {
+        if (studentUsername == null || studentUsername.isBlank()) {
+            throw new IllegalArgumentException("Student username cannot be empty.");
+        }
+        if (bookingId == null || bookingId.isBlank()) {
+            throw new IllegalArgumentException("Booking ID cannot be empty.");
+        }
+        if (bookingManager == null) {
+            throw new IllegalArgumentException("BookingManager cannot be null.");
+        }
+        if (score < 1 || score > 5) {
+            throw new IllegalArgumentException("Rating score must be between 1 and 5.");
+        }
+
+        ClassBooking matched = null;
+        for (ClassBooking cb : bookingManager.getBookingsByStudent(studentUsername.trim())) {
+            if (bookingId.trim().equalsIgnoreCase(cb.getBookingId())) {
+                matched = cb;
+                break;
+            }
+        }
+        if (matched == null || "CANCELLED".equalsIgnoreCase(matched.getStatus())) {
+            throw new IllegalStateException("You can only rate classes you have an active booking for.");
+        }
+        if (!"PAID".equalsIgnoreCase(matched.getPaymentStatus())) {
+            throw new IllegalStateException("You can only rate classes after completing payment for this booking (" + matched.getBookingId() + ").");
+        }
+        if (hasRatedBooking(matched.getBookingId())) {
+            throw new IllegalStateException("You have already submitted a rating for this booking (" + matched.getBookingId() + ").");
+        }
+
+        long count = getAllRatings().size() + 1001;
+        String ratingId = "RAT-" + count;
+        String today = LocalDate.now().toString();
+
+        InstructorRating rating = new InstructorRating(
+                ratingId,
+                studentUsername.trim(),
+                matched.getInstructorName().trim(),
+                matched.getClassName().trim(),
+                score,
+                feedback,
+                today,
+                matched.getBookingId().trim()
+        );
+
+        saveRating(rating);
+        return rating;
+    }
+
+    public boolean hasRated(String studentUsername, String instructorName, String className) throws IOException {
+        if (studentUsername == null || instructorName == null || className == null) {
+            return false;
+        }
+        String student = studentUsername.trim();
+        String instructor = instructorName.trim();
+        String cls = className.trim();
+        for (InstructorRating r : getAllRatings()) {
+            if (student.equalsIgnoreCase(r.getStudentUsername())
+                    && instructor.equalsIgnoreCase(r.getInstructorName())
+                    && cls.equalsIgnoreCase(r.getClassName())) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public boolean hasRegisteredBooking(String studentUsername, String instructorName, String className,
+                                        BookingManager bookingManager) throws IOException {
+        if (studentUsername == null || instructorName == null || className == null || bookingManager == null) {
+            return false;
+        }
+        String instructor = instructorName.trim();
+        String cls = className.trim();
+        for (ClassBooking cb : bookingManager.getBookingsByStudent(studentUsername.trim())) {
+            if (!"CANCELLED".equalsIgnoreCase(cb.getStatus())
+                    && "PAID".equalsIgnoreCase(cb.getPaymentStatus())
+                    && instructor.equalsIgnoreCase(cb.getInstructorName())
+                    && cls.equalsIgnoreCase(cb.getClassName())) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public InstructorRating addRating(String studentUsername, String instructorName, String className,
+                                     int score, String feedback, BookingManager bookingManager) throws IOException {
+        if (studentUsername == null || studentUsername.isBlank()) {
+            throw new IllegalArgumentException("Student username cannot be empty.");
+        }
+        if (instructorName == null || instructorName.isBlank()) {
+            throw new IllegalArgumentException("Instructor name cannot be empty.");
+        }
+        if (className == null || className.isBlank()) {
+            throw new IllegalArgumentException("Class name cannot be empty.");
+        }
+        if (bookingManager != null && !hasRegisteredBooking(studentUsername, instructorName, className, bookingManager)) {
+            throw new IllegalStateException("You can only rate instructors and classes you have registered for.");
+        }
+        return addRating(studentUsername, instructorName, className, score, feedback);
+    }
+
     public InstructorRating addRating(String studentUsername, String instructorName, String className,
                                      int score, String feedback) throws IOException {
         if (studentUsername == null || studentUsername.isBlank()) {
@@ -116,6 +233,9 @@ public class RatingManager {
         }
         if (score < 1 || score > 5) {
             throw new IllegalArgumentException("Rating score must be between 1 and 5.");
+        }
+        if (hasRated(studentUsername, instructorName, className)) {
+            throw new IllegalStateException("You have already submitted a rating for this instructor and class.");
         }
 
         long count = getAllRatings().size() + 1001;

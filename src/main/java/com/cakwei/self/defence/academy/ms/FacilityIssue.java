@@ -2,7 +2,7 @@ package com.cakwei.self.defence.academy.ms;
 
 /**
  * A facility problem reported by an instructor, stored in FacilityIssues.txt.
- * File format: IssueID|ReportedBy|Location|Description|DateReported|Status|Remarks
+ * File format: IssueID,ReportedBy,Location,Description,DateReported,Status,Remarks
  */
 public class FacilityIssue implements FileRecord {
 
@@ -32,8 +32,8 @@ public class FacilityIssue implements FileRecord {
 
     /** Rebuilds a FacilityIssue from one line of the file. Returns null if the line is broken. */
     public static FacilityIssue fromFileString(String line) {
-        String[] parts = line.split("\\|", -1);
-        if (parts.length < 6) {
+        String[] parts = line.split(java.util.regex.Pattern.quote(DELIMITER), -1);
+        if (parts.length < 6 || "issueId".equalsIgnoreCase(parts[0].trim())) {
             return null;
         }
         String remarks = parts.length >= 7 ? parts[6].trim() : "";
@@ -52,7 +52,7 @@ public class FacilityIssue implements FileRecord {
                 dateReported, status, remarks);
     }
 
-    /** True if the keyword appears in any text field (case-insensitive). */
+    /** True if the keyword appears in any text field (case-insensitive) */
     public boolean matches(String keyword) {
         String k = keyword.toLowerCase().trim();
         return issueId.toLowerCase().contains(k)

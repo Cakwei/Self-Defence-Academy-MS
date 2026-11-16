@@ -53,8 +53,6 @@
                   <EmptySpace max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="0" attributes="0">
                       <Group type="102" alignment="1" attributes="0">
-                          <Component id="addStaffBtn" min="-2" pref="117" max="-2" attributes="0"/>
-                          <EmptySpace type="unrelated" max="-2" attributes="0"/>
                           <Component id="refreshBtn" min="-2" pref="95" max="-2" attributes="0"/>
                           <EmptySpace max="-2" attributes="0"/>
                           <Component id="exportCsvBtn" min="-2" pref="110" max="-2" attributes="0"/>
@@ -91,7 +89,6 @@
                           <Component id="jLabel8" alignment="3" min="-2" max="-2" attributes="0"/>
                           <Component id="roleFilterComboBox" alignment="3" min="-2" max="-2" attributes="0"/>
                       </Group>
-                      <Component id="addStaffBtn" alignment="1" min="-2" pref="36" max="-2" attributes="0"/>
                       <Component id="refreshBtn" alignment="1" min="-2" pref="36" max="-2" attributes="0"/>
                       <Component id="exportCsvBtn" alignment="1" min="-2" pref="36" max="-2" attributes="0"/>
                   </Group>
@@ -121,21 +118,6 @@
             </Property>
             <Property name="text" type="java.lang.String" value="Search Staff:"/>
           </Properties>
-        </Component>
-        <Component class="javax.swing.JButton" name="addStaffBtn">
-          <Properties>
-            <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-              <Color blue="3b" green="29" red="1e" type="rgb"/>
-            </Property>
-            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-              <Color blue="ff" green="ff" red="ff" type="rgb"/>
-            </Property>
-            <Property name="text" type="java.lang.String" value="+ Add Staff"/>
-          </Properties>
-          <Events>
-            <EventHandler event="mouseClicked" listener="java.awt.event.MouseListener" parameters="java.awt.event.MouseEvent" handler="addStaffBtnMouseClicked"/>
-            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="addStaffBtnActionPerformed"/>
-          </Events>
         </Component>
         <Component class="javax.swing.JButton" name="refreshBtn">
           <Properties>

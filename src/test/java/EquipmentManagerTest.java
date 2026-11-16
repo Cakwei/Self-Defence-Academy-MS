@@ -69,7 +69,7 @@ public class EquipmentManagerTest {
         assertNotNull(EquipmentManager.validate("Mat", "", "5", "Good"));
         assertNotNull(EquipmentManager.validate("Mat", "Mats", "-1", "Good"));
         assertNotNull(EquipmentManager.validate("Mat", "Mats", "abc", "Good"));
-        assertNotNull(EquipmentManager.validate("Mat|1", "Mats", "2", "Good"));
+        assertNotNull(EquipmentManager.validate("Mat,1", "Mats", "2", "Good"));
         assertNull(EquipmentManager.validate("Tatami Mat", "Mats", "0", "Good"));
     }
 }

@@ -168,7 +168,6 @@ public class LoginPage extends javax.swing.JPanel {
     }
 
     private void formComponentShown(java.awt.event.ComponentEvent evt) {//GEN-FIRST:event_formComponentShown
-        // TODO add your handling code here:
         usernameInput.setText("");
         passwordInput.setText("");
     }//GEN-LAST:event_formComponentShown

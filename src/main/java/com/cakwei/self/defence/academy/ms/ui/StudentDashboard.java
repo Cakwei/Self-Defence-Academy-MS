@@ -5,8 +5,6 @@
 package com.cakwei.self.defence.academy.ms.ui;
 
 import com.cakwei.self.defence.academy.ms.Session;
-import java.awt.CardLayout;
-import java.awt.Dimension;
 
 /**
  *
@@ -56,7 +54,48 @@ public class StudentDashboard extends javax.swing.JPanel {
         revenueReportBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         staffReportBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
 
+        initUnpaidAlertBanner();
         setActiveNav(manageAdminBtn);
+    }
+
+    private javax.swing.JLabel unpaidAlertLabel;
+
+    private void initUnpaidAlertBanner() {
+        unpaidAlertLabel = new javax.swing.JLabel();
+        unpaidAlertLabel.setFont(new java.awt.Font("Helvetica Neue", java.awt.Font.BOLD, 12));
+        unpaidAlertLabel.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 16, 0, 12));
+        jPanel3.setLayout(new java.awt.BorderLayout());
+        signOutBtn.setPreferredSize(new java.awt.Dimension(150, 64));
+        jPanel3.add(unpaidAlertLabel, java.awt.BorderLayout.WEST);
+        jPanel3.add(signOutBtn, java.awt.BorderLayout.EAST);
+        refreshUnpaidAlertBanner();
+    }
+
+    private void refreshUnpaidAlertBanner() {
+        if (unpaidAlertLabel == null) return;
+        try {
+            String username = Session.getInstance().getUsername();
+            if (username == null || username.isBlank()) {
+                unpaidAlertLabel.setText("");
+                return;
+            }
+            int unpaid = 0;
+            for (com.cakwei.self.defence.academy.ms.ClassBooking b
+                    : new com.cakwei.self.defence.academy.ms.managers.BookingManager().getBookingsByStudent(username)) {
+                if (!"CANCELLED".equalsIgnoreCase(b.getStatus()) && !"PAID".equalsIgnoreCase(b.getPaymentStatus())) {
+                    unpaid++;
+                }
+            }
+            if (unpaid > 0) {
+                unpaidAlertLabel.setForeground(new java.awt.Color(180, 83, 9));
+                unpaidAlertLabel.setText("Reminder: You have " + unpaid + " unpaid booking(s) — visit Manage Payments");
+            } else {
+                unpaidAlertLabel.setForeground(new java.awt.Color(21, 128, 61));
+                unpaidAlertLabel.setText("All active class bookings are paid");
+            }
+        } catch (Exception ex) {
+            unpaidAlertLabel.setText("");
+        }
     }
 
     private void updateUserHeader() {
@@ -95,6 +134,7 @@ public class StudentDashboard extends javax.swing.JPanel {
     }
 
     public void showContentPanel(javax.swing.JPanel panel) {
+        refreshUnpaidAlertBanner();
         jPanel4.removeAll();
         jPanel4.setLayout(new java.awt.BorderLayout());
         jPanel4.add(panel, java.awt.BorderLayout.CENTER);

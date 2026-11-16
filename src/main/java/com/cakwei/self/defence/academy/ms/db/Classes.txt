@@ -5,3 +5,4 @@ CLS-1003,Taekwondo Sparring,Taekwondo,ProfJane,2026-11-18,09:00 - 10:30,140.00,1
 CLS-1004,MMA Ground & Pound,MMA,DrAlan,2026-11-20,16:00 - 17:30,180.00,12,AVAILABLE
 CLS-1005,Boxing Basics & Footwork,Boxing,ProfJane,2026-11-22,11:00 - 12:30,110.00,25,AVAILABLE
 CLS-1006,Self-Defence Street Awareness,Self-Defence,DrAlan,2026-11-25,15:00 - 16:30,130.00,20,AVAILABLE
+CLS-8007,TestClass,TestDiscipline,ProfJane,2026-11-24,11:30 - 12:30,120.00,20,CANCELLED

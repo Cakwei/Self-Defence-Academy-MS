@@ -187,6 +187,8 @@ public class ReportTest {
         RevenueReportPanel panel = new RevenueReportPanel();
         assertNotNull(panel);
         assertTrue(panel.getTable().getRowCount() > 0, "Revenue table should load records from DB");
+        assertEquals(5, panel.getTable().getColumnCount(), "Revenue report should only have view columns (no Action column)");
+        assertFalse(panel.getTable().isCellEditable(0, 0));
         assertNotNull(panel.getYearFilterComboBox());
         assertNotNull(panel.getMonthFilterComboBox());
         assertNotNull(panel.getSummaryLabel());
@@ -226,7 +228,8 @@ public class ReportTest {
         StaffReportPanel panel = new StaffReportPanel();
         assertNotNull(panel);
         assertTrue(panel.getTable().getRowCount() > 0, "Staff table should not be empty on load");
-        assertEquals("+ Add Staff", panel.getAddStaffBtn().getText());
+        assertEquals(5, panel.getTable().getColumnCount(), "Staff report should only have view columns (no Action column)");
+        assertFalse(panel.getTable().isCellEditable(0, 0));
         assertEquals("All Roles", panel.getRoleFilterComboBox().getSelectedItem());
 
         // Test filtering by role

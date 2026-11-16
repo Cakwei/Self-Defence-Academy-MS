@@ -2,7 +2,7 @@ package com.cakwei.self.defence.academy.ms;
 
 /**
  * One piece of martial arts equipment stored in Equipment.txt.
- * File format: ID|Name|Category|Quantity|Condition|LastUpdated
+ * File format: ID,Name,Category,Quantity,Condition,LastUpdated
  */
 public class Equipment implements FileRecord {
 
@@ -23,9 +23,9 @@ public class Equipment implements FileRecord {
         this.lastUpdated = lastUpdated;
     }
 
-    /** Rebuilds an Equipment object from one line of the file. Returns null if the line is broken. */
+    /** Rebuilds an Equipment object from one line of the file. Returns null if the line is broken */
     public static Equipment fromFileString(String line) {
-        String[] parts = line.split("\\|", -1);
+        String[] parts = line.split(java.util.regex.Pattern.quote(DELIMITER), -1);
         if (parts.length < 6) {
             return null;
         }
@@ -48,7 +48,7 @@ public class Equipment implements FileRecord {
                 String.valueOf(quantity), condition, lastUpdated);
     }
 
-    /** True if the keyword appears in the ID, name or category (case-insensitive). */
+    /** True if the keyword appears in the ID, name or category (case-insensitive) */
     public boolean matches(String keyword) {
         String k = keyword.toLowerCase().trim();
         return equipmentId.toLowerCase().contains(k)

@@ -5,6 +5,7 @@
 package com.cakwei.self.defence.academy.ms.ui;
 
 import com.cakwei.self.defence.academy.ms.Role;
+import com.cakwei.self.defence.academy.ms.Session;
 import com.cakwei.self.defence.academy.ms.StaffReport;
 import com.cakwei.self.defence.academy.ms.User;
 import java.awt.Dimension;
@@ -313,6 +314,8 @@ public class ManageAdminPanel extends javax.swing.JPanel {
 
         Frame parentFrame = (Frame) getWindowAncestor(this);
         EditStaffDialog dialog = new EditStaffDialog(parentFrame, true, userId, username, email, role);
+        dialog.setRoleEditable(false);
+        dialog.setTitle("Edit Administrator - " + username);
         dialog.setLocationRelativeTo(this);
         dialog.setVisible(true);
 
@@ -330,6 +333,18 @@ public class ManageAdminPanel extends javax.swing.JPanel {
         String userId = String.valueOf(tableModel.getValueAt(modelRow, 0));
         String username = String.valueOf(tableModel.getValueAt(modelRow, 1));
         String roleStr = String.valueOf(tableModel.getValueAt(modelRow, 3));
+
+        Session session = Session.getInstance();
+        if ((session.getUserId() != null && userId.equalsIgnoreCase(session.getUserId()))
+                || (session.getUsername() != null && username.equalsIgnoreCase(session.getUsername()))) {
+            JOptionPane.showMessageDialog(
+                this,
+                "You cannot delete your own currently logged-in administrator account.",
+                "Action Not Allowed",
+                JOptionPane.WARNING_MESSAGE
+            );
+            return;
+        }
 
         int confirm = JOptionPane.showConfirmDialog(
             this,

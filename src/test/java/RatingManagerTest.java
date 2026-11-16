@@ -1,4 +1,6 @@
+import com.cakwei.self.defence.academy.ms.ClassSchedule;
 import com.cakwei.self.defence.academy.ms.InstructorRating;
+import com.cakwei.self.defence.academy.ms.managers.BookingManager;
 import com.cakwei.self.defence.academy.ms.managers.RatingManager;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -93,6 +95,76 @@ public class RatingManagerTest {
 
         List<InstructorRating> byClass = ratingManager.searchRatings("Judo");
         assertFalse(byClass.isEmpty());
+    }
+
+    @Test
+    public void testDuplicateRatingThrowsException() throws IOException {
+        ratingManager.addRating("EthanW", "ProfJane", "Boxing Basics", 5, "Great!");
+        assertTrue(ratingManager.hasRated("ethanw", "profjane", "boxing basics"));
+
+        assertThrows(IllegalStateException.class, () -> {
+            ratingManager.addRating("EthanW", "ProfJane", "Boxing Basics", 4, "Second rating");
+        });
+    }
+
+    @Test
+    public void testAddRatingRequiresRegisteredNonCancelledBooking() throws IOException {
+        BookingManager bookingManager = new BookingManager(tempDir.resolve("BookingsRatingTest.txt"));
+        ClassSchedule cs = new ClassSchedule("CLS-9001", "Aikido Flow", "Aikido", "ProfJane",
+                "2026-12-05", "14:00 - 15:30", 130.0, 15, "AVAILABLE");
+
+        // Student has not booked Aikido Flow
+        assertThrows(IllegalStateException.class, () -> {
+            ratingManager.addRating("NewStudent", "ProfJane", "Aikido Flow", 5, "Nice", bookingManager);
+        });
+
+        // Student books and cancels -> still cannot rate
+        var booking = bookingManager.bookClass("NewStudent", cs);
+        bookingManager.cancelBooking(booking.getBookingId());
+        assertThrows(IllegalStateException.class, () -> {
+            ratingManager.addRating("NewStudent", "ProfJane", "Aikido Flow", 5, "Nice", bookingManager);
+        });
+
+        // Student re-books (UNPAID) -> still cannot rate until paid
+        var unpaidBooking = bookingManager.bookClass("NewStudent", cs);
+        assertThrows(IllegalStateException.class, () -> {
+            ratingManager.addRating("NewStudent", "ProfJane", "Aikido Flow", 5, "Nice", bookingManager);
+        });
+        assertThrows(IllegalStateException.class, () -> {
+            ratingManager.addRatingForBooking("NewStudent", unpaidBooking.getBookingId(), 5, "Nice", bookingManager);
+        });
+
+        // Student pays for booking -> now allowed
+        bookingManager.updatePaymentStatus(unpaidBooking.getBookingId(), "PAID");
+        InstructorRating rating = ratingManager.addRating("NewStudent", "ProfJane", "Aikido Flow", 5, "Loved it!", bookingManager);
+        assertNotNull(rating);
+        assertEquals("Aikido Flow", rating.getClassName());
+    }
+
+    @Test
+    public void testAddRatingForBookingAllowsDifferentSessionsAndBlocksSameBooking() throws IOException {
+        BookingManager bookingManager = new BookingManager(tempDir.resolve("BookingsSessionRatingTest.txt"));
+        ClassSchedule session1 = new ClassSchedule("CLS-S1", "Judo Fundamentals", "Judo", "ProfJane",
+                "2026-12-05", "10:00 - 11:30", 120.0, 15, "AVAILABLE");
+        ClassSchedule session2 = new ClassSchedule("CLS-S2", "Judo Fundamentals", "Judo", "ProfJane",
+                "2026-12-12", "10:00 - 11:30", 120.0, 15, "AVAILABLE");
+
+        var b1 = bookingManager.bookClass("MultiStudent", session1);
+        var b2 = bookingManager.bookClass("MultiStudent", session2);
+        bookingManager.updatePaymentStatus(b1.getBookingId(), "PAID");
+        bookingManager.updatePaymentStatus(b2.getBookingId(), "PAID");
+
+        InstructorRating r1 = ratingManager.addRatingForBooking("MultiStudent", b1.getBookingId(), 4, "Good first class", bookingManager);
+        assertEquals(b1.getBookingId(), r1.getBookingId());
+
+        // Same student, same instructor, same class name, different booking/date -> allowed
+        InstructorRating r2 = ratingManager.addRatingForBooking("MultiStudent", b2.getBookingId(), 5, "Even better today!", bookingManager);
+        assertEquals(b2.getBookingId(), r2.getBookingId());
+
+        // Re-rating the same bookingId -> blocked
+        assertThrows(IllegalStateException.class, () -> {
+            ratingManager.addRatingForBooking("MultiStudent", b1.getBookingId(), 3, "Duplicate", bookingManager);
+        });
     }
 }
 

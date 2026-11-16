@@ -48,6 +48,9 @@ public class BookingManager {
                 // Upcoming booked class for LiamK
                 seeds.add(new ClassBooking("BKG-1003", "LiamK", "CLS-1003", "Taekwondo Sparring", "ProfJane",
                         "2026-11-18", "09:00 - 10:30", 140.00, "BOOKED", "UNPAID", "PENDING", "2026-11-02 11:20:00"));
+                // Paid booking for EthanW
+                seeds.add(new ClassBooking("BKG-1004", "EthanW", "CLS-1001", "Judo Fundamentals", "ProfJane",
+                        "2026-11-15", "10:00 - 11:30", 120.00, "BOOKED", "PAID", "PENDING", "2026-11-05 14:14:23"));
                 saveAllBookings(seeds);
             }
         } catch (IOException e) {
@@ -175,28 +178,51 @@ public class BookingManager {
         }
 
         List<ClassBooking> all = getAllBookings();
-        boolean found = false;
-        for (int i = 0; i < all.size(); i++) {
-            ClassBooking cb = all.get(i);
+        ClassBooking targetBooking = null;
+        for (ClassBooking cb : all) {
             if (cb.getBookingId().equalsIgnoreCase(bookingId.trim())) {
-                if ("CANCELLED".equalsIgnoreCase(cb.getStatus())) {
-                    throw new IllegalArgumentException("Cannot reschedule a cancelled booking.");
-                }
-                cb.setClassId(newClassSchedule.getClassId());
-                cb.setClassName(newClassSchedule.getClassName());
-                cb.setInstructorName(newClassSchedule.getInstructorName());
-                cb.setScheduleDate(newClassSchedule.getScheduleDate());
-                cb.setScheduleTime(newClassSchedule.getScheduleTime());
-                cb.setFee(newClassSchedule.getFee());
-                cb.setStatus("RESCHEDULED");
-                found = true;
+                targetBooking = cb;
                 break;
             }
         }
-        if (found) {
-            saveAllBookings(all);
+        if (targetBooking == null) {
+            return false;
         }
-        return found;
+        if ("CANCELLED".equalsIgnoreCase(targetBooking.getStatus())) {
+            throw new IllegalArgumentException("Cannot reschedule a cancelled booking.");
+        }
+        if ("PRESENT".equalsIgnoreCase(targetBooking.getAttendanceStatus())
+                || "LATE".equalsIgnoreCase(targetBooking.getAttendanceStatus())) {
+            throw new IllegalStateException("Cannot reschedule a class after attendance has been marked ("
+                    + targetBooking.getAttendanceStatus() + ").");
+        }
+        for (ClassBooking cb : all) {
+            if (!cb.getBookingId().equalsIgnoreCase(targetBooking.getBookingId())
+                    && cb.getStudentUsername().equalsIgnoreCase(targetBooking.getStudentUsername())
+                    && cb.getClassId().equalsIgnoreCase(newClassSchedule.getClassId())
+                    && !"CANCELLED".equalsIgnoreCase(cb.getStatus())) {
+                throw new IllegalStateException("You already have an active booking for " + newClassSchedule.getClassName() + ".");
+            }
+        }
+
+        double currentFee = targetBooking.getFee();
+        double newFee = newClassSchedule.getFee();
+        boolean isPaid = "PAID".equalsIgnoreCase(targetBooking.getPaymentStatus());
+
+        targetBooking.setClassId(newClassSchedule.getClassId());
+        targetBooking.setClassName(newClassSchedule.getClassName());
+        targetBooking.setInstructorName(newClassSchedule.getInstructorName());
+        targetBooking.setScheduleDate(newClassSchedule.getScheduleDate());
+        targetBooking.setScheduleTime(newClassSchedule.getScheduleTime());
+        if (isPaid && newFee > currentFee) {
+            targetBooking.setFee(newFee - currentFee);
+            targetBooking.setPaymentStatus("UNPAID");
+        } else {
+            targetBooking.setFee(newFee);
+        }
+        targetBooking.setStatus("RESCHEDULED");
+        saveAllBookings(all);
+        return true;
     }
 
     public boolean cancelBooking(String bookingId) throws IOException {
@@ -259,6 +285,73 @@ public class BookingManager {
             }
         }
         return filtered;
+    }
+
+    public boolean updateAttendanceStatus(String bookingId, String attendanceStatus) throws IOException {
+        if (bookingId == null || bookingId.isBlank()) {
+            throw new IllegalArgumentException("Booking ID cannot be empty.");
+        }
+        if (attendanceStatus == null || attendanceStatus.isBlank()) {
+            throw new IllegalArgumentException("Attendance status cannot be empty.");
+        }
+        String normalized = attendanceStatus.trim().toUpperCase();
+        if (!normalized.equals("PENDING") && !normalized.equals("PRESENT")
+                && !normalized.equals("ABSENT") && !normalized.equals("LATE")) {
+            throw new IllegalArgumentException("Invalid attendance status: " + attendanceStatus);
+        }
+
+        List<ClassBooking> all = getAllBookings();
+        boolean found = false;
+        for (ClassBooking cb : all) {
+            if (cb.getBookingId().equalsIgnoreCase(bookingId.trim())) {
+                if ("CANCELLED".equalsIgnoreCase(cb.getStatus())) {
+                    throw new IllegalArgumentException("Cannot mark attendance for a cancelled booking.");
+                }
+                cb.setAttendanceStatus(normalized);
+                found = true;
+                break;
+            }
+        }
+        if (found) {
+            saveAllBookings(all);
+        }
+        return found;
+    }
+
+    public List<ClassBooking> searchBookingsForAttendance(String classFilter, String statusFilter, String query) throws IOException {
+        List<ClassBooking> all = getAllBookings();
+        String cls = (classFilter != null) ? classFilter.trim() : "";
+        boolean filterByClass = !cls.isEmpty() && !cls.equalsIgnoreCase("All Classes");
+
+        String status = (statusFilter != null) ? statusFilter.trim() : "";
+        boolean filterByStatus = !status.isEmpty() && !status.equalsIgnoreCase("All Statuses") && !status.equalsIgnoreCase("All");
+
+        String q = (query != null) ? query.trim().toLowerCase() : "";
+
+        List<ClassBooking> results = new ArrayList<>();
+        for (ClassBooking cb : all) {
+            if ("CANCELLED".equalsIgnoreCase(cb.getStatus())) {
+                continue;
+            }
+            if (filterByClass && !cls.equalsIgnoreCase(cb.getClassName())) {
+                continue;
+            }
+            if (filterByStatus && !status.equalsIgnoreCase(cb.getAttendanceStatus())) {
+                continue;
+            }
+            if (!q.isEmpty()) {
+                boolean matches = cb.getBookingId().toLowerCase().contains(q)
+                        || cb.getStudentUsername().toLowerCase().contains(q)
+                        || cb.getClassName().toLowerCase().contains(q)
+                        || cb.getInstructorName().toLowerCase().contains(q)
+                        || cb.getScheduleDate().toLowerCase().contains(q);
+                if (!matches) {
+                    continue;
+                }
+            }
+            results.add(cb);
+        }
+        return results;
     }
 
     public void saveBooking(ClassBooking booking) throws IOException {

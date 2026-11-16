@@ -8,12 +8,18 @@ public class InstructorRating {
     private int score; // 1 to 5
     private String feedback;
     private String ratingDate; // YYYY-MM-DD
+    private String bookingId = "";
 
     public InstructorRating() {
     }
 
     public InstructorRating(String ratingId, String studentUsername, String instructorName,
                             String className, int score, String feedback, String ratingDate) {
+        this(ratingId, studentUsername, instructorName, className, score, feedback, ratingDate, "");
+    }
+
+    public InstructorRating(String ratingId, String studentUsername, String instructorName,
+                            String className, int score, String feedback, String ratingDate, String bookingId) {
         this.ratingId = ratingId;
         this.studentUsername = studentUsername;
         this.instructorName = instructorName;
@@ -21,6 +27,7 @@ public class InstructorRating {
         this.score = score;
         this.feedback = (feedback != null) ? feedback.replace(",", ";").replace("\n", " ").trim() : "";
         this.ratingDate = ratingDate;
+        this.bookingId = (bookingId != null) ? bookingId.trim() : "";
     }
 
     public String getRatingId() {
@@ -79,10 +86,19 @@ public class InstructorRating {
         this.ratingDate = ratingDate;
     }
 
+    public String getBookingId() {
+        return bookingId;
+    }
+
+    public void setBookingId(String bookingId) {
+        this.bookingId = (bookingId != null) ? bookingId.trim() : "";
+    }
+
     public String toCsvLine() {
         String cleanFeedback = (feedback != null) ? feedback.replace(",", ";").replace("\n", " ") : "";
-        return String.format("%s,%s,%s,%s,%d,%s,%s%n",
-                ratingId, studentUsername, instructorName, className, score, cleanFeedback, ratingDate);
+        String cleanBookingId = (bookingId != null) ? bookingId.trim() : "";
+        return String.format("%s,%s,%s,%s,%d,%s,%s,%s%n",
+                ratingId, studentUsername, instructorName, className, score, cleanFeedback, ratingDate, cleanBookingId);
     }
 
     public static InstructorRating fromCsvLine(String line) {
@@ -95,6 +111,7 @@ public class InstructorRating {
         }
         try {
             int scoreVal = Integer.parseInt(parts[4].trim());
+            String bId = (parts.length >= 8) ? parts[7].trim() : "";
             return new InstructorRating(
                     parts[0].trim(),
                     parts[1].trim(),
@@ -102,7 +119,8 @@ public class InstructorRating {
                     parts[3].trim(),
                     scoreVal,
                     parts[5].trim(),
-                    parts[6].trim()
+                    parts[6].trim(),
+                    bId
             );
         } catch (NumberFormatException e) {
             return null;

@@ -11,6 +11,10 @@ public class TableActionRenderer extends TableActionPanel implements TableCellRe
         super();
     }
 
+    public TableActionRenderer(boolean showEdit, boolean showDelete) {
+        super(showEdit, showDelete);
+    }
+
     @Override
     public Component getTableCellRendererComponent(JTable table, Object value, boolean isSelected, boolean hasFocus, int row, int column) {
         if (isSelected) {

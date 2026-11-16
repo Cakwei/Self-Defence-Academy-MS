@@ -37,10 +37,8 @@ public class StaffReportPanel extends javax.swing.JPanel {
     private DefaultTableModel tableModel;
     private TableRowSorter<DefaultTableModel> rowSorter;
     private final StaffReport staffReportService = new StaffReport();
-    private boolean isAddDialogOpen = false;
-
     /**
-     * Creates new form ManageAdminPanel
+     * Creates new form StaffReportPanel
      */
     public StaffReportPanel() {
         initComponents();
@@ -56,7 +54,6 @@ public class StaffReportPanel extends javax.swing.JPanel {
         jLabel7.setForeground(DojoTheme.TEXT_HEADLINE);
         headcountLabel.setForeground(DojoTheme.TEXT_MUTED);
         jLabel8.setForeground(DojoTheme.TEXT_SUB);
-        DojoTheme.stylePrimaryButton(addStaffBtn);
         DojoTheme.styleSecondaryButton(refreshBtn);
         DojoTheme.styleSecondaryButton(exportCsvBtn);
         jTextField4.putClientProperty("FlatLaf.style", "arc: 8");
@@ -78,7 +75,6 @@ public class StaffReportPanel extends javax.swing.JPanel {
         jLabel7 = new javax.swing.JLabel();
         jTextField4 = new javax.swing.JTextField();
         jLabel8 = new javax.swing.JLabel();
-        addStaffBtn = new javax.swing.JButton();
         refreshBtn = new javax.swing.JButton();
         exportCsvBtn = new javax.swing.JButton();
         roleFilterComboBox = new javax.swing.JComboBox<>();
@@ -96,16 +92,6 @@ public class StaffReportPanel extends javax.swing.JPanel {
 
         jLabel8.setForeground(new java.awt.Color(71, 85, 105));
         jLabel8.setText("Search Staff:");
-
-        addStaffBtn.setBackground(new java.awt.Color(30, 41, 59));
-        addStaffBtn.setForeground(new java.awt.Color(255, 255, 255));
-        addStaffBtn.setText("+ Add Staff");
-        addStaffBtn.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                addStaffBtnMouseClicked(evt);
-            }
-        });
-        addStaffBtn.addActionListener(this::addStaffBtnActionPerformed);
 
         refreshBtn.setText("Refresh");
         refreshBtn.addActionListener(this::refreshBtnActionPerformed);
@@ -127,8 +113,6 @@ public class StaffReportPanel extends javax.swing.JPanel {
                 .addContainerGap()
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                        .addComponent(addStaffBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 117, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addComponent(refreshBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(exportCsvBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -158,7 +142,6 @@ public class StaffReportPanel extends javax.swing.JPanel {
                         .addComponent(jTextField4)
                         .addComponent(jLabel8)
                         .addComponent(roleFilterComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(addStaffBtn, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(refreshBtn, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(exportCsvBtn, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(0, 0, 0))
@@ -211,14 +194,6 @@ public class StaffReportPanel extends javax.swing.JPanel {
         }
     }//GEN-LAST:event_formHierarchyChanged
 
-    private void addStaffBtnMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_addStaffBtnMouseClicked
-        // Handled in addStaffBtnActionPerformed to avoid duplicate event triggers
-    }//GEN-LAST:event_addStaffBtnMouseClicked
-
-    private void addStaffBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_addStaffBtnActionPerformed
-        handleAddStaff();
-    }//GEN-LAST:event_addStaffBtnActionPerformed
-
     private void refreshBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_refreshBtnActionPerformed
         loadTableData();
     }//GEN-LAST:event_refreshBtnActionPerformed
@@ -261,11 +236,11 @@ public class StaffReportPanel extends javax.swing.JPanel {
         DojoTheme.styleTable(jTable4);
         jTable4.setRowHeight(38);
 
-        String[] columnNames = {"User ID", "Username", "Email", "Role", "Created At", "Action"};
+        String[] columnNames = {"User ID", "Username", "Email", "Role", "Created At"};
         tableModel = new DefaultTableModel(columnNames, 0) {
             @Override
             public boolean isCellEditable(int row, int column) {
-                return column == 5; // Only Action column is editable/clickable
+                return false;
             }
 
             @Override
@@ -280,24 +255,6 @@ public class StaffReportPanel extends javax.swing.JPanel {
 
         int roleCol = 3;
         jTable4.getColumnModel().getColumn(roleCol).setCellRenderer(new StatusBadgeRenderer());
-
-        int actionCol = 5;
-        jTable4.getColumnModel().getColumn(actionCol).setMinWidth(160);
-        jTable4.getColumnModel().getColumn(actionCol).setMaxWidth(180);
-        jTable4.getColumnModel().getColumn(actionCol).setPreferredWidth(170);
-
-        jTable4.getColumnModel().getColumn(actionCol).setCellRenderer(new TableActionRenderer());
-        jTable4.getColumnModel().getColumn(actionCol).setCellEditor(new TableActionEditor(new TableActionCallback() {
-            @Override
-            public void onEdit(int row) {
-                handleEditRow(row);
-            }
-
-            @Override
-            public void onDelete(int row) {
-                handleDeleteRow(row);
-            }
-        }));
     }
 
     public void loadTableData() {
@@ -311,8 +268,7 @@ public class StaffReportPanel extends javax.swing.JPanel {
                 u.getUsername(),
                 u.getEmail(),
                 u.getRole() != null ? u.getRole().name() : "",
-                u.getCreatedAt(),
-                ""
+                u.getCreatedAt()
             });
         }
         applyFilters();
@@ -369,84 +325,6 @@ public class StaffReportPanel extends javax.swing.JPanel {
         headcountLabel.setText(summary);
     }
 
-    private void handleAddStaff() {
-        if (isAddDialogOpen) {
-            return;
-        }
-        isAddDialogOpen = true;
-        try {
-            Frame parentFrame = (Frame) SwingUtilities.getWindowAncestor(this);
-            AddStaffDialog dialog = new AddStaffDialog(parentFrame, true);
-            dialog.setLocationRelativeTo(this);
-            dialog.setVisible(true);
-
-            if (dialog.isCreated()) {
-                loadTableData();
-            }
-        } finally {
-            isAddDialogOpen = false;
-        }
-    }
-
-    private void handleEditRow(int viewRow) {
-        if (viewRow < 0 || viewRow >= jTable4.getRowCount()) return;
-        int modelRow = jTable4.convertRowIndexToModel(viewRow);
-        if (modelRow < 0 || modelRow >= tableModel.getRowCount()) return;
-
-        String userId = String.valueOf(tableModel.getValueAt(modelRow, 0));
-        String username = String.valueOf(tableModel.getValueAt(modelRow, 1));
-        String email = String.valueOf(tableModel.getValueAt(modelRow, 2));
-        String roleStr = String.valueOf(tableModel.getValueAt(modelRow, 3));
-
-        Role role;
-        try {
-            role = Role.valueOf(roleStr);
-        } catch (Exception e) {
-            role = Role.INSTRUCTOR;
-        }
-
-        Frame parentFrame = (Frame) SwingUtilities.getWindowAncestor(this);
-        EditStaffDialog dialog = new EditStaffDialog(parentFrame, true, userId, username, email, role);
-        dialog.setLocationRelativeTo(this);
-        dialog.setVisible(true);
-
-        if (dialog.isSaved()) {
-            loadTableData();
-        }
-    }
-
-    private void handleDeleteRow(int viewRow) {
-        if (viewRow < 0 || viewRow >= jTable4.getRowCount()) return;
-        int modelRow = jTable4.convertRowIndexToModel(viewRow);
-        if (modelRow < 0 || modelRow >= tableModel.getRowCount()) return;
-
-        String userId = String.valueOf(tableModel.getValueAt(modelRow, 0));
-        String username = String.valueOf(tableModel.getValueAt(modelRow, 1));
-        String roleStr = String.valueOf(tableModel.getValueAt(modelRow, 3));
-
-        int confirm = JOptionPane.showConfirmDialog(
-            this,
-            "Are you sure you want to delete staff member:\n\nUsername: " + username + "\nRole: " + roleStr + "\nUser ID: " + userId + "?",
-            "Confirm Staff Deletion",
-            JOptionPane.YES_NO_OPTION,
-            JOptionPane.WARNING_MESSAGE
-        );
-
-        if (confirm == JOptionPane.YES_OPTION) {
-            try {
-                boolean deleted = staffReportService.deleteStaff(userId);
-                if (deleted) {
-                    loadTableData();
-                    JOptionPane.showMessageDialog(this, "Staff member deleted successfully!", "Deleted", JOptionPane.INFORMATION_MESSAGE);
-                } else {
-                    JOptionPane.showMessageDialog(this, "Staff member not found.", "Error", JOptionPane.ERROR_MESSAGE);
-                }
-            } catch (IOException ex) {
-                JOptionPane.showMessageDialog(this, "Failed to delete staff member: " + ex.getMessage(), "File Error", JOptionPane.ERROR_MESSAGE);
-            }
-        }
-    }
-
     public JTable getTable() {
         return jTable4;
     }
@@ -463,13 +341,8 @@ public class StaffReportPanel extends javax.swing.JPanel {
         return headcountLabel;
     }
 
-    public JButton getAddStaffBtn() {
-        return addStaffBtn;
-    }
-
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton addStaffBtn;
     private javax.swing.JButton exportCsvBtn;
     private javax.swing.JLabel headcountLabel;
     private javax.swing.JLabel jLabel7;

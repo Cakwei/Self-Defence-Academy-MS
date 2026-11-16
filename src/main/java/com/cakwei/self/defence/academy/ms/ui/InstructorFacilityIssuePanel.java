@@ -12,6 +12,7 @@ import javax.swing.SwingUtilities;
 import javax.swing.table.DefaultTableModel;
 import java.awt.Frame;
 import java.awt.Window;
+import java.awt.event.HierarchyEvent;
 import java.util.List;
 
 /**
@@ -31,6 +32,11 @@ public class InstructorFacilityIssuePanel extends javax.swing.JPanel {
         setupStatusFilter();
         applyTheme();
         loadIssues();
+        addHierarchyListener(evt -> {
+            if ((evt.getChangeFlags() & HierarchyEvent.SHOWING_CHANGED) != 0 && isShowing()) {
+                loadIssues();
+            }
+        });
     }
 
     private void setupTable() {
@@ -83,7 +89,7 @@ public class InstructorFacilityIssuePanel extends javax.swing.JPanel {
     }
 
     private void loadIssues() {
-        String reporterFilter = myIssuesCheckBox.isSelected() ? getCurrentInstructor() : null;
+        String reporterFilter = getCurrentInstructor();
         String status = (String) statusFilterBox.getSelectedItem();
         List<FacilityIssue> results = manager.searchByReporter(reporterFilter, searchField.getText(), status);
 
@@ -104,7 +110,6 @@ public class InstructorFacilityIssuePanel extends javax.swing.JPanel {
         searchField = new javax.swing.JTextField();
         statusLabel = new javax.swing.JLabel();
         statusFilterBox = new javax.swing.JComboBox<>();
-        myIssuesCheckBox = new javax.swing.JCheckBox();
         searchBtn = new javax.swing.JButton();
         showAllBtn = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
@@ -153,10 +158,6 @@ public class InstructorFacilityIssuePanel extends javax.swing.JPanel {
 
         statusFilterBox.addActionListener(this::statusFilterBoxActionPerformed);
 
-        myIssuesCheckBox.setSelected(true);
-        myIssuesCheckBox.setText("My Issues Only");
-        myIssuesCheckBox.addActionListener(this::myIssuesCheckBoxActionPerformed);
-
         searchBtn.setText("Search");
         searchBtn.addActionListener(this::searchBtnActionPerformed);
 
@@ -177,8 +178,6 @@ public class InstructorFacilityIssuePanel extends javax.swing.JPanel {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(statusFilterBox, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(myIssuesCheckBox)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(searchBtn)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(showAllBtn)
@@ -193,7 +192,6 @@ public class InstructorFacilityIssuePanel extends javax.swing.JPanel {
                     .addComponent(searchField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(statusLabel)
                     .addComponent(statusFilterBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(myIssuesCheckBox)
                     .addComponent(searchBtn)
                     .addComponent(showAllBtn))
                 .addGap(10, 10, 10))
@@ -288,10 +286,6 @@ public class InstructorFacilityIssuePanel extends javax.swing.JPanel {
         loadIssues();
     }//GEN-LAST:event_statusFilterBoxActionPerformed
 
-    private void myIssuesCheckBoxActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_myIssuesCheckBoxActionPerformed
-        loadIssues();
-    }//GEN-LAST:event_myIssuesCheckBoxActionPerformed
-
     private void searchBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_searchBtnActionPerformed
         loadIssues();
     }//GEN-LAST:event_searchBtnActionPerformed
@@ -299,7 +293,6 @@ public class InstructorFacilityIssuePanel extends javax.swing.JPanel {
     private void showAllBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_showAllBtnActionPerformed
         searchField.setText("");
         statusFilterBox.setSelectedItem(FacilityIssueManager.ALL_STATUSES);
-        myIssuesCheckBox.setSelected(false);
         loadIssues();
     }//GEN-LAST:event_showAllBtnActionPerformed
 
@@ -371,7 +364,6 @@ public class InstructorFacilityIssuePanel extends javax.swing.JPanel {
     private javax.swing.JPanel headerPanel;
     private javax.swing.JTable issueTable;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JCheckBox myIssuesCheckBox;
     private javax.swing.JButton reportIssueBtn;
     private javax.swing.JButton searchBtn;
     private javax.swing.JTextField searchField;

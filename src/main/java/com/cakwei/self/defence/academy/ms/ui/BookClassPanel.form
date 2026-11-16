@@ -422,6 +422,8 @@
                               <Component id="searchClassLabel" min="-2" max="-2" attributes="0"/>
                               <EmptySpace max="-2" attributes="0"/>
                               <Component id="searchClassField" min="-2" pref="180" max="-2" attributes="0"/>
+                              <EmptySpace max="-2" attributes="0"/>
+                              <Component id="refreshClassesBtn" min="-2" pref="95" max="-2" attributes="0"/>
                           </Group>
                       </Group>
                       <EmptySpace max="-2" attributes="0"/>
@@ -436,6 +438,7 @@
                           <Component id="bookClassBtn" alignment="3" min="-2" pref="36" max="-2" attributes="0"/>
                           <Component id="searchClassField" alignment="3" min="-2" max="-2" attributes="0"/>
                           <Component id="searchClassLabel" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="refreshClassesBtn" alignment="3" min="-2" pref="36" max="-2" attributes="0"/>
                       </Group>
                       <EmptySpace max="-2" attributes="0"/>
                       <Component id="jScrollPane1" pref="279" max="32767" attributes="0"/>
@@ -468,6 +471,14 @@
               </Properties>
             </Component>
             <Component class="javax.swing.JTextField" name="searchClassField">
+            </Component>
+            <Component class="javax.swing.JButton" name="refreshClassesBtn">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Refresh"/>
+              </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="refreshClassesBtnActionPerformed"/>
+              </Events>
             </Component>
             <Container class="javax.swing.JScrollPane" name="jScrollPane1">
               <AuxValues>
@@ -521,6 +532,8 @@
                               <Component id="searchBookingLabel" min="-2" max="-2" attributes="0"/>
                               <EmptySpace max="-2" attributes="0"/>
                               <Component id="searchBookingField" min="-2" pref="180" max="-2" attributes="0"/>
+                              <EmptySpace max="-2" attributes="0"/>
+                              <Component id="refreshBookingsBtn" min="-2" pref="95" max="-2" attributes="0"/>
                           </Group>
                       </Group>
                       <EmptySpace max="-2" attributes="0"/>
@@ -536,6 +549,7 @@
                           <Component id="cancelBtn" alignment="3" min="-2" pref="36" max="-2" attributes="0"/>
                           <Component id="searchBookingField" alignment="3" min="-2" max="-2" attributes="0"/>
                           <Component id="searchBookingLabel" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="refreshBookingsBtn" alignment="3" min="-2" pref="36" max="-2" attributes="0"/>
                       </Group>
                       <EmptySpace max="-2" attributes="0"/>
                       <Component id="jScrollPane2" pref="279" max="32767" attributes="0"/>
@@ -585,6 +599,14 @@
               </Properties>
             </Component>
             <Component class="javax.swing.JTextField" name="searchBookingField">
+            </Component>
+            <Component class="javax.swing.JButton" name="refreshBookingsBtn">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Refresh"/>
+              </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="refreshBookingsBtnActionPerformed"/>
+              </Events>
             </Component>
             <Container class="javax.swing.JScrollPane" name="jScrollPane2">
               <AuxValues>

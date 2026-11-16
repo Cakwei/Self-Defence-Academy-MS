@@ -24,6 +24,8 @@ public class EditStaffDialog extends JDialog {
 
     private String userId;
     private boolean saved = false;
+    private boolean roleEditable = true;
+    private Role lockedRole;
 
     public final JTextField usernameInput = new JTextField(20);
     public final JTextField emailInput = new JTextField(20);
@@ -118,6 +120,7 @@ public class EditStaffDialog extends JDialog {
 
     public void setRecordData(String userId, String username, String email, Role role) {
         this.userId = userId;
+        this.lockedRole = role;
         usernameInput.setText(username != null ? username : "");
         emailInput.setText(email != null ? email : "");
         if (role != null) {
@@ -126,6 +129,11 @@ public class EditStaffDialog extends JDialog {
         if (username != null && !username.isBlank()) {
             setTitle("Edit Staff - " + username);
         }
+    }
+
+    public void setRoleEditable(boolean editable) {
+        this.roleEditable = editable;
+        roleInput.setEnabled(editable);
     }
 
     private void onSave() {
@@ -139,10 +147,14 @@ public class EditStaffDialog extends JDialog {
         }
 
         Role role;
-        try {
-            role = Role.valueOf(selectedRole);
-        } catch (IllegalArgumentException | NullPointerException e) {
-            role = Role.INSTRUCTOR;
+        if (!roleEditable && lockedRole != null) {
+            role = lockedRole;
+        } else {
+            try {
+                role = Role.valueOf(selectedRole);
+            } catch (IllegalArgumentException | NullPointerException e) {
+                role = Role.INSTRUCTOR;
+            }
         }
 
         try {

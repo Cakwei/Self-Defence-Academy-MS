@@ -13,7 +13,7 @@ import java.util.List;
 import java.util.function.Function;
 
 /**
- * Generic text-file storage for any FileRecord type.
+ * Generic text-file storage for any FileRecord type
  *
  * @param <T> the record type stored in the file
  */
@@ -42,7 +42,7 @@ public class FileHandler<T extends FileRecord> {
         }
     }
 
-    /** Reads every valid line in the file. Broken lines are skipped. */
+    /** Reads every valid line in the file. Broken lines are skipped */
     public List<T> readAll() {
         List<T> records = new ArrayList<>();
         try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
@@ -62,7 +62,7 @@ public class FileHandler<T extends FileRecord> {
         return records;
     }
 
-    /** Overwrites the file with the given records. Returns false if saving failed. */
+    /** Overwrites the file with the given records. Returns false if saving failed */
     public boolean writeAll(List<T> records) {
         try (PrintWriter writer = new PrintWriter(new FileWriter(file, false))) {
             for (T record : records) {
@@ -75,7 +75,7 @@ public class FileHandler<T extends FileRecord> {
         }
     }
 
-    /** Finds the highest existing number for the prefix and returns the next ID, e.g. EQ007. */
+    /** Finds the highest existing number for the prefix and returns the next ID, e.g. EQ007 */
     public String generateNextId(String prefix) {
         int max = 0;
         for (T record : readAll()) {

@@ -159,5 +159,59 @@ public class BookingManagerTest {
         assertNotNull(bookingC);
         assertEquals(2, bookingManager.getEnrolledCount("CLS-TIGHT"));
     }
+
+    @Test
+    public void testRescheduleBlocksDuplicateAndMarkedAttendance() throws IOException {
+        ClassSchedule class1 = new ClassSchedule("CLS-R1", "Judo", "Judo", "ProfJane",
+                "2026-12-10", "10:00 - 11:00", 100.0, 10, "AVAILABLE");
+        ClassSchedule class2 = new ClassSchedule("CLS-R2", "Boxing", "Boxing", "DrAlan",
+                "2026-12-11", "10:00 - 11:00", 100.0, 10, "AVAILABLE");
+
+        ClassBooking b1 = bookingManager.bookClass("ReschedUser", class1);
+        bookingManager.bookClass("ReschedUser", class2);
+
+        // Cannot reschedule b1 into class2 because ReschedUser already has an active booking for class2
+        assertThrows(IllegalStateException.class, () -> {
+            bookingManager.rescheduleBooking(b1.getBookingId(), class2);
+        });
+
+        // Mark attendance PRESENT on b1 -> cannot reschedule anymore
+        bookingManager.updateAttendanceStatus(b1.getBookingId(), "PRESENT");
+        ClassSchedule class3 = new ClassSchedule("CLS-R3", "Karate", "Karate", "DrAlan",
+                "2026-12-12", "10:00 - 11:00", 100.0, 10, "AVAILABLE");
+        assertThrows(IllegalStateException.class, () -> {
+            bookingManager.rescheduleBooking(b1.getBookingId(), class3);
+        });
+    }
+
+    @Test
+    public void testReschedulePaidBookingPriceAdjustments() throws IOException {
+        ClassSchedule baseClass = new ClassSchedule("CLS-P1", "Judo Basic", "Judo", "ProfJane",
+                "2026-12-15", "10:00 - 11:00", 120.0, 10, "AVAILABLE");
+        ClassSchedule higherClass = new ClassSchedule("CLS-P2", "MMA Pro", "MMA", "DrAlan",
+                "2026-12-16", "14:00 - 15:30", 180.0, 10, "AVAILABLE");
+        ClassSchedule cheaperClass = new ClassSchedule("CLS-P3", "Boxing Intro", "Boxing", "ProfJane",
+                "2026-12-17", "16:00 - 17:00", 90.0, 10, "AVAILABLE");
+
+        // 1. PAID booking rescheduled to higher-priced class -> UNPAID with remaining balance
+        ClassBooking upgradeBooking = bookingManager.bookClass("PaidUser1", baseClass);
+        bookingManager.updatePaymentStatus(upgradeBooking.getBookingId(), "PAID");
+
+        assertTrue(bookingManager.rescheduleBooking(upgradeBooking.getBookingId(), higherClass));
+        ClassBooking upgraded = bookingManager.getBookingById(upgradeBooking.getBookingId());
+        assertEquals("RESCHEDULED", upgraded.getStatus());
+        assertEquals("UNPAID", upgraded.getPaymentStatus());
+        assertEquals(60.0, upgraded.getFee(), 0.001);
+
+        // 2. PAID booking rescheduled to cheaper class -> stays PAID with new class fee
+        ClassBooking downgradeBooking = bookingManager.bookClass("PaidUser2", baseClass);
+        bookingManager.updatePaymentStatus(downgradeBooking.getBookingId(), "PAID");
+
+        assertTrue(bookingManager.rescheduleBooking(downgradeBooking.getBookingId(), cheaperClass));
+        ClassBooking downgraded = bookingManager.getBookingById(downgradeBooking.getBookingId());
+        assertEquals("RESCHEDULED", downgraded.getStatus());
+        assertEquals("PAID", downgraded.getPaymentStatus());
+        assertEquals(90.0, downgraded.getFee(), 0.001);
+    }
 }
 

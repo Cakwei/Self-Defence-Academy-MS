@@ -16,7 +16,7 @@ public class InstructorDashboard extends javax.swing.JPanel {
     public InstructorDashboard() {
         initComponents();
         applyTheme();
-        showContentPanel(new BookClassPanel());
+        showContentPanel(new InstructorClassesPanel());
     }
 
     private void applyTheme() {
@@ -214,9 +214,9 @@ public class InstructorDashboard extends javax.swing.JPanel {
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(userHeaderPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addComponent(manageAdminBtn)
-            .addComponent(revenueReportBtn)
-            .addComponent(staffReportBtn, javax.swing.GroupLayout.Alignment.TRAILING)
+            .addComponent(manageAdminBtn, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(revenueReportBtn, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(staffReportBtn, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -354,7 +354,7 @@ public class InstructorDashboard extends javax.swing.JPanel {
 
     private void manageAdminBtnMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_manageAdminBtnMouseClicked
         setActiveNav(manageAdminBtn);
-        showContentPanel(new BookClassPanel());
+        showContentPanel(new InstructorClassesPanel());
     }//GEN-LAST:event_manageAdminBtnMouseClicked
 
     private void manageAdminBtnMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_manageAdminBtnMouseEntered
@@ -373,7 +373,7 @@ public class InstructorDashboard extends javax.swing.JPanel {
 
     private void manageAdminBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_manageAdminBtnActionPerformed
         setActiveNav(manageAdminBtn);
-        showContentPanel(new BookClassPanel());
+        showContentPanel(new InstructorClassesPanel());
     }//GEN-LAST:event_manageAdminBtnActionPerformed
 
     private void signOutBtnMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_signOutBtnMouseEntered

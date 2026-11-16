@@ -56,6 +56,8 @@ public class BookClassPanel extends javax.swing.JPanel {
         DojoTheme.stylePrimaryButton(bookClassBtn);
         DojoTheme.stylePrimaryButton(rescheduleBtn);
         DojoTheme.styleDangerButton(cancelBtn);
+        DojoTheme.styleSecondaryButton(refreshClassesBtn);
+        DojoTheme.styleSecondaryButton(refreshBookingsBtn);
 
         // Search inputs
         searchClassField.putClientProperty("JTextField.placeholderText", "Search classes...");
@@ -203,6 +205,7 @@ public class BookClassPanel extends javax.swing.JPanel {
         bookClassBtn = new javax.swing.JButton();
         searchClassLabel = new javax.swing.JLabel();
         searchClassField = new javax.swing.JTextField();
+        refreshClassesBtn = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
         availableClassesTable = new javax.swing.JTable();
         myBookingsTab = new javax.swing.JPanel();
@@ -210,6 +213,7 @@ public class BookClassPanel extends javax.swing.JPanel {
         cancelBtn = new javax.swing.JButton();
         searchBookingLabel = new javax.swing.JLabel();
         searchBookingField = new javax.swing.JTextField();
+        refreshBookingsBtn = new javax.swing.JButton();
         jScrollPane2 = new javax.swing.JScrollPane();
         myBookingsTable = new javax.swing.JTable();
 
@@ -415,6 +419,9 @@ public class BookClassPanel extends javax.swing.JPanel {
 
         searchClassLabel.setText("Search Classes:");
 
+        refreshClassesBtn.setText("Refresh");
+        refreshClassesBtn.addActionListener(this::refreshClassesBtnActionPerformed);
+
         availableClassesTable.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -446,7 +453,9 @@ public class BookClassPanel extends javax.swing.JPanel {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(searchClassLabel)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(searchClassField, javax.swing.GroupLayout.PREFERRED_SIZE, 180, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addComponent(searchClassField, javax.swing.GroupLayout.PREFERRED_SIZE, 180, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(refreshClassesBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap())
         );
         availableClassesTabLayout.setVerticalGroup(
@@ -456,7 +465,8 @@ public class BookClassPanel extends javax.swing.JPanel {
                 .addGroup(availableClassesTabLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(bookClassBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(searchClassField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(searchClassLabel))
+                    .addComponent(searchClassLabel)
+                    .addComponent(refreshClassesBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 279, Short.MAX_VALUE)
                 .addContainerGap())
@@ -477,6 +487,9 @@ public class BookClassPanel extends javax.swing.JPanel {
         cancelBtn.addActionListener(this::cancelBtnActionPerformed);
 
         searchBookingLabel.setText("Search Bookings:");
+
+        refreshBookingsBtn.setText("Refresh");
+        refreshBookingsBtn.addActionListener(this::refreshBookingsBtnActionPerformed);
 
         myBookingsTable.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -511,7 +524,9 @@ public class BookClassPanel extends javax.swing.JPanel {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(searchBookingLabel)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(searchBookingField, javax.swing.GroupLayout.PREFERRED_SIZE, 180, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addComponent(searchBookingField, javax.swing.GroupLayout.PREFERRED_SIZE, 180, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(refreshBookingsBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap())
         );
         myBookingsTabLayout.setVerticalGroup(
@@ -522,7 +537,8 @@ public class BookClassPanel extends javax.swing.JPanel {
                     .addComponent(rescheduleBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(cancelBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(searchBookingField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(searchBookingLabel))
+                    .addComponent(searchBookingLabel)
+                    .addComponent(refreshBookingsBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 279, Short.MAX_VALUE)
                 .addContainerGap())
@@ -545,6 +561,16 @@ public class BookClassPanel extends javax.swing.JPanel {
                 .addComponent(jTabbedPane1))
         );
     }// </editor-fold>//GEN-END:initComponents
+
+    private void refreshClassesBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_refreshClassesBtnActionPerformed
+        loadAvailableClasses();
+        loadMyBookings();
+    }//GEN-LAST:event_refreshClassesBtnActionPerformed
+
+    private void refreshBookingsBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_refreshBookingsBtnActionPerformed
+        loadAvailableClasses();
+        loadMyBookings();
+    }//GEN-LAST:event_refreshBookingsBtnActionPerformed
 
     private void bookClassBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bookClassBtnActionPerformed
         int selectedRow = availableClassesTable.getSelectedRow();
@@ -618,6 +644,12 @@ public class BookClassPanel extends javax.swing.JPanel {
         }
 
         try {
+            ClassBooking currentBooking = bookingManager.getBookingById(bookingId);
+            if (currentBooking == null) {
+                JOptionPane.showMessageDialog(this, "Booking not found.", "Error", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+
             List<ClassSchedule> availableClasses = classManager.getAvailableClasses();
             if (availableClasses.isEmpty()) {
                 JOptionPane.showMessageDialog(this, "No available classes to reschedule to.", "Information", JOptionPane.INFORMATION_MESSAGE);
@@ -627,7 +659,9 @@ public class BookClassPanel extends javax.swing.JPanel {
             String[] classOptions = new String[availableClasses.size()];
             for (int i = 0; i < availableClasses.size(); i++) {
                 ClassSchedule cs = availableClasses.get(i);
-                classOptions[i] = cs.getClassId() + " - " + cs.getClassName() + " (" + cs.getScheduleDate() + " " + cs.getScheduleTime() + ")";
+                classOptions[i] = cs.getClassId() + " - " + cs.getClassName()
+                        + " (" + cs.getScheduleDate() + " " + cs.getScheduleTime() + ") - $"
+                        + String.format("%.2f", cs.getFee());
             }
 
             String selection = (String) JOptionPane.showInputDialog(
@@ -644,8 +678,66 @@ public class BookClassPanel extends javax.swing.JPanel {
                 String newClassId = selection.split(" - ")[0].trim();
                 ClassSchedule newClass = classManager.getClassById(newClassId);
                 if (newClass != null) {
+                    boolean isPaid = "PAID".equalsIgnoreCase(currentBooking.getPaymentStatus());
+                    double currentFee = currentBooking.getFee();
+                    double newFee = newClass.getFee();
+
+                    if (isPaid && newFee > currentFee) {
+                        double remaining = newFee - currentFee;
+                        int confirm = JOptionPane.showConfirmDialog(
+                                this,
+                                String.format(
+                                        "The selected class costs $%.2f, which is $%.2f more than your paid booking ($%.2f).\n\n"
+                                        + "Rescheduling will update this booking to UNPAID with a remaining balance of $%.2f to pay.\n\n"
+                                        + "Do you want to proceed?",
+                                        newFee, remaining, currentFee, remaining
+                                ),
+                                "Additional Payment Required",
+                                JOptionPane.YES_NO_OPTION,
+                                JOptionPane.WARNING_MESSAGE
+                        );
+                        if (confirm != JOptionPane.YES_OPTION) {
+                            return;
+                        }
+                    } else if (isPaid && newFee < currentFee) {
+                        double difference = currentFee - newFee;
+                        int confirm = JOptionPane.showConfirmDialog(
+                                this,
+                                String.format(
+                                        "The selected class costs $%.2f, which is $%.2f cheaper than your paid booking ($%.2f).\n\n"
+                                        + "Please note that refunds are not immediate and must be processed in person at the academy.\n\n"
+                                        + "Do you want to proceed with rescheduling?",
+                                        newFee, difference, currentFee
+                                ),
+                                "Refund Notice",
+                                JOptionPane.YES_NO_OPTION,
+                                JOptionPane.INFORMATION_MESSAGE
+                        );
+                        if (confirm != JOptionPane.YES_OPTION) {
+                            return;
+                        }
+                    }
+
                     bookingManager.rescheduleBooking(bookingId, newClass);
-                    JOptionPane.showMessageDialog(this, "Booking rescheduled successfully!", "Success", JOptionPane.INFORMATION_MESSAGE);
+                    if (isPaid && newFee > currentFee) {
+                        double remaining = newFee - currentFee;
+                        JOptionPane.showMessageDialog(
+                                this,
+                                String.format("Booking rescheduled! Please pay the remaining balance of $%.2f in the Payments tab.", remaining),
+                                "Success",
+                                JOptionPane.INFORMATION_MESSAGE
+                        );
+                    } else if (isPaid && newFee < currentFee) {
+                        double difference = currentFee - newFee;
+                        JOptionPane.showMessageDialog(
+                                this,
+                                String.format("Booking rescheduled! Please visit the academy in person for your $%.2f refund.", difference),
+                                "Success",
+                                JOptionPane.INFORMATION_MESSAGE
+                        );
+                    } else {
+                        JOptionPane.showMessageDialog(this, "Booking rescheduled successfully!", "Success", JOptionPane.INFORMATION_MESSAGE);
+                    }
                     loadMyBookings();
                     loadAvailableClasses();
                 }
@@ -672,9 +764,19 @@ public class BookClassPanel extends javax.swing.JPanel {
             return;
         }
 
+        String confirmMsg = "Are you sure you want to cancel booking " + bookingId + "?";
+        try {
+            for (ClassBooking cb : bookingManager.getAllBookings()) {
+                if (bookingId.equalsIgnoreCase(cb.getBookingId()) && "PAID".equalsIgnoreCase(cb.getPaymentStatus())) {
+                    confirmMsg += "\n\nNote: This booking is already marked PAID. Cancelling will not automatically issue a refund.";
+                    break;
+                }
+            }
+        } catch (IOException ignored) {}
+
         int confirm = JOptionPane.showConfirmDialog(
                 this,
-                "Are you sure you want to cancel booking " + bookingId + "?",
+                confirmMsg,
                 "Confirm Cancellation",
                 JOptionPane.YES_NO_OPTION,
                 JOptionPane.WARNING_MESSAGE
@@ -703,6 +805,8 @@ public class BookClassPanel extends javax.swing.JPanel {
     private javax.swing.JTabbedPane jTabbedPane1;
     private javax.swing.JPanel myBookingsTab;
     private javax.swing.JTable myBookingsTable;
+    private javax.swing.JButton refreshBookingsBtn;
+    private javax.swing.JButton refreshClassesBtn;
     private javax.swing.JButton rescheduleBtn;
     private javax.swing.JTextField searchBookingField;
     private javax.swing.JLabel searchBookingLabel;

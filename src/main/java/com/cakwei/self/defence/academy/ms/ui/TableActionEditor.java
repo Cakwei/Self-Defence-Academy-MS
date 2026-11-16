@@ -10,10 +10,15 @@ import javax.swing.table.TableCellEditor;
 // corresponding TableActionCallback events
 public class TableActionEditor extends AbstractCellEditor implements TableCellEditor {
 
-    private final TableActionPanel panel = new TableActionPanel();
+    private final TableActionPanel panel;
     private JTable currentTable;
 
     public TableActionEditor(TableActionCallback callback) {
+        this(callback, true, true);
+    }
+
+    public TableActionEditor(TableActionCallback callback, boolean showEdit, boolean showDelete) {
+        this.panel = new TableActionPanel(showEdit, showDelete);
         panel.getEditBtn().addActionListener(e -> {
             int row = (currentTable != null) ? currentTable.getEditingRow() : -1;
             fireEditingStopped();

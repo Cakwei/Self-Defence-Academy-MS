@@ -117,8 +117,6 @@
                   <EmptySpace max="-2" attributes="0"/>
                   <Component id="statusFilterBox" min="-2" pref="130" max="-2" attributes="0"/>
                   <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                  <Component id="myIssuesCheckBox" min="-2" max="-2" attributes="0"/>
-                  <EmptySpace type="unrelated" max="-2" attributes="0"/>
                   <Component id="searchBtn" min="-2" max="-2" attributes="0"/>
                   <EmptySpace max="-2" attributes="0"/>
                   <Component id="showAllBtn" min="-2" max="-2" attributes="0"/>
@@ -135,7 +133,6 @@
                       <Component id="searchField" alignment="3" min="-2" max="-2" attributes="0"/>
                       <Component id="statusLabel" alignment="3" min="-2" max="-2" attributes="0"/>
                       <Component id="statusFilterBox" alignment="3" min="-2" max="-2" attributes="0"/>
-                      <Component id="myIssuesCheckBox" alignment="3" min="-2" max="-2" attributes="0"/>
                       <Component id="searchBtn" alignment="3" min="-2" max="-2" attributes="0"/>
                       <Component id="showAllBtn" alignment="3" min="-2" max="-2" attributes="0"/>
                   </Group>
@@ -176,15 +173,6 @@
           <AuxValues>
             <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
           </AuxValues>
-        </Component>
-        <Component class="javax.swing.JCheckBox" name="myIssuesCheckBox">
-          <Properties>
-            <Property name="selected" type="boolean" value="true"/>
-            <Property name="text" type="java.lang.String" value="My Issues Only"/>
-          </Properties>
-          <Events>
-            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="myIssuesCheckBoxActionPerformed"/>
-          </Events>
         </Component>
         <Component class="javax.swing.JButton" name="searchBtn">
           <Properties>
