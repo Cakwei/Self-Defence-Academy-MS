@@ -293,6 +293,10 @@ public class MarkAttendancePanel extends javax.swing.JPanel {
     }
 
     public void loadTableData() {
+        try {
+            bookingManager.autoClosePastPendingAttendance();
+        } catch (IOException ignored) {
+        }
         populateClassFilter();
         applyQueryAndPopulateTable();
     }

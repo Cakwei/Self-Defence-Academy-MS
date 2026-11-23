@@ -7,14 +7,20 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.List;
 
 public class BookingManager {
 
     public static final Path DEFAULT_DB_PATH = Path.of("src/main/java/com/cakwei/self/defence/academy/ms/db/Bookings.txt");
+    public static final int UNPAID_EXPIRY_HOURS = 24;
+    public static final int RESCHEDULE_CUTOFF_HOURS = 24;
+    private static final DateTimeFormatter CREATED_AT_FMT = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
     private static final String CSV_HEADER = "bookingId,studentUsername,classId,className,instructorName,scheduleDate,scheduleTime,fee,status,paymentStatus,attendanceStatus,bookingCreatedAt";
 
     private final Path dbPath;
@@ -129,6 +135,10 @@ public class BookingManager {
         if (cs == null) {
             throw new IllegalArgumentException("Class schedule cannot be null.");
         }
+        if ("CANCELLED".equalsIgnoreCase(cs.getStatus()) || "EXPIRED".equalsIgnoreCase(cs.getStatus())
+                || ClassManager.isPastClass(cs)) {
+            throw new IllegalStateException("Cannot book a past or unavailable class.");
+        }
 
         // Live capacity check & locking
         int enrolled = getEnrolledCount(cs.getClassId());
@@ -171,6 +181,11 @@ public class BookingManager {
         if (bookingId == null || newClassSchedule == null) {
             return false;
         }
+        if ("CANCELLED".equalsIgnoreCase(newClassSchedule.getStatus())
+                || "EXPIRED".equalsIgnoreCase(newClassSchedule.getStatus())
+                || ClassManager.isPastClass(newClassSchedule)) {
+            throw new IllegalStateException("Cannot reschedule into a past or unavailable class.");
+        }
 
         int targetEnrolled = getEnrolledCount(newClassSchedule.getClassId());
         if (targetEnrolled >= newClassSchedule.getCapacity() || "FULL".equalsIgnoreCase(newClassSchedule.getStatus())) {
@@ -196,6 +211,10 @@ public class BookingManager {
             throw new IllegalStateException("Cannot reschedule a class after attendance has been marked ("
                     + targetBooking.getAttendanceStatus() + ").");
         }
+        if (isWithinCutoff(targetBooking.getScheduleDate(), targetBooking.getScheduleTime())) {
+            throw new IllegalStateException("Cannot reschedule within " + RESCHEDULE_CUTOFF_HOURS
+                    + " hours of the class start time.");
+        }
         for (ClassBooking cb : all) {
             if (!cb.getBookingId().equalsIgnoreCase(targetBooking.getBookingId())
                     && cb.getStudentUsername().equalsIgnoreCase(targetBooking.getStudentUsername())
@@ -217,6 +236,7 @@ public class BookingManager {
         if (isPaid && newFee > currentFee) {
             targetBooking.setFee(newFee - currentFee);
             targetBooking.setPaymentStatus("UNPAID");
+            targetBooking.setBookingCreatedAt(LocalDateTime.now().format(CREATED_AT_FMT));
         } else {
             targetBooking.setFee(newFee);
         }
@@ -236,6 +256,10 @@ public class BookingManager {
             if (cb.getBookingId().equalsIgnoreCase(bookingId.trim())) {
                 if ("CANCELLED".equalsIgnoreCase(cb.getStatus())) {
                     return true;
+                }
+                if (isWithinCutoff(cb.getScheduleDate(), cb.getScheduleTime())) {
+                    throw new IllegalStateException("Cannot cancel within " + RESCHEDULE_CUTOFF_HOURS
+                            + " hours of the class start time.");
                 }
                 cb.setStatus("CANCELLED");
                 found = true;
@@ -307,6 +331,10 @@ public class BookingManager {
                 if ("CANCELLED".equalsIgnoreCase(cb.getStatus())) {
                     throw new IllegalArgumentException("Cannot mark attendance for a cancelled booking.");
                 }
+                if (("PRESENT".equals(normalized) || "LATE".equals(normalized))
+                        && !"PAID".equalsIgnoreCase(cb.getPaymentStatus())) {
+                    throw new IllegalStateException("Cannot mark " + normalized + " for an UNPAID booking.");
+                }
                 cb.setAttendanceStatus(normalized);
                 found = true;
                 break;
@@ -316,6 +344,91 @@ public class BookingManager {
             saveAllBookings(all);
         }
         return found;
+    }
+
+    public int autoCancelExpiredUnpaidBookings() throws IOException {
+        return autoCancelExpiredUnpaidBookings(null);
+    }
+
+    public int autoCancelExpiredUnpaidBookings(ClassManager classManager) throws IOException {
+        List<ClassBooking> all = getAllBookings();
+        LocalDateTime now = LocalDateTime.now();
+        int cancelledCount = 0;
+        for (ClassBooking cb : all) {
+            if (!"CANCELLED".equalsIgnoreCase(cb.getStatus())
+                    && "UNPAID".equalsIgnoreCase(cb.getPaymentStatus())
+                    && cb.getBookingCreatedAt() != null && !cb.getBookingCreatedAt().isBlank()) {
+                try {
+                    LocalDateTime created = LocalDateTime.parse(cb.getBookingCreatedAt().trim(), CREATED_AT_FMT);
+                    if (now.isAfter(created.plusHours(UNPAID_EXPIRY_HOURS))) {
+                        cb.setStatus("CANCELLED");
+                        cancelledCount++;
+                    }
+                } catch (DateTimeParseException ignored) {
+                }
+            }
+        }
+        if (cancelledCount > 0) {
+            saveAllBookings(all);
+            if (classManager != null) {
+                for (ClassSchedule cs : classManager.getAllClasses()) {
+                    classManager.syncClassStatus(cs.getClassId(), getEnrolledCount(cs.getClassId()));
+                }
+            }
+        }
+        return cancelledCount;
+    }
+
+    public int autoClosePastPendingAttendance() throws IOException {
+        List<ClassBooking> all = getAllBookings();
+        LocalDate today = LocalDate.now();
+        int closedCount = 0;
+        for (ClassBooking cb : all) {
+            if (!"CANCELLED".equalsIgnoreCase(cb.getStatus())
+                    && "PENDING".equalsIgnoreCase(cb.getAttendanceStatus())
+                    && cb.getScheduleDate() != null && !cb.getScheduleDate().isBlank()) {
+                try {
+                    LocalDate classDate = LocalDate.parse(cb.getScheduleDate().trim());
+                    if (classDate.isBefore(today)) {
+                        cb.setAttendanceStatus("ABSENT");
+                        closedCount++;
+                    }
+                } catch (DateTimeParseException ignored) {
+                }
+            }
+        }
+        if (closedCount > 0) {
+            saveAllBookings(all);
+        }
+        return closedCount;
+    }
+
+    private boolean isWithinCutoff(String scheduleDate, String scheduleTime) {
+        LocalDateTime classStart = parseClassStart(scheduleDate, scheduleTime);
+        if (classStart == null) {
+            return false;
+        }
+        return LocalDateTime.now().isAfter(classStart.minusHours(RESCHEDULE_CUTOFF_HOURS));
+    }
+
+    private LocalDateTime parseClassStart(String scheduleDate, String scheduleTime) {
+        if (scheduleDate == null || scheduleDate.isBlank()) {
+            return null;
+        }
+        try {
+            LocalDate date = LocalDate.parse(scheduleDate.trim());
+            LocalTime time = LocalTime.MIDNIGHT;
+            if (scheduleTime != null && !scheduleTime.isBlank()) {
+                String startPart = scheduleTime.split("-")[0].trim();
+                try {
+                    time = LocalTime.parse(startPart, DateTimeFormatter.ofPattern("HH:mm"));
+                } catch (DateTimeParseException ignored) {
+                }
+            }
+            return LocalDateTime.of(date, time);
+        } catch (DateTimeParseException e) {
+            return null;
+        }
     }
 
     public List<ClassBooking> searchBookingsForAttendance(String classFilter, String statusFilter, String query) throws IOException {

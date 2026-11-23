@@ -3,16 +3,26 @@ package com.cakwei.self.defence.academy.ms;
 import com.cakwei.self.defence.academy.ms.managers.UserManager;
 import com.cakwei.self.defence.academy.ms.managers.NavigationManager;
 import com.cakwei.self.defence.academy.ms.utils.PasswordUtils;
+import javax.swing.JOptionPane;
+import javax.swing.SwingUtilities;
+import javax.swing.Timer;
+import java.awt.AWTEvent;
+import java.awt.GraphicsEnvironment;
+import java.awt.Toolkit;
+import java.awt.event.AWTEventListener;
 import java.io.IOException;
 import java.util.List;
 
 
 // Singleton class session
 public class Session {
+    public static final int INACTIVITY_TIMEOUT_MS = 15 * 60 * 1000;
     private static Session instance;
     
     private String userId, username;
     private Role role;
+    private Timer inactivityTimer;
+    private AWTEventListener activityListener;
     
     
     private final UserManager userManager = new UserManager();
@@ -44,6 +54,7 @@ public class Session {
     }
     
     public void logOut() {
+        stopInactivityMonitor();
         this.userId = null;
         this.username = null;
         this.role = null;
@@ -71,5 +82,47 @@ public class Session {
         this.userId = userId;
         this.username = username;
         this.role = role;
+        startInactivityMonitor();
+    }
+
+    private void startInactivityMonitor() {
+        if (GraphicsEnvironment.isHeadless() || !isLoggedIn()) {
+            return;
+        }
+        stopInactivityMonitor();
+        inactivityTimer = new Timer(INACTIVITY_TIMEOUT_MS, e -> {
+            if (isLoggedIn()) {
+                logOut();
+                SwingUtilities.invokeLater(() -> JOptionPane.showMessageDialog(
+                        null,
+                        "You have been logged out due to inactivity.",
+                        "Session Expired",
+                        JOptionPane.WARNING_MESSAGE
+                ));
+            }
+        });
+        inactivityTimer.setRepeats(false);
+        inactivityTimer.start();
+
+        activityListener = event -> {
+            if (inactivityTimer != null && isLoggedIn()) {
+                inactivityTimer.restart();
+            }
+        };
+        Toolkit.getDefaultToolkit().addAWTEventListener(
+                activityListener,
+                AWTEvent.MOUSE_EVENT_MASK | AWTEvent.KEY_EVENT_MASK
+        );
+    }
+
+    private void stopInactivityMonitor() {
+        if (inactivityTimer != null) {
+            inactivityTimer.stop();
+            inactivityTimer = null;
+        }
+        if (activityListener != null && !GraphicsEnvironment.isHeadless()) {
+            Toolkit.getDefaultToolkit().removeAWTEventListener(activityListener);
+            activityListener = null;
+        }
     }
 }

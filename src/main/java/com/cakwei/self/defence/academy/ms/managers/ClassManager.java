@@ -6,6 +6,8 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
+import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -140,9 +142,36 @@ public class ClassManager {
         return found;
     }
 
+    public static boolean isPastClass(ClassSchedule cs) {
+        if (cs == null || cs.getScheduleDate() == null || cs.getScheduleDate().isBlank()) {
+            return false;
+        }
+        try {
+            return LocalDate.parse(cs.getScheduleDate().trim()).isBefore(LocalDate.now());
+        } catch (DateTimeParseException e) {
+            return false;
+        }
+    }
+
+    public int expirePastClasses() throws IOException {
+        List<ClassSchedule> list = getAllClasses();
+        int expiredCount = 0;
+        for (ClassSchedule cs : list) {
+            if (("AVAILABLE".equalsIgnoreCase(cs.getStatus()) || "FULL".equalsIgnoreCase(cs.getStatus()))
+                    && isPastClass(cs)) {
+                cs.setStatus("EXPIRED");
+                expiredCount++;
+            }
+        }
+        if (expiredCount > 0) {
+            saveAllClasses(list);
+        }
+        return expiredCount;
+    }
+
     public void syncClassStatus(String classId, int enrolledCount) throws IOException {
         ClassSchedule cs = getClassById(classId);
-        if (cs == null) {
+        if (cs == null || "CANCELLED".equalsIgnoreCase(cs.getStatus()) || "EXPIRED".equalsIgnoreCase(cs.getStatus())) {
             return;
         }
         if (enrolledCount >= cs.getCapacity() && !"FULL".equalsIgnoreCase(cs.getStatus())) {

@@ -302,6 +302,10 @@ public class EditClassDialog extends javax.swing.JDialog {
             UiUtil.error(this, "Date and time cannot be empty.");
             return;
         }
+        if (selectedDate.isBefore(LocalDate.now())) {
+            UiUtil.error(this, "Class date cannot be in the past.");
+            return;
+        }
 
         try {
             double fee = Double.parseDouble(feeField.getText().trim());

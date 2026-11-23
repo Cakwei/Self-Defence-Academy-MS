@@ -265,6 +265,10 @@ public class AttendanceReportPanel extends javax.swing.JPanel {
     }
 
     public void loadReportData() {
+        try {
+            attendanceReportService.getBookingManager().autoClosePastPendingAttendance();
+        } catch (IOException ignored) {
+        }
         populateClassFilter();
         generateAndBindReport();
     }

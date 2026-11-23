@@ -63,7 +63,8 @@ public class StatusBadgeRenderer extends DefaultTableCellRenderer {
         } else if (upper.contains("BOOKED") || upper.contains("IN PROGRESS")) {
             currentBadgeBg = BOOKED_BG;
             currentBadgeFg = BOOKED_FG;
-        } else if (upper.contains("CANCELLED") || upper.contains("REFUNDED") || upper.contains("ABSENT")) {
+        } else if (upper.contains("CANCELLED") || upper.contains("REFUNDED") || upper.contains("ABSENT")
+                || upper.contains("EXPIRED")) {
             currentBadgeBg = CANCELLED_BG;
             currentBadgeFg = CANCELLED_FG;
         } else if (upper.contains("RESCHEDULED") || upper.contains("PENDING")

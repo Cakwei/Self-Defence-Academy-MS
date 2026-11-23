@@ -7,6 +7,9 @@ import org.junit.jupiter.api.io.TempDir;
 
 import java.io.IOException;
 import java.nio.file.Path;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -175,7 +178,8 @@ public class BookingManagerTest {
             bookingManager.rescheduleBooking(b1.getBookingId(), class2);
         });
 
-        // Mark attendance PRESENT on b1 -> cannot reschedule anymore
+        // Mark attendance PRESENT on paid b1 -> cannot reschedule anymore
+        bookingManager.updatePaymentStatus(b1.getBookingId(), "PAID");
         bookingManager.updateAttendanceStatus(b1.getBookingId(), "PRESENT");
         ClassSchedule class3 = new ClassSchedule("CLS-R3", "Karate", "Karate", "DrAlan",
                 "2026-12-12", "10:00 - 11:00", 100.0, 10, "AVAILABLE");
@@ -212,6 +216,70 @@ public class BookingManagerTest {
         assertEquals("RESCHEDULED", downgraded.getStatus());
         assertEquals("PAID", downgraded.getPaymentStatus());
         assertEquals(90.0, downgraded.getFee(), 0.001);
+    }
+
+    @Test
+    public void testAutoCancelExpiredUnpaidBookings() throws IOException {
+        DateTimeFormatter fmt = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+        String expiredTime = LocalDateTime.now().minusHours(25).format(fmt);
+        String freshTime = LocalDateTime.now().minusHours(1).format(fmt);
+        String futureDate = LocalDate.now().plusDays(5).toString();
+
+        ClassBooking expiredUnpaid = new ClassBooking("BKG-EXP1", "UserA", "CLS-E1", "Judo", "ProfJane",
+                futureDate, "10:00 - 11:30", 120.0, "BOOKED", "UNPAID", "PENDING", expiredTime);
+        ClassBooking freshUnpaid = new ClassBooking("BKG-EXP2", "UserB", "CLS-E1", "Judo", "ProfJane",
+                futureDate, "10:00 - 11:30", 120.0, "BOOKED", "UNPAID", "PENDING", freshTime);
+        ClassBooking oldPaid = new ClassBooking("BKG-EXP3", "UserC", "CLS-E1", "Judo", "ProfJane",
+                futureDate, "10:00 - 11:30", 120.0, "BOOKED", "PAID", "PENDING", expiredTime);
+
+        bookingManager.saveAllBookings(List.of(expiredUnpaid, freshUnpaid, oldPaid));
+
+        int cancelled = bookingManager.autoCancelExpiredUnpaidBookings();
+        assertEquals(1, cancelled);
+        assertEquals("CANCELLED", bookingManager.getBookingById("BKG-EXP1").getStatus());
+        assertEquals("BOOKED", bookingManager.getBookingById("BKG-EXP2").getStatus());
+        assertEquals("BOOKED", bookingManager.getBookingById("BKG-EXP3").getStatus());
+    }
+
+    @Test
+    public void testAutoClosePastPendingAttendanceAndPaidGate() throws IOException {
+        String pastDate = LocalDate.now().minusDays(2).toString();
+        String futureDate = LocalDate.now().plusDays(3).toString();
+
+        ClassBooking pastPending = new ClassBooking("BKG-ATT1", "UserA", "CLS-A1", "Karate", "DrAlan",
+                pastDate, "10:00 - 11:30", 120.0, "BOOKED", "PAID", "PENDING", "2026-11-01 09:00:00");
+        ClassBooking futurePending = new ClassBooking("BKG-ATT2", "UserB", "CLS-A2", "Karate", "DrAlan",
+                futureDate, "10:00 - 11:30", 120.0, "BOOKED", "UNPAID", "PENDING", "2026-11-20 09:00:00");
+
+        bookingManager.saveAllBookings(List.of(pastPending, futurePending));
+
+        int closed = bookingManager.autoClosePastPendingAttendance();
+        assertEquals(1, closed);
+        assertEquals("ABSENT", bookingManager.getBookingById("BKG-ATT1").getAttendanceStatus());
+        assertEquals("PENDING", bookingManager.getBookingById("BKG-ATT2").getAttendanceStatus());
+
+        assertThrows(IllegalStateException.class, () -> {
+            bookingManager.updateAttendanceStatus("BKG-ATT2", "PRESENT");
+        });
+    }
+
+    @Test
+    public void testPastClassAndCutoffRestrictions() throws IOException {
+        ClassSchedule pastClass = new ClassSchedule("CLS-PAST", "Old Judo", "Judo", "ProfJane",
+                LocalDate.now().minusDays(1).toString(), "10:00 - 11:30", 120.0, 10, "AVAILABLE");
+        assertThrows(IllegalStateException.class, () -> bookingManager.bookClass("UserA", pastClass));
+
+        ClassSchedule imminentClass = new ClassSchedule("CLS-SOON", "Imminent Boxing", "Boxing", "ProfJane",
+                LocalDate.now().toString(), "23:59 - 23:59", 100.0, 10, "AVAILABLE");
+        ClassBooking soonBooking = bookingManager.bookClass("UserA", imminentClass);
+
+        ClassSchedule futureClass = new ClassSchedule("CLS-FUT", "Future Boxing", "Boxing", "ProfJane",
+                LocalDate.now().plusDays(5).toString(), "10:00 - 11:30", 100.0, 10, "AVAILABLE");
+
+        assertThrows(IllegalStateException.class, () ->
+                bookingManager.rescheduleBooking(soonBooking.getBookingId(), futureClass));
+        assertThrows(IllegalStateException.class, () ->
+                bookingManager.cancelBooking(soonBooking.getBookingId()));
     }
 }
 

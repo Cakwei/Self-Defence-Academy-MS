@@ -149,6 +149,7 @@ public class InstructorClassesPanel extends JPanel {
         }
 
         try {
+            classManager.expirePastClasses();
             List<ClassSchedule> all = classManager.getAllClasses();
             for (ClassSchedule cs : all) {
                 if (!currentInstructor.equalsIgnoreCase(cs.getInstructorName())) {

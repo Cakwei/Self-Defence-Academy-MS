@@ -46,6 +46,7 @@ Self-Defence Academy previously managed student records, class schedules, paymen
 - **CSV Report Exporting** (`CsvExportUtil`) — Exports table data to `.csv` across Revenue, Staff, Attendance, Stock, and Payment reports.
 - **Payment Receipt Generation** (`ReceiptHelper`) — Generates formatted receipts for completed student payments.
 - **Automatic Database Seeding** (`DatabaseSeeder`) — Populates sample records in `db/*.txt` when files are missing or empty.
+- **Automated Expiry, Cutoffs & Session Security** — Auto-cancels `UNPAID` bookings (including upgraded reschedule balances) after 24 hours, marks past classes `EXPIRED`, enforces a 24-hour reschedule/cancellation cutoff, auto-closes past `PENDING` attendance to `ABSENT` (and blocks `PRESENT`/`LATE` on unpaid bookings), enforces a 14-day instructor rating window, and auto-logs out idle sessions after 15 minutes.
 - **Custom UI Components** — `StatusBadgeRenderer` status pills, reusable `DatePicker` calendar popup, and `ProfileDialog` for self-service profile updates.
 
 ---

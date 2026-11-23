@@ -78,5 +78,21 @@ public class ClassManagerTest {
         boolean containsFull = available.stream().anyMatch(c -> "CLS-9999".equals(c.getClassId()));
         assertFalse(containsFull, "FULL class should not be in available classes list");
     }
+
+    @Test
+    public void testExpirePastClasses() throws IOException {
+        String pastDate = java.time.LocalDate.now().minusDays(3).toString();
+        String futureDate = java.time.LocalDate.now().plusDays(10).toString();
+
+        classManager.saveClass(new ClassSchedule("CLS-PAST1", "Past Class", "Judo", "ProfJane",
+                pastDate, "10:00 - 11:30", 120.0, 10, "AVAILABLE"));
+        classManager.saveClass(new ClassSchedule("CLS-FUT1", "Future Class", "Judo", "ProfJane",
+                futureDate, "10:00 - 11:30", 120.0, 10, "AVAILABLE"));
+
+        int expired = classManager.expirePastClasses();
+        assertTrue(expired >= 1);
+        assertEquals("EXPIRED", classManager.getClassById("CLS-PAST1").getStatus());
+        assertEquals("AVAILABLE", classManager.getClassById("CLS-FUT1").getStatus());
+    }
 }
 

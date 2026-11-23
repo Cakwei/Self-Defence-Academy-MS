@@ -270,6 +270,10 @@ public class CreateClassDialog extends javax.swing.JDialog {
             UiUtil.error(this, "All fields are required.");
             return;
         }
+        if (selectedDate.isBefore(LocalDate.now())) {
+            UiUtil.error(this, "Class date cannot be in the past.");
+            return;
+        }
         if (name.contains(",") || discipline.contains(",")) {
             UiUtil.error(this, "Fields cannot contain commas.");
             return;

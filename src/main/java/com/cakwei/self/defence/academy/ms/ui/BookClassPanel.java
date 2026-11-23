@@ -113,6 +113,8 @@ public class BookClassPanel extends javax.swing.JPanel {
     public void loadAvailableClasses() {
         availableClassesModel.setRowCount(0);
         try {
+            bookingManager.autoCancelExpiredUnpaidBookings(classManager);
+            classManager.expirePastClasses();
             List<ClassSchedule> list = classManager.getAllClasses();
             for (ClassSchedule cs : list) {
                 int enrolled = bookingManager.getEnrolledCount(cs.getClassId());
@@ -147,6 +149,7 @@ public class BookClassPanel extends javax.swing.JPanel {
             username = "AlexM";
         }
         try {
+            bookingManager.autoCancelExpiredUnpaidBookings(classManager);
             List<ClassBooking> list = bookingManager.getBookingsByStudent(username);
             int activeCount = 0;
             double totalFee = 0.0;
@@ -788,7 +791,7 @@ public class BookClassPanel extends javax.swing.JPanel {
                 JOptionPane.showMessageDialog(this, "Booking cancelled successfully.", "Cancelled", JOptionPane.INFORMATION_MESSAGE);
                 loadMyBookings();
                 loadAvailableClasses();
-            } catch (IOException ex) {
+            } catch (IllegalStateException | IOException ex) {
                 JOptionPane.showMessageDialog(this, "Failed to cancel booking: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
             }
         }

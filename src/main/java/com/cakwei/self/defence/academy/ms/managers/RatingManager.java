@@ -117,6 +117,20 @@ public class RatingManager {
         return false;
     }
 
+    public static final int RATING_WINDOW_DAYS = 14;
+
+    public boolean isWithinRatingWindow(String scheduleDate) {
+        if (scheduleDate == null || scheduleDate.isBlank()) {
+            return true;
+        }
+        try {
+            LocalDate classDate = LocalDate.parse(scheduleDate.trim());
+            return !LocalDate.now().isAfter(classDate.plusDays(RATING_WINDOW_DAYS));
+        } catch (Exception e) {
+            return true;
+        }
+    }
+
     public InstructorRating addRatingForBooking(String studentUsername, String bookingId,
                                                 int score, String feedback, BookingManager bookingManager) throws IOException {
         if (studentUsername == null || studentUsername.isBlank()) {
@@ -144,6 +158,10 @@ public class RatingManager {
         }
         if (!"PAID".equalsIgnoreCase(matched.getPaymentStatus())) {
             throw new IllegalStateException("You can only rate classes after completing payment for this booking (" + matched.getBookingId() + ").");
+        }
+        if (!isWithinRatingWindow(matched.getScheduleDate())) {
+            throw new IllegalStateException("Rating window has expired. Ratings must be submitted within "
+                    + RATING_WINDOW_DAYS + " days of the class date.");
         }
         if (hasRatedBooking(matched.getBookingId())) {
             throw new IllegalStateException("You have already submitted a rating for this booking (" + matched.getBookingId() + ").");

@@ -166,5 +166,20 @@ public class RatingManagerTest {
             ratingManager.addRatingForBooking("MultiStudent", b1.getBookingId(), 3, "Duplicate", bookingManager);
         });
     }
+
+    @Test
+    public void testExpiredRatingWindowThrows() throws IOException {
+        BookingManager bookingManager = new BookingManager(tempDir.resolve("BookingsExpiredRatingTest.txt"));
+        String oldDate = java.time.LocalDate.now().minusDays(20).toString();
+        com.cakwei.self.defence.academy.ms.ClassBooking oldBooking =
+                new com.cakwei.self.defence.academy.ms.ClassBooking("BKG-OLD1", "OldStudent", "CLS-OLD1",
+                        "Judo", "ProfJane", oldDate, "10:00 - 11:30", 120.0,
+                        "BOOKED", "PAID", "PRESENT", "2026-10-01 09:00:00");
+        bookingManager.saveBooking(oldBooking);
+
+        assertThrows(IllegalStateException.class, () -> {
+            ratingManager.addRatingForBooking("OldStudent", "BKG-OLD1", 5, "Late review", bookingManager);
+        });
+    }
 }
 

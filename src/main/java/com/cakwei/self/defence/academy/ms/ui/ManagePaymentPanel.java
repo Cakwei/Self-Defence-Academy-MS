@@ -100,6 +100,7 @@ public class ManagePaymentPanel extends javax.swing.JPanel {
         pendingModel.setRowCount(0);
         String username = getActiveUsername();
         try {
+            bookingManager.autoCancelExpiredUnpaidBookings();
             List<ClassBooking> list = bookingManager.getBookingsByStudent(username);
             for (ClassBooking cb : list) {
                 if ("UNPAID".equalsIgnoreCase(cb.getPaymentStatus()) && !"CANCELLED".equalsIgnoreCase(cb.getStatus())) {
