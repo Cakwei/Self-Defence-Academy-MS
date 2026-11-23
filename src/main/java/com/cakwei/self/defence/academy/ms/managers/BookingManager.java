@@ -47,16 +47,16 @@ public class BookingManager {
                 List<ClassBooking> seeds = new ArrayList<>();
                 // Past attended class for AlexM to allow rating
                 seeds.add(new ClassBooking("BKG-1001", "AlexM", "CLS-1001", "Judo Fundamentals", "ProfJane",
-                        "2026-10-05", "10:00 - 11:30", 120.00, "BOOKED", "PAID", "PRESENT", "2026-10-01 10:00:00"));
+                        "2026-11-15", "10:00 - 11:30", 120.00, "BOOKED", "PAID", "PRESENT", "2026-11-10 10:00:00"));
                 // Upcoming booked and unpaid class for AlexM
                 seeds.add(new ClassBooking("BKG-1002", "AlexM", "CLS-1002", "Karate Advanced Kata", "DrAlan",
-                        "2026-11-16", "14:00 - 15:30", 150.00, "BOOKED", "UNPAID", "PENDING", "2026-11-01 15:30:00"));
+                        "2027-01-12", "14:00 - 15:30", 150.00, "BOOKED", "UNPAID", "PENDING", "2026-11-23 12:00:00"));
                 // Upcoming booked class for LiamK
                 seeds.add(new ClassBooking("BKG-1003", "LiamK", "CLS-1003", "Taekwondo Sparring", "ProfJane",
-                        "2026-11-18", "09:00 - 10:30", 140.00, "BOOKED", "UNPAID", "PENDING", "2026-11-02 11:20:00"));
+                        "2027-01-15", "09:00 - 10:30", 140.00, "BOOKED", "UNPAID", "PENDING", "2026-11-23 12:00:00"));
                 // Paid booking for EthanW
                 seeds.add(new ClassBooking("BKG-1004", "EthanW", "CLS-1001", "Judo Fundamentals", "ProfJane",
-                        "2026-11-15", "10:00 - 11:30", 120.00, "BOOKED", "PAID", "PENDING", "2026-11-05 14:14:23"));
+                        "2027-01-10", "10:00 - 11:30", 120.00, "BOOKED", "PAID", "PENDING", "2026-11-20 14:14:23"));
                 saveAllBookings(seeds);
             }
         } catch (IOException e) {

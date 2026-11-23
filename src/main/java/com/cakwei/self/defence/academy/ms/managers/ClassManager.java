@@ -38,12 +38,15 @@ public class ClassManager {
             }
             if (!Files.exists(dbPath) || Files.size(dbPath) == 0) {
                 List<ClassSchedule> seeds = new ArrayList<>();
-                seeds.add(new ClassSchedule("CLS-1001", "Judo Fundamentals", "Judo", "ProfJane", "2026-11-15", "10:00 - 11:30", 120.00, 20, "AVAILABLE"));
-                seeds.add(new ClassSchedule("CLS-1002", "Karate Advanced Kata", "Karate", "DrAlan", "2026-11-16", "14:00 - 15:30", 150.00, 15, "AVAILABLE"));
-                seeds.add(new ClassSchedule("CLS-1003", "Taekwondo Sparring", "Taekwondo", "ProfJane", "2026-11-18", "09:00 - 10:30", 140.00, 18, "AVAILABLE"));
-                seeds.add(new ClassSchedule("CLS-1004", "MMA Ground & Pound", "MMA", "DrAlan", "2026-11-20", "16:00 - 17:30", 180.00, 12, "AVAILABLE"));
-                seeds.add(new ClassSchedule("CLS-1005", "Boxing Basics & Footwork", "Boxing", "ProfJane", "2026-11-22", "11:00 - 12:30", 110.00, 25, "AVAILABLE"));
-                seeds.add(new ClassSchedule("CLS-1006", "Self-Defence Street Awareness", "Self-Defence", "DrAlan", "2026-11-25", "15:00 - 16:30", 130.00, 20, "AVAILABLE"));
+                seeds.add(new ClassSchedule("CLS-1001", "Judo Fundamentals", "Judo", "ProfJane", "2027-01-10", "10:00 - 11:30", 120.00, 20, "AVAILABLE"));
+                seeds.add(new ClassSchedule("CLS-1002", "Karate Advanced Kata", "Karate", "DrAlan", "2027-01-12", "14:00 - 15:30", 150.00, 15, "AVAILABLE"));
+                seeds.add(new ClassSchedule("CLS-1003", "Taekwondo Sparring", "Taekwondo", "ProfJane", "2027-01-15", "09:00 - 10:30", 140.00, 18, "AVAILABLE"));
+                seeds.add(new ClassSchedule("CLS-1004", "MMA Ground & Pound", "MMA", "DrAlan", "2027-01-18", "16:00 - 17:30", 180.00, 12, "AVAILABLE"));
+                seeds.add(new ClassSchedule("CLS-1005", "Boxing Basics & Footwork", "Boxing", "ProfJane", "2027-01-20", "11:00 - 12:30", 110.00, 25, "AVAILABLE"));
+                seeds.add(new ClassSchedule("CLS-1006", "Self-Defence Street Awareness", "Self-Defence", "DrAlan", "2026-11-10", "15:00 - 16:30", 130.00, 20, "EXPIRED"));
+                seeds.add(new ClassSchedule("CLS-1007", "Muay Thai Conditioning", "Muay Thai", "ProfJane", "2026-11-12", "18:00 - 19:30", 135.00, 16, "EXPIRED"));
+                seeds.add(new ClassSchedule("CLS-1008", "BJJ Guard Retention", "BJJ", "DrAlan", "2026-11-15", "10:00 - 11:30", 160.00, 14, "EXPIRED"));
+                seeds.add(new ClassSchedule("CLS-1009", "Krav Maga Essentials", "Krav Maga", "ProfJane", "2026-11-18", "14:00 - 15:30", 145.00, 18, "EXPIRED"));
                 saveAllClasses(seeds);
             }
         } catch (IOException e) {
