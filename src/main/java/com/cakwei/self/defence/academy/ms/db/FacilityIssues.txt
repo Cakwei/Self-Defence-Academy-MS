@@ -2,4 +2,4 @@ FI001,INS001,Training Room A,Two mats torn near the corner,2026-11-03,Pending,
 FI002,INS002,Studio 2,Ceiling light flickering,2026-11-05,In Progress,Electrician booked for 12 Nov
 FI003,INS001,Main Hall,Air-conditioning not cooling,2026-11-07,Pending,
 FI004,INS003,Changing Room,Broken locker door,2026-10-28,Resolved,Hinge replaced
-FI005,ProfJane,Mat Zone B,Wall padding coming loose,2026-11-09,Resolved,Done
+FI005,ProfJane,Mat Zone B,Wall padding coming loose,2026-11-09,Pending,

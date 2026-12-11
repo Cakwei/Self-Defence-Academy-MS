@@ -29,14 +29,14 @@ Self-Defence Academy previously managed student records, class schedules, paymen
 
 ## 👥 User Roles & Capabilities
 
-| Role | Dashboard Responsibilities |
-| :--- | :--- |
-| **Manager** | Manage Administrator accounts (create, edit details, delete); view, search, filter, and export **Revenue Reports** and **Staff Reports** (read-only). |
-| **Administrator** | Manage Staff accounts (with role assignment), manage Student accounts, and view/export **Payment Records**. |
-| **Instructor** | Create, edit/reschedule (`DatePicker` + calculated time slots), cancel, and view enrolled rosters for their own classes; report, edit, and delete their own **Facility Issues**. |
-| **Student** | Browse & book available classes, reschedule or cancel bookings (with automatic remaining-balance / refund-notice handling for `PAID` bookings), pay fees, and rate instructors after attendance is marked. |
-| **Attendance Officer** | Mark student attendance (`PRESENT`, `ABSENT`, `LATE`) and view/export **Attendance Reports**. |
-| **Facilities Officer** | Manage academy **Equipment** inventory, monitor & resolve **Facility Issues**, and view/export **Stock Reports**. |
+| Role                   | Dashboard Responsibilities                                                                                                                                                                                 |
+| :--------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Manager**            | Manage Administrator accounts (create, edit details, delete); view, search, filter, and export **Revenue Reports** and **Staff Reports** (read-only).                                                      |
+| **Administrator**      | Manage Staff accounts (with role assignment), manage Student accounts, and view/export **Payment Records**.                                                                                                |
+| **Instructor**         | Create, edit/reschedule (`DatePicker` + calculated time slots), cancel, and view enrolled rosters for their own classes; report, edit, and delete their own **Facility Issues**.                           |
+| **Student**            | Browse & book available classes, reschedule or cancel bookings (with automatic remaining-balance / refund-notice handling for `PAID` bookings), pay fees, and rate instructors after attendance is marked. |
+| **Attendance Officer** | Mark student attendance (`PRESENT`, `ABSENT`, `LATE`) and view/export **Attendance Reports**.                                                                                                              |
+| **Facilities Officer** | Manage academy **Equipment** inventory, monitor & resolve **Facility Issues**, and view/export **Stock Reports**.                                                                                          |
 
 ---
 
@@ -69,15 +69,37 @@ src/
 ## 🚀 Getting Started
 
 ### Prerequisites
+
 - **JDK 25**
 - **Apache Maven**
 
 ### Run Tests
+
 ```bash
 mvn test
 ```
 
 ### Compile
+
 ```bash
 mvn compile
 ```
+
+### Run Application
+
+```bash
+Run Main.java
+```
+
+### Login Credentials
+
+Log in using any seeded **username** and **password** (all seeded accounts default to `!Cakweipassword1`):
+
+| Role                   | Username     | Default Password   |
+| :--------------------- | :----------- | :----------------- |
+| **Manager**            | `Cakwei`     | `!Cakweipassword1` |
+| **Administrator**      | `MarcusA`    | `!Cakweipassword1` |
+| **Instructor**         | `ProfJane`   | `!Cakweipassword1` |
+| **Student**            | `AlexM`      | `!Cakweipassword1` |
+| **Attendance Officer** | `AttendSam`  | `!Cakweipassword1` |
+| **Facilities Officer** | `OfficerBob` | `!Cakweipassword1` |

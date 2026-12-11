@@ -4,4 +4,3 @@ EQ003,Boxing Gloves 12oz,Gloves,4,Fair,2026-11-01
 EQ004,Karate Gi (Size M),Uniforms,15,Good,2026-11-02
 EQ005,Head Guard,Protective Gear,0,Good,2026-11-05
 EQ006,Focus Mitts,Gloves,10,Damaged,2026-11-06
-EQ007,Cone,Protective Gear,1,Fair,2026-11-16

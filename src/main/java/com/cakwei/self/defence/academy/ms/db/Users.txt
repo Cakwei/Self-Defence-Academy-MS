@@ -13,4 +13,3 @@ f51bce50-1197-41a9-afb2-8ea01ba591a4,CakweiAdmin,cakweiadmin@cakwei.dev,$2a$12$l
 021b3fc6-4a5e-46ad-9566-695e095ff02f,VARELLAdmin,varelladmin@admin.academy.com,$2a$12$IQrerRPJSSw4FWYnj.1mJeW.C2kT0d9aSzIC96NDx8NePItgq4YMq,STUDENT,2026-11-03 13:16:59
 8c41a2b0-9f12-4d8e-b310-7a9d5e21c001,OfficerBob,bob.facilities@academy.com,$2a$12$M2.x38t0R0pnngWFPoq09e7gJ7O3U.4TvAYZLoTqgEyvKJgDKyQ/2,FACILITIES_OFFICER,2026-11-11 10:00:00
 9d52b3c1-0a23-4e9f-c421-8b0e6f32d002,AttendSam,sam.attendance@academy.com,$2a$12$NBRWn5CUxvkNKuApb1EqD.fhBRcf3hOmRD3bp67QApcbnVZDksrZW,ATTENDANCE_OFFICER,2026-11-11 10:05:00
-43416575-5820-40a0-abdf-04061b07c1e7,TestNewInstructor,testnewinstruct@cakwei.dev,$2a$12$OgHaKjzabNiva8.2/6p.6.MHsnPI4M0TQ0NNvaNQjPJ4nVf2y/H/W,INSTRUCTOR,2026-11-15 18:57:31
